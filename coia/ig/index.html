@@ -127,6 +127,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .tr.off{opacity:.72;cursor:default}
 
 /* 3 — works: every poster, newest first, the year rising behind */
+.d-live{width:100vw;padding:0}
+.d-live .ph{position:absolute;inset:0;border-radius:0}
+.d-live .ph img{object-position:50% 42%}
+.d-live::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(7,7,7,.72) 0,rgba(7,7,7,0) 34%)}
+.d-live .txt{position:absolute;z-index:2;left:var(--padX);right:var(--padX);bottom:calc(var(--padB) + 6px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.d-live .cap{color:var(--soft)}
 .d-photo{display:none}
 .d-works{display:flex;padding-inline:0;overflow:visible;overflow:clip;--ph:min(50dvh,520px);--ny:min(30vw,52dvh)}
 .yr{position:relative;flex:none;display:grid;height:100%;padding-left:var(--padX)}
@@ -233,6 +239,9 @@ input:focus,textarea:focus{border-color:#4a4744}
   .tr .bar{bottom:0}
   .tr .bar{left:64px;right:16px}
   .d-photo{display:block;width:100vw;padding:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .d-live{scroll-snap-align:start;scroll-snap-stop:always}
+  .d-live .ph img{object-position:50% 30%}
+  .d-live .txt{flex-direction:column;align-items:flex-start;gap:6px}
   .d-photo .ph{position:absolute;inset:0;border-radius:0}
   .d-photo .ph img{object-position:50% 30%}
   .d-works{--cw:min(72vw,37dvh,400px);--ny:30vw;scroll-snap-align:none}
@@ -382,6 +391,11 @@ input:focus,textarea:focus{border-color:#4a4744}
   <section class="door d-photo" aria-label="Portrait"><div class="ph"><img src="../img/p2.jpg" alt="Black and white portrait of Francesco with headphones, looking away" loading="lazy" decoding="async"></div></section>
 
   <section class="door d-works" id="works" aria-label="Works, newest first"></section>
+
+  <section class="door d-live" aria-label="On stage">
+    <div class="ph"><picture><source media="(orientation:portrait)" srcset="../img/live-p.jpg"><img src="../img/live.jpg" alt="Francesco on stage at the electronics desk, backlit by stage lights and haze" loading="lazy" decoding="async"></picture></div>
+    <div class="txt"><p class="cap">Live with Paolo Buonvino · Teatri 2026</p><p class="cap">Photo Marcello Moscara</p></div>
+  </section>
 
   <section class="door d-about" id="about">
     <div class="ph"><img src="../img/about.jpg" alt="Francesco at the desk, eyes lowered, warm lamp light" loading="lazy" decoding="async"></div>

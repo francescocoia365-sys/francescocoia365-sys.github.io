@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#efe6d3">
 <meta name="apple-mobile-web-app-title" content="Lea Counter">
-<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, based on a Rome to Paris flight plus an hour and a half of travel. It shows days, hours, minutes and seconds left, the trip plan with two hand-drawn stick figures on a winding road, one walking with a keyboard under his arm toward the other who waves, a self-drawing background of doodles such as the Eiffel tower, pizza, cats, a puppy, mushrooms, tea, yoga, music and film, handwritten labels a button for random lame dad jokes and a link to follow the flight and optional slow ambient generative music, and paper slips you tear off to copy the count to the clipboard in seconds, minutes, hours, days or silly units. Light paper poster look with tight bold grotesk numerals, three flat shapes in pink, tomato and yellow, hairlines and print grain.">
+<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, based on a Rome to Paris flight plus an hour and a half of travel. It shows days, hours, minutes and seconds left, the trip plan with two hand-drawn stick figures on a winding road, one walking with a keyboard under his arm toward the other who waves, a self-drawing background of doodles such as the Eiffel tower, pizza, cats, a puppy, mushrooms, tea, yoga, music and film, handwritten labels a button for lame jokes that never repeat, a silly Chinese and Italian word of the day and a link to follow the flight and optional slow ambient generative music, and paper slips you tear off to copy the count to the clipboard in seconds, minutes, hours, days or silly units. Light paper poster look with tight bold grotesk numerals, three flat shapes in pink, tomato and yellow, hairlines and print grain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter+Tight:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -22,10 +22,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--hand);overflow:hidd
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:var(--grain);mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .tiny{font-family:var(--hand);font-size:16px;line-height:1;font-weight:500;color:var(--mute)}
-.name{font-family:var(--hand);font-weight:700;font-size:25px;line-height:1;transform:rotate(-3deg)}
+.name{white-space:nowrap;font-family:var(--hand);font-weight:700;font-size:25px;line-height:1;transform:rotate(-3deg)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #sky svg{position:absolute;overflow:visible;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:hover var(--life) linear forwards}
-#sky path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s ease-out forwards}
+#sky path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease-out forwards}
 @keyframes hover{0%{opacity:0;transform:translate(0,0) rotate(var(--rot))}10%,82%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot) + var(--spin)))}}
 @keyframes draw{to{stroke-dashoffset:0}}
 main{position:relative;z-index:1;height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px;
@@ -44,14 +44,14 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 <main>
 
 <style>
-.sound{background:none;border:1px solid var(--ink);border-radius:999px;padding:3px 13px 4px;font-size:17px;line-height:1;font-weight:600}
-.btns{display:flex;gap:6px}
+.sound{background:none;border:1px solid var(--ink);border-radius:999px;padding:3px 11px 4px;font-size:17px;line-height:1;font-weight:600;white-space:nowrap}
+.btns{display:flex;gap:5px}
 .sound[aria-pressed="true"]{background:var(--a4);border-color:var(--a4);color:var(--dark)}
 .top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none}
 </style>
 <header class="top">
   <span class="name">Lea Counter</span>
-  <div class="btns"><button class="sound" id="joke">Dad joke</button><button class="sound" id="sound" aria-pressed="false">Sound off</button></div>
+  <div class="btns"><button class="sound" id="joke">Lame jokes</button><button class="sound" id="word">Word</button><button class="sound" id="sound" aria-pressed="false" aria-label="Sound">♪ off</button></div>
 </header>
 
 <style>
@@ -77,6 +77,9 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
   clip-path:polygon(0 4%,9% 0,22% 5%,37% 1%,52% 5%,68% 0,83% 4%,100% 0,100% 100%,0 100%);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1)}
 .note::before{content:"";position:absolute;left:42%;top:-2px;width:54px;height:15px;background:#ffcf33aa;transform:rotate(3deg)}
 .note small{display:block;margin-top:6px;font-size:15px;font-weight:500;color:#7b7166}
+.note .zh{display:block;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:40px;font-weight:700;line-height:1.1}
+.note .py{display:block;font-size:19px;color:#f04e2a;margin:2px 0 4px}
+.note .it{display:block;font-size:23px}
 .note[hidden]{display:none}
 @keyframes noteIn{from{transform:rotate(6deg) scale(.6);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
 </style>
@@ -304,8 +307,8 @@ function ripSound(){
   src.connect(bp); bp.connect(v); v.connect(ac.destination); src.start(t);
 }
 
-// super lame dad jokes, one at random, never the same twice in a row
-const JOKES = [
+// lame jokes: a few dozen written by hand, the rest assembled from pieces. None comes back until all have been told
+const HAND = [
   "I told my suitcase there is no holiday this year. Now I am dealing with emotional baggage.",
   "Why was the mushroom invited to Paris? He is a fun guy.",
   "What do you call a fake noodle in Naples? An impasta.",
@@ -335,26 +338,122 @@ const JOKES = [
   "What did the yoga teacher tell the landlord? Namaste right here.",
   "My jokes about Paris are simply in Seine.",
   "Why did the puppy sit in the shade? It did not want to be a hot dog.",
-  "What do you call a cat that loves bowling? An alley cat."
+  "What do you call a cat that loves bowling? An alley cat.",
+  "Knock knock. Who is there? Lea. Lea who? Lea-ve the door open, I land at 11.20.",
+  "Why do bassists make great boyfriends? Always supportive, and nobody notices.",
+  "What is a mushroom's favourite chord? A spore-th.",
+  "How does a cat order pizza? Purr-peroni.",
+  "I do yoga in Paris. Downward baguette.",
+  "What do you call a puppy in Naples? A pup-eroni.",
+  "What key does a pizza sing in? A flat. Crust me.",
+  "Why was the keyboard player late? He lost his keys.",
+  "Acupuncture for cats? Just a little purr-icking.",
+  "What does Vesuvius order for dinner? Anything, as long as it is lava-ly.",
+  "Why do Romans never get lost? All roads lead home.",
+  "What is a croissant's favourite yoga pose? The crescent.",
+  "Another small feet joke? I would run with it, but I only take tiny steps.",
+  "What do you call two mushrooms on a plane? Fungi in the sky.",
+  "Why is the pentatonic scale so relaxed? No half steps to worry about.",
+  "My countdown and I broke up. It said I was always counting on it.",
+  "What did the moka pot say to the cup? I am brewing something for you.",
+  "Why did the bat learn the piano? It already knew the high notes.",
+  "What do you call a film about tea? A steep learning curve.",
+  "Why did the stick figure go to the gym? No reason. It was already thin."
 ];
-let lastJoke=-1, jokeTimer=null;
-function hideJoke(){ $("note").hidden=true; clearTimeout(jokeTimer); }
-$("joke").addEventListener("click",()=>{
-  let i; do{ i=Math.floor(Math.random()*JOKES.length); }while(i===lastJoke); lastJoke=i;
-  const n=$("note"); n.hidden=true; void n.offsetWidth;
-  n.innerHTML=""; n.append(JOKES[i]); const sm=document.createElement("small"); sm.textContent="tear it off to copy"; n.append(sm);
-  n.hidden=false; blip(); setTimeout(blip,140);
-  clearTimeout(jokeTimer); jokeTimer=setTimeout(hideJoke, 12000);
+const WHO = ["the pizza","the croissant","the mushroom","the cat","the puppy","the bassist","the yoga teacher","the teapot","the acupuncture needle","the baguette","the moka pot","the film composer","the bat","the Eiffel Tower","the Colosseum","Vesuvius","the tiny foot","the keyboard","the suitcase","the espresso","the pentatonic scale","the film reel","the clapperboard","the stick figure"];
+const ASK = ["Why did WHO fly to Paris?","Why did WHO take the train to Naples?","Why did WHO stay in Rome?","Why did WHO cross the road?","Why did WHO start a countdown?","Why did WHO learn Chinese?"];
+const BECAUSE = ["To get to the other side. Classic.","It was a matter of thyme. Sorry, time.","Because fourteen days is far too long.","It kneaded a break.","No reason. It just missed someone.","It heard the tea was oolong way away.","To find its sole mate. Small feet, big heart.","It had too mushroom on its plate.","Because the Wi-Fi was better there.","It wanted a pizza the action."];
+const NJ = HAND.length + WHO.length*ASK.length*BECAUSE.length;
+function jokeAt(i){
+  if(i<HAND.length) return HAND[i];
+  const k=i-HAND.length;
+  return ASK[Math.floor(k/WHO.length)%ASK.length].replace("WHO",WHO[k%WHO.length])+" "+BECAUSE[Math.floor(k/(WHO.length*ASK.length))%BECAUSE.length];
+}
+let told=[]; try{ told=JSON.parse(localStorage.getItem("lea-jokes-told")||"[]"); }catch(e){}
+function nextJoke(){
+  if(told.length>=NJ) told=[];
+  const seen=new Set(told), free=[]; for(let k=0;k<NJ;k++) if(!seen.has(k)) free.push(k);
+  const hand=free.filter(k=>k<HAND.length), pool = hand.length && Math.random()<.25 ? hand : free;
+  const i=pool[Math.floor(Math.random()*pool.length)];
+  told.push(i); try{ localStorage.setItem("lea-jokes-told",JSON.stringify(told)); }catch(e){}
+  return jokeAt(i);
+}
+
+// word of the day: something silly, in Chinese and in Italian. One a day, the same all day
+const WORDS = [
+  ["马马虎虎","mǎmǎhūhū","così così","alla lettera cavallo cavallo tigre tigre"],
+  ["傻瓜","shǎguā","sciocchino","alla lettera melone scemo"],
+  ["笨蛋","bèndàn","tontolone","alla lettera uovo stupido"],
+  ["吃货","chīhuò","mangione","uno che vive per mangiare"],
+  ["屁股","pìgu","sedere",""],
+  ["放屁","fàngpì","fare una puzzetta",""],
+  ["打嗝","dǎgé","fare un ruttino",""],
+  ["懒虫","lǎnchóng","pigrone","alla lettera insetto pigro"],
+  ["小猪","xiǎo zhū","porcellino",""],
+  ["猫头鹰","māotóuyīng","gufo","alla lettera aquila con la testa di gatto"],
+  ["长颈鹿","chángjǐnglù","giraffa","alla lettera cervo dal collo lungo"],
+  ["袋鼠","dàishǔ","canguro","alla lettera topo con la tasca"],
+  ["熊猫","xióngmāo","panda","alla lettera orso gatto"],
+  ["河马","hémǎ","ippopotamo","alla lettera cavallo di fiume"],
+  ["海豚","hǎitún","delfino","alla lettera maialino di mare"],
+  ["企鹅","qǐ'é","pinguino","alla lettera oca in punta di piedi"],
+  ["蝙蝠","biānfú","pipistrello",""],
+  ["蘑菇","mógu","fungo",""],
+  ["披萨","pīsà","pizza",""],
+  ["脚丫","jiǎoyā","piedino",""],
+  ["臭脚","chòujiǎo","piedi puzzolenti",""],
+  ["小狗","xiǎo gǒu","cagnolino",""],
+  ["喵","miāo","miao",""],
+  ["汪汪","wāngwāng","bau bau",""],
+  ["哈哈哈","hāhāhā","ahahah",""],
+  ["胖乎乎","pànghūhū","cicciottello",""],
+  ["瞌睡虫","kēshuìchóng","dormiglione","alla lettera insetto del sonnellino"],
+  ["鼻涕","bítì","moccio",""],
+  ["挠痒痒","náo yǎngyang","fare il solletico",""],
+  ["肚子饿","dùzi è","ho la pancia vuota",""],
+  ["啰嗦","luōsuo","uno che parla troppo",""],
+  ["糊涂","hútu","rimbambito",""],
+  ["二百五","èrbǎiwǔ","scemo","alla lettera duecentocinquanta"],
+  ["马屁精","mǎpìjīng","leccapiedi","alla lettera spirito della puzzetta di cavallo"],
+  ["书呆子","shūdāizi","secchione",""],
+  ["夜猫子","yèmāozi","nottambulo","alla lettera gatto della notte"],
+  ["吃醋","chīcù","essere geloso","alla lettera mangiare aceto"],
+  ["电脑","diànnǎo","computer","alla lettera cervello elettrico"],
+  ["茶","chá","tè",""],
+  ["针灸","zhēnjiǔ","agopuntura",""],
+  ["瑜伽","yújiā","yoga",""],
+  ["贝斯","bèisī","basso, lo strumento",""],
+  ["想你","xiǎng nǐ","mi manchi",""],
+  ["亲亲","qīnqīn","bacino",""],
+  ["抱抱","bàobào","abbraccino",""],
+  ["小笨蛋","xiǎo bèndàn","scemotto",""],
+  ["臭豆腐","chòu dòufu","tofu puzzolente",""],
+  ["打呼噜","dǎ hūlu","russare",""],
+  ["流口水","liú kǒushuǐ","sbavare",""],
+  ["发呆","fādāi","fissare il vuoto",""]
+];
+let noteText="", noteTimer=null;
+function hideNote(){ $("note").hidden=true; clearTimeout(noteTimer); }
+function showNote(parts, text){
+  const n=$("note"); n.hidden=true; void n.offsetWidth; n.innerHTML="";
+  for(const [cls,t] of parts){ if(!t) continue; const e=document.createElement(cls==="small"?"small":"span"); if(cls && cls!=="small") e.className=cls; e.textContent=t; n.append(e); }
+  noteText=text; n.hidden=false; blip(); setTimeout(blip,140);
+  clearTimeout(noteTimer); noteTimer=setTimeout(hideNote, 14000);
+}
+$("joke").addEventListener("click",()=>{ const j=nextJoke(); showNote([["",j],["small","tear it off to copy"]], j); });
+$("word").addEventListener("click",()=>{
+  const d=new Date(), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000), w=WORDS[day%WORDS.length];
+  showNote([["small","word of the day"],["zh",w[0]],["py",w[1]],["it",w[2]],["small",w[3]]], w[0]+" ("+w[1]+") "+w[2]);
 });
 $("note").addEventListener("click",()=>{
-  const n=$("note"), t=lastJoke>=0 ? JOKES[lastJoke] : "";
+  const n=$("note"), t=noteText;
   $("outText").textContent=t;
   const ok=()=>{ $("outTitle").textContent="Copied"; }, ko=()=>{ $("outTitle").textContent="Select to copy"; };
   try{ navigator.clipboard.writeText(t).then(ok,ko); }catch(e){ ko(); }
   if(!calm){ const r=n.getBoundingClientRect(), c=n.cloneNode(true); c.removeAttribute("id"); c.classList.add("slip");
     c.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;right:auto;bottom:auto;--dx:"+(Math.random()*60-30)+"px;--rot:"+(Math.random()*30-15)+"deg";
     document.body.appendChild(c); c.addEventListener("animationend",()=>c.remove()); ripSound(); }
-  hideJoke();
+  hideNote();
 });
 
 // doodles that pop up along the road
@@ -403,11 +502,11 @@ setInterval(doodle, 1900); doodle();
 // the background keeps sketching itself: doodles draw in, drift and fade, never the same twice
 const NS="http://www.w3.org/2000/svg", COLS=4, ROWS=8, busy=new Set();
 function sketch(still){
-  const sky=$("sky"); if(busy.size>=12) return;
+  const sky=$("sky"); if(busy.size>=16) return;
   let c; do{ c=Math.floor(Math.random()*COLS*ROWS); }while(busy.has(c));
   busy.add(c);
   const sv=document.createElementNS(NS,"svg"), pa=document.createElementNS(NS,"path");
-  const size=30+Math.random()*34, life=7+Math.random()*8;
+  const size=30+Math.random()*34, life=2.8+Math.random()*2.6;
   sv.setAttribute("viewBox","0 0 24 24"); pa.setAttribute("pathLength","1");
   pa.setAttribute("d",DOODLES[Math.floor(Math.random()*DOODLES.length)]);
   sv.style.cssText="width:"+size+"px;height:"+size+"px;left:"+((c%COLS+Math.random()*.6)*100/COLS)+"%;top:"+((Math.floor(c/COLS)+Math.random()*.6)*100/ROWS)+"%;stroke:"+INKS[Math.floor(Math.random()*INKS.length)]
@@ -417,7 +516,7 @@ function sketch(still){
   sv.appendChild(pa); sky.appendChild(sv);
 }
 if(calm){ for(let k=0;k<10;k++) sketch(true); }
-else { for(let k=0;k<7;k++) setTimeout(sketch, k*350); setInterval(sketch, 900); }
+else { for(let k=0;k<9;k++) setTimeout(sketch, k*120); setInterval(sketch, 260); }
 
 // little hearts keep rising from Lea
 function puff(){
@@ -431,19 +530,27 @@ function puff(){
 setInterval(puff, 1700);
 addEventListener("resize",tick);
 
-// generative ambient music: single soft notes on loops of different lengths that never line up the same way twice
-let out=null, timer=null;
-const LOOPS=[[130.81,37.3,1],[196,43.9,1],[261.63,31.7,0],[293.66,55.1,0],[329.63,40.3,0],[392,58.7,1],[440,49.9,0],[523.25,67.1,0],[659.25,79.3,0]].map(l=>({f:l[0],every:l[1],pad:l[2],next:0}));
+// generative ambient music: a very soft felt piano on loops of different lengths, over a slow breathing bed of low tones
+let out=null, timer=null, thump=null;
+const LOOPS=[[196,43.9],[261.63,31.7],[293.66,55.1],[329.63,40.3],[392,58.7],[440,49.9],[523.25,67.1],[659.25,79.3]].map(l=>({f:l[0],every:l[1],next:0}));
 const hz = i => 261.63*Math.pow(2,([0,2,4,7,9][((i%5)+5)%5]+12*Math.floor(i/5))/12);
-function voice(f,t,pad){
-  const o=ac.createOscillator(), o2=ac.createOscillator(), o3=ac.createOscillator(), v=ac.createGain(), v2=ac.createGain(), v3=ac.createGain();
-  o.frequency.value=f; o2.frequency.value=f*2; o3.type="triangle"; o3.frequency.value=f*1.003; v2.gain.value=pad?.05:.14; v3.gain.value=.22;
-  const g=pad?.085:.12, end=t+(pad?20:16);
-  v.gain.setValueAtTime(0,t);
-  if(pad){ v.gain.linearRampToValueAtTime(g,t+4.5); v.gain.setValueAtTime(g,t+8); } else v.gain.linearRampToValueAtTime(g,t+.04);
-  v.gain.exponentialRampToValueAtTime(.0001,end);
-  o.connect(v); o2.connect(v2); v2.connect(v); o3.connect(v3); v3.connect(v); v.connect(out);
-  [o,o2,o3].forEach(x=>{ x.start(t); x.stop(end+.1); });
+function voice(f,t){
+  const v=ac.createGain(), lp=ac.createBiquadFilter(), end=t+12; lp.type="lowpass"; lp.frequency.value=Math.min(1700,f*3); lp.Q.value=.2;
+  for(const [m,g] of [[1,1],[1.0025,.45],[2,.06],[3,.02]]){ const o=ac.createOscillator(), og=ac.createGain(); o.frequency.value=f*m; og.gain.value=g; o.connect(og); og.connect(v); o.start(t); o.stop(end+.1); }
+  v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(.075,t+.04); v.gain.exponentialRampToValueAtTime(.02,t+2.5); v.gain.exponentialRampToValueAtTime(.0001,end);
+  v.connect(lp); lp.connect(out);
+  const n=ac.createBufferSource(), nl=ac.createBiquadFilter(), ng=ac.createGain(); n.buffer=thump; nl.type="lowpass"; nl.frequency.value=320; ng.gain.value=.05;   // the felt hammer
+  n.connect(nl); nl.connect(ng); ng.connect(out); n.start(t);
+}
+function bed(){
+  const all=ac.createGain(), lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=480; lp.Q.value=.3;
+  all.gain.setValueAtTime(0,ac.currentTime); all.gain.linearRampToValueAtTime(.55,ac.currentTime+10);
+  [[65.41,23],[98,17],[130.81,29],[164.81,19],[196,31],[293.66,37]].forEach(([f,per],k)=>{
+    const g=ac.createGain(), lfo=ac.createOscillator(), lg=ac.createGain(); g.gain.value=.05; lfo.frequency.value=1/per; lg.gain.value=.035; lfo.connect(lg); lg.connect(g.gain); lfo.start(ac.currentTime+k*.7);
+    for(const d of [-5,5]){ const o=ac.createOscillator(); o.type="triangle"; o.frequency.value=f; o.detune.value=d; o.connect(g); o.start(); }
+    g.connect(lp);
+  });
+  lp.connect(all); all.connect(out);
 }
 function blip(){
   if(!ac || ac.state!=="running") return;
@@ -454,11 +561,11 @@ function blip(){
 }
 function sched(){
   const now=ac.currentTime;
-  for(const l of LOOPS) while(l.next < now+.5){ voice(l.f, Math.max(l.next,now), l.pad); l.next += l.every; }
+  for(const l of LOOPS) while(l.next < now+.5){ voice(l.f, Math.max(l.next,now)); l.next += l.every; }
 }
 $("sound").addEventListener("click",()=>{
   const b=$("sound");
-  if(timer){ clearInterval(timer); timer=null; ac.suspend(); b.setAttribute("aria-pressed","false"); b.textContent="Sound off"; return; }
+  if(timer){ clearInterval(timer); timer=null; ac.suspend(); b.setAttribute("aria-pressed","false"); b.textContent="♪ off"; return; }
   try{
     if(!ac){
       ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -466,12 +573,14 @@ $("sound").addEventListener("click",()=>{
       const lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2400;
       const len=Math.floor(ac.sampleRate*7), ir=ac.createBuffer(2,len,ac.sampleRate);
       for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
-      const rv=ac.createConvolver(), wet=ac.createGain(), dry=ac.createGain(); rv.buffer=ir; wet.gain.value=.5; dry.gain.value=.55;
+      const rv=ac.createConvolver(), wet=ac.createGain(), dry=ac.createGain(); rv.buffer=ir; wet.gain.value=.65; dry.gain.value=.45;
       out.connect(lp); lp.connect(dry); dry.connect(ac.destination); lp.connect(rv); rv.connect(wet); wet.connect(ac.destination);
+      thump=ac.createBuffer(1,Math.floor(ac.sampleRate*.05),ac.sampleRate); { const d=thump.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length); }
+      bed();
     }
-    ac.resume(); const t0=ac.currentTime; LOOPS.forEach((l,k)=>{ l.next = t0 + (k===2 ? .2 : k===0 ? 3 : 6+Math.random()*30); }); timer=setInterval(sched,200); sched();
-    b.setAttribute("aria-pressed","true"); b.textContent="Sound on";
-  }catch(e){ b.textContent="No sound here"; }
+    ac.resume(); const t0=ac.currentTime; LOOPS.forEach((l,k)=>{ l.next = t0 + (k===1 ? 2 : 6+Math.random()*30); }); timer=setInterval(sched,200); sched();
+    b.setAttribute("aria-pressed","true"); b.textContent="♪ on";
+  }catch(e){ b.textContent="♪ no"; }
 });
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

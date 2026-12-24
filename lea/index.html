@@ -133,8 +133,8 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .stops li{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line);font-size:18px;font-weight:600;line-height:1;min-width:0}
 .stops b{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;line-height:1}
 .stops small{color:var(--mute);font-size:15px;font-weight:500}
-.follow{align-self:flex-start;margin-top:3px;font-size:16px;font-weight:700;line-height:1;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:2px 9px 4px;white-space:nowrap}
-.follow:active{background:var(--ink);color:var(--bg)}
+.follow{color:var(--ink);font-weight:700;text-decoration:underline wavy var(--a2) 1px;text-underline-offset:3px;white-space:nowrap}
+.follow:active{color:var(--a2)}
 .stops li.done b{color:var(--a2)}
 .stops li.done b::after{content:" ✓"}
 </style>
@@ -167,7 +167,7 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
   </div>
   <div class="cap tiny"><span>Bye 24 Dec 15.30</span><span id="pct">&nbsp;</span><span>Lea</span></div>
   <ol class="stops">
-    <li id="t1"><b>09.05</b>Take off<small>Rome, TO 3911</small><a class="follow" href="https://www.flightradar24.com/data/flights/to3911" target="_blank" rel="noopener">Follow the flight ↗</a></li>
+    <li id="t1"><b>09.05</b>Take off<small>Rome, <a class="follow" href="https://www.flightradar24.com/data/flights/to3911" target="_blank" rel="noopener" aria-label="Follow flight TO 3911">TO 3911 ↗</a></small></li>
     <li id="t2"><b>11.20</b>Landing<small>Paris Orly</small></li>
     <li id="t3"><b>12.50</b>Lea<small>Fri 8 Jan 2027</small></li>
   </ol>

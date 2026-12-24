@@ -188,8 +188,11 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .cell.wide{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px;border-left:0;margin-top:5px;padding:11px 10px 13px;
   clip-path:polygon(0 0,100% 0,100% 92%,93% 100%,84% 93%,73% 100%,61% 94%,50% 100%,38% 93%,27% 100%,15% 94%,6% 100%,0 93%)}
 .cell.wide .val{font-size:clamp(26px,8vw,34px);font-weight:700;letter-spacing:-.05em}
+.cell.wide{min-height:66px;align-items:center}
 .cell.wide .what{font-size:22px;font-weight:600;line-height:.95;flex:1;min-width:0}
 .cell.wide .pill{flex:none;align-self:center;border:1px solid var(--pen);border-radius:999px;padding:2px 12px 4px;font-size:17px;font-weight:600}
+.cell.wide .val,.cell.wide .what{transition:transform .18s ease-in,opacity .18s ease-in}
+.cell.wide.flip .val,.cell.wide.flip .what{transform:translateY(-70%) rotate(-3deg);opacity:0}
 .cell.torn{visibility:hidden}
 .cell.regrow{animation:regrow .35s ease-out}
 .slip{position:fixed;z-index:9;margin:0;pointer-events:none;filter:drop-shadow(0 6px 8px #1b161355);animation:tear .95s cubic-bezier(.3,0,.7,1) forwards}
@@ -204,7 +207,7 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
     <button class="cell" data-u="minutes"><span class="tiny">Minutes</span><span class="val">&nbsp;</span></button>
     <button class="cell" data-u="hours"><span class="tiny">Hours</span><span class="val">&nbsp;</span></button>
     <button class="cell" data-u="days"><span class="tiny">Days</span><span class="val">&nbsp;</span></button>
-    <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what" id="sillyName">silly units</span><span class="pill">Copy</span></button>
+    <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what"><span id="sillyName">silly units</span> until Lea</span><span class="pill">Copy</span></button>
   </div>
   <div class="out" aria-live="polite"><span class="tiny" id="outTitle">Tear one off to copy it</span><output id="outText"></output></div>
 </section>
@@ -218,12 +221,19 @@ const LANDING = Date.UTC(2027,0,8,10,20,0);
 const LEA = LANDING + 90*60*1000;                // 12.50 in Paris
 
 const SILLY = [
-  [2,"bars of 4/4 at 120 bpm"],[273,"performances of John Cage's 4'33''"],[600,"pots of pasta al dente"],
-  [900,"Ravel's Boléros"],[6,"yawns"],[0.35,"blinks"],[120,"espressos at the bar"],[8100,"Rome to Paris flights"],
-  [3155.76,"microcenturies"],[180,"slow croissants"],[5400,"rides from Orly to Lea's"],
-  [1209600,"fortnights"],[2551443,"full moons"],[28800,"nights of sleep"]
+  [90,"pizzas baked in a wood oven"],[25,"espresso shots pulled"],[900,"cat naps"],[.25,"puppy tail wags"],[30,"downward dogs held"],
+  [1800,"acupuncture sessions"],[180,"cups of tea steeped"],[7200,"films watched to the credits"],[1/24,"film frames at 24 a second"],[1080,"mushroom risottos stirred"],
+  [120,"Paris metro stops"],[600,"laps around the Colosseum"],[900,"climbs up the Eiffel Tower stairs"],[4200,"trains from Naples to Rome"],[.86,"heartbeats"],
+  [4,"slow breaths"],[.5,"tiny footsteps"],[.08,"bat wing flaps"],[1500,"baguettes baked"],[8,"lame jokes told"],
+  [4500,"yoga classes"],[2,"bars of 4/4 at 120 bpm"],[273,"performances of John Cage's 4'33''"],[600,"pots of pasta al dente"],[900,"Ravel's Boléros"],
+  [6,"yawns"],[.35,"blinks"],[8100,"Rome to Paris flights"],[3155.76,"microcenturies"],[180,"slow croissants"],
+  [5400,"rides from Orly to Lea's"],[1209600,"fortnights"],[2551443,"full moons"],[28800,"nights of sleep"],[300,"moka pots gurgling"],
+  [45,"bass lines played once through"],[10,"cat stretches"],[3600,"hours of staring at this counter"],[240,"songs on repeat"],[86400,"sunsets"]
 ];
-let iSilly = Math.floor(Math.random()*SILLY.length);
+// a shuffled bag, so every unit shows once before any comes back
+let bag=[], iSilly=0;
+function nextSilly(){ if(!bag.length){ bag=SILLY.map((_,k)=>k); for(let k=bag.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [bag[k],bag[j]]=[bag[j],bag[k]]; } if(bag[bag.length-1]===iSilly && bag.length>1) bag.unshift(bag.pop()); } iSilly=bag.pop(); }
+nextSilly();
 
 const $ = id => document.getElementById(id);
 var ac=null;
@@ -247,7 +257,7 @@ function value(u){
   if(u==="hours")   return [num(r/3600,1),"hours"];
   if(u==="days")    return [num(r/86400,2),"days"];
   const [sec,name] = SILLY[iSilly], q = r/sec;
-  return [num(q, q<100?2:0), name];
+  return [num(q, q<10?2:q<100?1:0), name];
 }
 
 function tick(){
@@ -272,7 +282,13 @@ function tick(){
   document.querySelectorAll(".cell").forEach(b=>{ b.querySelector(".val").textContent = value(b.dataset.u)[0]; });
   $("sillyName").textContent = SILLY[iSilly][1];
 }
-tick(); setInterval(tick, 250);
+tick(); setInterval(tick, 100);
+let sillyAt=Date.now();
+setInterval(()=>{
+  const w=document.querySelector(".cell.wide"); if(Date.now()-sillyAt<5500 || w.classList.contains("torn")) return;
+  sillyAt=Date.now(); w.classList.add("flip");
+  setTimeout(()=>{ nextSilly(); tick(); }, 180); setTimeout(()=>w.classList.remove("flip"), 380);
+}, 500);
 
 document.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{
   const [n,name] = value(b.dataset.u);
@@ -283,7 +299,7 @@ document.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{
   const ko = ()=>{ $("outTitle").textContent="Select to copy";
     try{ const s=getSelection(), g=document.createRange(); g.selectNodeContents($("outText")); s.removeAllRanges(); s.addRange(g);}catch(e){} };
   try{ navigator.clipboard.writeText(t).then(ok,ko); }catch(e){ ko(); }
-  if(b.dataset.u==="silly"){ iSilly=(iSilly+1)%SILLY.length; tick(); }
+  if(b.dataset.u==="silly") setTimeout(()=>{ nextSilly(); tick(); sillyAt=Date.now(); }, 650);
 }));
 
 // copying tears the slip of paper off

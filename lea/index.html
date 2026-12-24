@@ -432,14 +432,14 @@ addEventListener("resize",tick);
 
 // generative ambient music: single soft notes on loops of different lengths that never line up the same way twice
 let out=null, timer=null;
-const LOOPS=[[130.81,19.7,1],[196,23.1,1],[261.63,17.3,0],[293.66,29.9,0],[329.63,21.7,0],[392,31.3,1],[440,26.9,0],[523.25,37.3,0],[659.25,43.1,0]].map(l=>({f:l[0],every:l[1],pad:l[2],next:0}));
+const LOOPS=[[130.81,37.3,1],[196,43.9,1],[261.63,31.7,0],[293.66,55.1,0],[329.63,40.3,0],[392,58.7,1],[440,49.9,0],[523.25,67.1,0],[659.25,79.3,0]].map(l=>({f:l[0],every:l[1],pad:l[2],next:0}));
 const hz = i => 261.63*Math.pow(2,([0,2,4,7,9][((i%5)+5)%5]+12*Math.floor(i/5))/12);
 function voice(f,t,pad){
   const o=ac.createOscillator(), o2=ac.createOscillator(), o3=ac.createOscillator(), v=ac.createGain(), v2=ac.createGain(), v3=ac.createGain();
   o.frequency.value=f; o2.frequency.value=f*2; o3.type="triangle"; o3.frequency.value=f*1.003; v2.gain.value=pad?.05:.14; v3.gain.value=.22;
-  const g=pad?.085:.12, end=t+(pad?13:10);
+  const g=pad?.085:.12, end=t+(pad?20:16);
   v.gain.setValueAtTime(0,t);
-  if(pad){ v.gain.linearRampToValueAtTime(g,t+2.4); v.gain.setValueAtTime(g,t+5); } else v.gain.linearRampToValueAtTime(g,t+.04);
+  if(pad){ v.gain.linearRampToValueAtTime(g,t+4.5); v.gain.setValueAtTime(g,t+8); } else v.gain.linearRampToValueAtTime(g,t+.04);
   v.gain.exponentialRampToValueAtTime(.0001,end);
   o.connect(v); o2.connect(v2); v2.connect(v); o3.connect(v3); v3.connect(v); v.connect(out);
   [o,o2,o3].forEach(x=>{ x.start(t); x.stop(end+.1); });
@@ -463,12 +463,12 @@ $("sound").addEventListener("click",()=>{
       ac=new (window.AudioContext||window.webkitAudioContext)();
       out=ac.createGain(); out.gain.value=.8;
       const lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2400;
-      const len=Math.floor(ac.sampleRate*5), ir=ac.createBuffer(2,len,ac.sampleRate);
+      const len=Math.floor(ac.sampleRate*7), ir=ac.createBuffer(2,len,ac.sampleRate);
       for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
       const rv=ac.createConvolver(), wet=ac.createGain(), dry=ac.createGain(); rv.buffer=ir; wet.gain.value=.5; dry.gain.value=.55;
       out.connect(lp); lp.connect(dry); dry.connect(ac.destination); lp.connect(rv); rv.connect(wet); wet.connect(ac.destination);
     }
-    ac.resume(); const t0=ac.currentTime; LOOPS.forEach((l,k)=>{ l.next = t0 + (k===2 ? .2 : k===0 ? 1.5 : 2+Math.random()*14); }); timer=setInterval(sched,200); sched();
+    ac.resume(); const t0=ac.currentTime; LOOPS.forEach((l,k)=>{ l.next = t0 + (k===2 ? .2 : k===0 ? 3 : 6+Math.random()*30); }); timer=setInterval(sched,200); sched();
     b.setAttribute("aria-pressed","true"); b.textContent="Sound on";
   }catch(e){ b.textContent="No sound here"; }
 });

@@ -19,13 +19,13 @@
 html,body{height:100%;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--hand);overflow:hidden;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:var(--grain);mix-blend-mode:multiply;
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:var(--grain);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .tiny{font-family:var(--hand);font-size:16px;line-height:1;font-weight:500;color:var(--mute)}
 .name{white-space:nowrap;font-family:var(--hand);font-weight:700;font-size:25px;line-height:1;transform:rotate(-3deg)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #sky svg{position:absolute;overflow:visible;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:hover var(--life) linear forwards}
-#sky path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease-out forwards}
+#sky path{animation:draw .9s ease-out forwards}
 @keyframes hover{0%{opacity:0;transform:translate(0,0) rotate(var(--rot))}10%,82%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot) + var(--spin)))}}
 @keyframes draw{to{stroke-dashoffset:0}}
 main{position:relative;z-index:1;height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px;
@@ -39,7 +39,7 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 </style>
 </head>
 <body data-look="1">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+
 <div id="sky" aria-hidden="true"></div>
 <main>
 
@@ -59,20 +59,24 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .decor{position:absolute;inset:0;pointer-events:none}
 .decor>*{position:absolute;display:none}
 /* three flat shapes, the small one carries the progress */
-[data-look="1"] .c1,[data-look="1"] .c2{filter:url(#wob)}
-[data-look="1"] .c1{display:block;right:-16%;top:0;width:54%;aspect-ratio:1;border-radius:50%;background:var(--a3);animation:breathe 7s ease-in-out infinite alternate}
+[data-look="1"] .c1{display:block;right:-16%;top:0;height:min(92%,215px);aspect-ratio:1;border-radius:47% 53% 52% 48% / 51% 46% 54% 49%;background:var(--a3);animation:breathe 7s ease-in-out infinite alternate}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05) translate(-2%,2%)}}
 @keyframes tilt{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-[data-look="1"] .c2{display:block;right:24%;top:2%;width:30%;aspect-ratio:2;border-radius:999px 999px 0 0;background:var(--a2);animation:bob 5s ease-in-out infinite}
+[data-look="1"] .c2{display:block;right:24%;top:2%;width:30%;aspect-ratio:2;border-radius:92% 100% 6% 4% / 100% 94% 5% 7%;background:var(--a2);animation:bob 5s ease-in-out infinite}
 [data-look="1"] .burst{display:grid;place-items:center;right:4%;top:20%;width:70px;height:70px;border-radius:50%;background:var(--a4);color:var(--dark);animation:tilt 2.6s ease-in-out infinite alternate;font-family:var(--hand);font-weight:700;font-size:16px;line-height:.95;text-align:center}
 .burst b{font-family:var(--display);display:block;font-size:22px;font-weight:700;letter-spacing:-.04em}
 .count{position:relative;display:flex;align-items:flex-end;gap:16px}
-.count b{font-family:var(--display);font-weight:700;font-size:min(48vw,32vh,220px);line-height:.76;letter-spacing:-.075em;font-variant-numeric:lining-nums;margin-left:-.05em}
+.count b{font-family:var(--display);font-weight:700;font-size:var(--num,min(48vw,30vh,220px));line-height:.76;letter-spacing:-.075em;font-variant-numeric:lining-nums;margin-left:-.05em}
 .count div{display:flex;flex-direction:column;gap:5px;padding-bottom:4px}
 .unit{font-family:var(--hand);font-weight:700;font-size:clamp(30px,9vw,38px);line-height:.8;transform:rotate(-4deg);transform-origin:0 100%}
 .hms{font-family:var(--display);font-weight:300;font-size:clamp(24px,7vw,32px);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;line-height:1}
 .line{position:relative;margin:10px 0 0;font-size:21px;font-weight:500;line-height:1.05;max-width:30ch;color:var(--ink)}
-@media (max-height:600px){.line{display:none}}
+body.noline .line{display:none}
+body.short main{gap:8px}
+body.short .track{height:72px}
+body.short .cell.wide{min-height:54px}
+body.tiny .stops small,body.tiny .out{display:none}
+body.tiny .track{height:60px}
 .note{position:absolute;left:-2px;right:14%;bottom:-6px;z-index:4;background:#fffaf0;color:#1b1613;border:0;text-align:left;font-family:var(--hand);font-size:21px;font-weight:600;line-height:1.02;padding:14px 14px 15px;transform:rotate(-2deg);filter:drop-shadow(0 4px 6px #1b161350);
   clip-path:polygon(0 4%,9% 0,22% 5%,37% 1%,52% 5%,68% 0,83% 4%,100% 0,100% 100%,0 100%);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1)}
 .note::before{content:"";position:absolute;left:42%;top:-2px;width:54px;height:15px;background:#ffcf33aa;transform:rotate(3deg)}
@@ -137,7 +141,7 @@ button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .stops b{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;line-height:1}
 .stops small{color:var(--mute);font-size:15px;font-weight:500}
 .follow{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
-.follow span{text-decoration:underline wavy var(--a2) 1px;text-underline-offset:3px;white-space:nowrap}
+.follow span{text-decoration:underline;-webkit-text-decoration-color:var(--a2);text-decoration-color:var(--a2);-webkit-text-decoration-style:wavy;text-decoration-style:wavy;text-underline-offset:3px;white-space:nowrap}
 .follow:active b,.follow:active span{color:var(--a2)}
 .stops li.done b{color:var(--a2)}
 .stops li.done b::after{content:" ✓"}
@@ -523,13 +527,14 @@ function sketch(still){
   busy.add(c);
   const sv=document.createElementNS(NS,"svg"), pa=document.createElementNS(NS,"path");
   const size=30+Math.random()*34, life=2.8+Math.random()*2.6;
-  sv.setAttribute("viewBox","0 0 24 24"); pa.setAttribute("pathLength","1");
+  sv.setAttribute("viewBox","0 0 24 24");
   pa.setAttribute("d",DOODLES[Math.floor(Math.random()*DOODLES.length)]);
   sv.style.cssText="width:"+size+"px;height:"+size+"px;left:"+((c%COLS+Math.random()*.6)*100/COLS)+"%;top:"+((Math.floor(c/COLS)+Math.random()*.6)*100/ROWS)+"%;stroke:"+INKS[Math.floor(Math.random()*INKS.length)]
     +";--o:"+(.2+Math.random()*.22).toFixed(2)+";--life:"+life.toFixed(1)+"s;--rot:"+(Math.random()*50-25)+"deg;--spin:"+(Math.random()*30-15)+"deg;--dx:"+(Math.random()*50-25)+"px;--dy:"+(Math.random()*50-25)+"px";
-  if(still){ sv.style.animation="none"; sv.style.opacity=".22"; sv.style.transform="rotate("+(Math.random()*50-25)+"deg)"; pa.style.animation="none"; pa.style.strokeDashoffset="0"; }
+  if(still){ sv.style.animation="none"; sv.style.opacity=".22"; sv.style.transform="rotate("+(Math.random()*50-25)+"deg)"; pa.style.animation="none"; }
   else sv.addEventListener("animationend",e=>{ if(e.target===sv){ sv.remove(); busy.delete(c); } });
   sv.appendChild(pa); sky.appendChild(sv);
+  if(!still){ let L=200; try{ L=Math.ceil(pa.getTotalLength())+2; }catch(e){} pa.style.strokeDasharray=L; pa.style.strokeDashoffset=L; }
 }
 if(calm){ for(let k=0;k<10;k++) sketch(true); }
 else { for(let k=0;k<9;k++) setTimeout(sketch, k*120); setInterval(sketch, 260); }
@@ -540,11 +545,20 @@ function puff(){
   const h=$("her"), sv=document.createElementNS(NS,"svg"), pa=document.createElementNS(NS,"path");
   sv.setAttribute("viewBox","0 0 24 24"); sv.setAttribute("class","puff");
   pa.setAttribute("d","M12 20c-5-4-8-7-8-10.500 0-4.500 6-5.500 8-1.500 2-4 8-3 8 1.500 0 3.500-3 6.500-8 10.500z");
-  sv.style.cssText="left:"+(h.offsetLeft+18+Math.random()*10)+"px;top:"+(h.offsetTop-4)+"px;--dx:"+(Math.random()*30-22)+"px";
+  sv.style.cssText="left:"+((parseFloat(h.style.left)||0)+18+Math.random()*10)+"px;top:"+((parseFloat(h.style.top)||0)-4)+"px;--dx:"+(Math.random()*30-22)+"px";
   sv.appendChild(pa); $("track").appendChild(sv); sv.addEventListener("animationend",()=>sv.remove());
 }
 setInterval(puff, 1700);
-addEventListener("resize",tick);
+function fit(){
+  const H=innerHeight, W=Math.min(innerWidth,460), b=document.body, hero=document.querySelector(".hero"), line=$("line");
+  b.classList.toggle("short",H<660); b.classList.toggle("tiny",H<570); b.classList.remove("noline");
+  let room=hero.clientHeight-line.offsetHeight-12;
+  if(room<96){ b.classList.add("noline"); room=hero.clientHeight-4; }
+  hero.style.setProperty("--num", Math.max(64, Math.min(W*.48, room/.8, 220))+"px");
+  tick();
+}
+addEventListener("resize",fit); addEventListener("orientationchange",()=>setTimeout(fit,300));
+fit(); setTimeout(fit,400); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
 // generative ambient music: a very soft felt piano on loops of different lengths, over a slow breathing bed of low tones
 let out=null, timer=null, thump=null;

@@ -6,229 +6,231 @@
 <title>Lea Counter</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#efe6d3">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#f7f4ec">
 <meta name="apple-mobile-web-app-title" content="Lea Counter">
-<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, based on a Rome to Paris flight plus an hour and a half of travel. It shows days, hours, minutes and seconds left, the trip plan with two hand-drawn stick figures on a winding road, one walking with a keyboard under his arm toward the other who waves, a self-drawing background of doodles such as the Eiffel tower, pizza, cats, a puppy, mushrooms, tea, yoga, music and film, handwritten labels a button for lame jokes that never repeat, a silly Chinese and Italian word of the day and a link to follow the flight and optional slow ambient generative music, plus a short guide for saving it to the iPhone Home Screen, and paper slips you tear off to copy the count to the clipboard in seconds, minutes, hours, days or silly units. Light paper poster look with tight bold grotesk numerals, three flat shapes in pink, tomato and yellow, hairlines and print grain.">
-<style>@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(caveat-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(caveat-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn like a ballpoint sketch on ruled paper. A hand-drawn map of France and Italy shows the flight route from Rome to Paris with silly numbered stops and a stick figure walking along it. Odd creatures such as a monster made of little feet pop up on the map and can be tapped to catch them for a score. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
+<style>@font-face{font-family:"Reenie Beanie";font-style:normal;font-weight:400;font-display:swap;src:url(reenie-beanie.woff2) format("woff2")}</style>
 <style>
-/* one phone screen, no scroll. paper poster: Helvetica numbers, handwritten words, three flat shapes, hairlines, print grain */
-:root{--bg:#efe6d3;--ink:#1b1613;--mute:#7b7166;--line:#1b161338;--a1:#3550f0;--a2:#f04e2a;--a3:#ffb0cf;--a4:#ffcf33;--dark:#1b1613;
-  --display:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--body:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--hand:"Caveat","Bradley Hand","Segoe Print",cursive;--grain:.13;color-scheme:light}
+/* one phone screen. a ballpoint drawing on ruled paper: blue pen, red pen, nothing else. every letter sits a little differently */
+:root{--paper:#f7f4ec;--pen:#1c36c9;--red:#d8362f;--soft:#1c36c955;--slip:#fffdf8;
+  --hand:"Reenie Beanie","Bradley Hand","Marker Felt",cursive;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--hand);position:relative;min-height:var(--h,100svh);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:var(--grain);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
-.tiny{font-family:var(--hand);font-size:16px;line-height:1;font-weight:500;color:var(--mute)}
-.name{white-space:nowrap;font-family:var(--hand);font-weight:700;font-size:25px;line-height:1;transform:rotate(-3deg)}
-#sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#sky svg{position:absolute;overflow:visible;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:hover var(--life) linear forwards}
-#sky path{animation:draw .9s ease-out forwards}
-@keyframes hover{0%{opacity:0;transform:translate(0,0) rotate(var(--rot))}10%,82%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot) + var(--spin)))}}
-@keyframes draw{to{stroke-dashoffset:0}}
-main{position:relative;z-index:1;box-sizing:border-box;height:var(--h,100svh);min-height:540px;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px;
-  padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(3%,-2%) scale(1.05)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+body{position:relative;min-height:var(--h,100svh);overflow-x:hidden;background:var(--paper);color:var(--pen);font-family:var(--hand);font-size:22px;line-height:1;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(#1c36c916 1px,transparent 1px);background-size:100% 26px}
+main{position:relative;z-index:1;height:var(--h,100svh);min-height:540px;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:8px;
+  padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:none;border:0;padding:0}
+button:focus-visible,.stop:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ch{display:inline-block;white-space:pre;margin:0 -.015em;transform:translateY(var(--y,0)) rotate(var(--r,0)) scale(var(--s,1))}
+@keyframes step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(26deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes pop{0%{transform:scale(0) rotate(var(--rot))}14%{transform:scale(1.25) rotate(var(--rot))}22%,82%{transform:scale(1) rotate(var(--rot));opacity:1}100%{transform:scale(.5) rotate(var(--rot));opacity:0}}
+@keyframes waddle{0%{transform:translateX(0) rotate(-4deg)}25%{transform:translateX(var(--go)) rotate(4deg)}50%{transform:translateX(calc(var(--go)*2)) rotate(-4deg)}75%{transform:translateX(calc(var(--go)*3)) rotate(4deg)}100%{transform:translateX(calc(var(--go)*4)) rotate(-4deg);opacity:0}}
+@keyframes caught{to{transform:translateY(-46px) scale(1.5) rotate(20deg);opacity:0}}
+@keyframes noteIn{from{transform:rotate(6deg) scale(.6);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+@keyframes tear{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-1px,3px) rotate(-2.5deg)}22%{transform:translate(2px,9px) rotate(3deg)}100%{transform:translate(var(--dx),150px) rotate(var(--rot));opacity:0}}
+@keyframes regrow{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-look="1">
-
-<div id="sky" aria-hidden="true"></div>
+<body>
 <main>
 
 <style>
-.sound{background:none;border:1px solid var(--ink);border-radius:999px;padding:3px 11px 4px;font-size:17px;line-height:1;font-weight:600;white-space:nowrap}
-.btns{display:flex;gap:5px}
-.sound[aria-pressed="true"]{background:var(--a4);border-color:var(--a4);color:var(--dark)}
-.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex:none}
+.name{font-size:31px;white-space:nowrap}
+.btns{display:flex;gap:14px}
+.btns button{font-size:23px;border-bottom:1.5px solid var(--pen);padding:0 1px 1px;white-space:nowrap}
+.btns button[aria-pressed="true"]{color:var(--red);border-color:var(--red)}
 </style>
 <header class="top">
-  <span class="name">Lea Counter</span>
-  <div class="btns"><button class="sound" id="joke">Lame jokes</button><button class="sound" id="word">Word</button><button class="sound" id="sound" aria-pressed="false" aria-label="Sound">♪ off</button></div>
+  <span class="name ink">Lea Counter</span>
+  <div class="btns"><button id="joke" class="ink">lame jokes</button><button id="word" class="ink">word</button><button id="sound" aria-pressed="false" aria-label="Sound">♪ off</button></div>
 </header>
 
 <style>
-.hero{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
-.decor{position:absolute;inset:0;pointer-events:none}
-.decor>*{position:absolute;display:none}
-/* three flat shapes, the small one carries the progress */
-[data-look="1"] .c1{display:block;right:-16%;top:0;height:min(92%,215px);aspect-ratio:1;border-radius:47% 53% 52% 48% / 51% 46% 54% 49%;background:var(--a3);animation:breathe 7s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05) translate(-2%,2%)}}
-@keyframes tilt{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-[data-look="1"] .c2{display:block;right:24%;top:2%;width:30%;aspect-ratio:2;border-radius:92% 100% 6% 4% / 100% 94% 5% 7%;background:var(--a2);animation:bob 5s ease-in-out infinite}
-[data-look="1"] .burst{display:grid;place-items:center;right:4%;top:20%;width:70px;height:70px;border-radius:50%;background:var(--a4);color:var(--dark);animation:tilt 2.6s ease-in-out infinite alternate;font-family:var(--hand);font-weight:700;font-size:16px;line-height:.95;text-align:center}
-.burst b{font-family:var(--display);display:block;font-size:22px;font-weight:700;letter-spacing:-.04em}
-.count{position:relative;display:flex;align-items:flex-end;gap:16px}
-.count b{font-family:var(--display);font-weight:700;font-size:var(--num,min(48vw,30vh,220px));line-height:.76;letter-spacing:-.075em;font-variant-numeric:lining-nums;margin-left:-.05em}
-.count div{display:flex;flex-direction:column;gap:5px;padding-bottom:4px}
-.unit{font-family:var(--hand);font-weight:700;font-size:clamp(30px,9vw,38px);line-height:.8;transform:rotate(-4deg);transform-origin:0 100%}
-.hms{font-family:var(--display);font-weight:300;font-size:clamp(24px,7vw,32px);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;line-height:1}
-.line{position:relative;margin:10px 0 0;font-size:21px;font-weight:500;line-height:1.05;max-width:30ch;color:var(--ink)}
-body.noline .line{display:none}
-body.short main{gap:8px}
-body.short .track{height:72px}
-body.short .cell.wide{min-height:54px}
-body.tiny .stops small{display:none}
-body.tiny .track{height:60px}
-.note{position:absolute;left:-2px;right:14%;bottom:-6px;z-index:4;background:#fffaf0;color:#1b1613;border:0;text-align:left;font-family:var(--hand);font-size:21px;font-weight:600;line-height:1.02;padding:14px 14px 15px;transform:rotate(-2deg);filter:drop-shadow(0 4px 6px #1b161350);
-  clip-path:polygon(0 4%,9% 0,22% 5%,37% 1%,52% 5%,68% 0,83% 4%,100% 0,100% 100%,0 100%);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1)}
-.note::before{content:"";position:absolute;left:42%;top:-2px;width:54px;height:15px;background:#ffcf33aa;transform:rotate(3deg)}
-.note small{display:block;margin-top:6px;font-size:15px;font-weight:500;color:#7b7166}
-.note .zh{display:block;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:40px;font-weight:700;line-height:1.1}
-.note .py{display:block;font-size:19px;color:#f04e2a;margin:2px 0 4px}
-.note .it{display:block;font-size:23px}
-.note[hidden]{display:none}
-@keyframes noteIn{from{transform:rotate(6deg) scale(.6);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+.count{flex:none;display:flex;align-items:flex-end;gap:12px;padding-top:6px}
+.count b{font-weight:400;font-size:var(--num,180px);line-height:.56;letter-spacing:-.02em;-webkit-text-stroke:1.6px var(--pen)}
+.count div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.unit{font-size:38px;line-height:.8;-webkit-text-stroke:.5px var(--pen)}
+.hms{font-size:33px;line-height:.9;white-space:nowrap}
+.line{font-size:22px;line-height:.9;color:var(--red)}
 </style>
-<section class="hero" aria-label="Countdown">
-  <div class="decor" aria-hidden="true">
-    <i class="c1"></i><i class="c2"></i><i class="burst"><span id="burstPct">soon</span></i>
-  </div>
-  <div class="count">
-    <b id="d">&nbsp;</b>
-    <div>
-      <span class="unit" id="dl">days</span>
-      <span class="hms" id="hms">&nbsp;</span>
-      <span class="tiny">hours · minutes · seconds</span>
-    </div>
-  </div>
-  <button class="note" id="note" hidden></button>
-  <p class="line" id="line">until I see Lea again.</p>
+<section class="count" aria-label="Countdown">
+  <b id="d">&nbsp;</b>
+  <div><span class="unit" id="dl">days</span><span class="hms" id="hms">&nbsp;</span><span class="line" id="line">until I see Lea again</span></div>
 </section>
 
 <style>
-.trip{flex:none;display:flex;flex-direction:column;gap:7px}
-.track{position:relative;height:92px}
-.road{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.road path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.road .todo{stroke:var(--mute);stroke-width:1.6;stroke-dasharray:1 7}
-.road .gone{stroke:var(--a2);stroke-width:2.4}
-.track .kid{position:absolute;height:44px;overflow:visible;z-index:2}
-#plane{width:47px;animation:bob .45s ease-in-out infinite alternate}
-.her{width:41px;transform-origin:50% 100%;animation:sway 1.8s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2.5px) rotate(2deg)}}
-@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-.puff{position:absolute;z-index:2;width:12px;height:12px;overflow:visible;fill:var(--a2);animation:puff 2.4s ease-out forwards}
-@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-46px) scale(1.2)}}
-.kid path{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.kid .dot{stroke-width:1.8}
-.kid .c2{stroke:var(--a2)}
-.kid .c3{stroke:var(--a3)}
-.kid .fill{fill:#ffb7d355}
-.kid .hair{fill:#1b1613;stroke:none}
-.kid .face{fill:var(--bg);stroke-width:1.1}
-.kid .thin{stroke-width:.9}
-.kid .keys{fill:#fffaf0;stroke-width:1.2}
+.mapwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.map{position:relative;flex:none;width:350px;height:307px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.land path{fill:#fffdf866;stroke:var(--pen);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.faint path,.deco{fill:none;stroke:var(--pen);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.route{fill:none;stroke:var(--pen);stroke-width:1.2;stroke-dasharray:1 5;stroke-linecap:round}
+.gone{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round}
+.lbl{font-family:var(--hand);font-size:13px;fill:var(--pen)}
+.lbl.big{font-size:17px;letter-spacing:.22em;opacity:.55}
+.lbl.red{fill:var(--red)}
+.tx{display:none}
+.map.treasure{--pen:#6a3d1b;--red:#b3261e}
+.map.treasure::before{content:"";position:absolute;inset:-5px -8px;background:#ead9b3;border-radius:22px 34px 18px 30px/30px 18px 34px 20px;box-shadow:inset 0 0 34px #b3874a99;transform:rotate(-.8deg)}
+.map.treasure .tx{display:block}
+.map.treasure .route{stroke-width:1.8;stroke-dasharray:6 5}
+.map.treasure .land path{fill:#f6ead066}
+.map.metro .route{stroke-width:6;stroke-dasharray:none;opacity:.3;stroke-linejoin:round}
+.map.metro .gone{stroke-width:6;stroke-linejoin:round}
+.map.metro .stop .dot{stroke-width:2}
+.mapbtn{font-size:21px;border-bottom:1.5px solid var(--pen);white-space:nowrap}
+.stop{cursor:pointer}
+.stop .hit{fill:transparent}
+.stop .dot{fill:var(--paper);stroke:var(--pen);stroke-width:1.3}
+.stop.done .dot{fill:var(--red);stroke:var(--red)}
+.kid path{fill:none;stroke:var(--pen);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.kid .dotp{stroke-width:1.9}
+.kid .r{stroke:var(--red)}
+.kid .face{fill:var(--paper)}
+.kid .hair{fill:var(--pen);stroke:none}
+.kid .dress{fill:#d8362f22;stroke:var(--red)}
+.kid .keys{fill:var(--slip)}
 .leg{transform-box:fill-box;transform-origin:100% 0;animation:step .45s ease-in-out infinite alternate}
 .leg.b{transform-origin:0 0;animation-direction:alternate-reverse}
 .wave{transform-box:fill-box;transform-origin:100% 100%;animation:wave .55s ease-in-out infinite alternate}
 .beat{transform-box:fill-box;transform-origin:50% 50%;animation:beat 1.1s ease-in-out infinite}
-.doodle{position:absolute;z-index:1;overflow:visible;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:pop 2.6s ease-in-out forwards}
-@keyframes step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(26deg)}}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-@keyframes pop{0%{transform:scale(0) rotate(var(--rot))}12%{transform:scale(1.25) rotate(var(--rot))}20%,80%{transform:scale(1) rotate(var(--rot));opacity:1}100%{transform:scale(.6) rotate(var(--rot));opacity:0}}
-.cap{display:flex;justify-content:space-between;gap:8px}
-.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stops li{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line);font-size:18px;font-weight:600;line-height:1;min-width:0}
-.stops b{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;line-height:1}
-.stops small{color:var(--mute);font-size:15px;font-weight:500}
-.follow{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
-.follow span{text-decoration:underline;-webkit-text-decoration-color:var(--a2);text-decoration-color:var(--a2);-webkit-text-decoration-style:wavy;text-decoration-style:wavy;text-underline-offset:3px;white-space:nowrap}
-.follow:active b,.follow:active span{color:var(--a2)}
-.stops li.done b{color:var(--a2)}
-.stops li.done b::after{content:" ✓"}
+.thing{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:3;animation:pop var(--life) ease-in-out forwards}
+.thing svg{width:30px;height:30px;overflow:visible;fill:none;stroke:var(--ink,var(--pen));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.thing.monster{width:76px;height:64px;margin:-32px 0 0 -38px;animation:waddle var(--life) linear forwards}
+.thing.monster svg{width:70px;height:58px;stroke:var(--red);stroke-width:1.5}
+.thing.monster .w,.thing.monster .foot{fill:var(--slip)}
+.thing.monster .p2{stroke-width:1.9}
+.thing.monster .p{stroke-width:2.6;stroke:var(--pen)}
+.thing.got{animation:caught .45s ease-out forwards;pointer-events:none}
+.plus{position:absolute;z-index:4;font-size:26px;color:var(--red);pointer-events:none;animation:caught .7s ease-out forwards}
+.score{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:21px}
+.score b{font-weight:400;color:var(--red);font-size:25px}
 </style>
-<section class="trip" aria-label="Trip">
-  <div class="track" id="track">
-    <svg class="road" viewBox="0 0 358 92" preserveAspectRatio="none" aria-hidden="true">
-      <path class="todo" id="road" d="M26 78 C 42 54, 62 92, 88 70 S 122 34, 152 54 S 192 92, 218 68 S 252 36, 282 52 S 318 82, 338 70"/>
-      <path class="gone" id="gone" d="M26 78 C 42 54, 62 92, 88 70 S 122 34, 152 54 S 192 92, 218 68 S 252 36, 282 52 S 318 82, 338 70" stroke-dasharray="0 999"/>
-    </svg>
-    <i id="fill" hidden></i>
-    <svg id="plane" class="kid" viewBox="0 0 34 32" aria-hidden="true">
-      <path class="leg" d="M20.200 21.500c-1.500 2.800-2.600 5.600-3.900 8.600"/><path class="leg b" d="M20.200 21.500c1.300 2.900 2.900 5.500 4.300 8.500"/>
-      <path d="M20 12.300c.4 3.100-.3 6.100.2 9.200"/>
-      <path d="M20.100 15.200c-3 .9-5.600 2.400-8 4.400"/><path d="M20.100 15.200c3.100-.4 6-1.600 8.600-3.600"/>
-      <path class="face" d="M15.200 7.300c-.3-3 2-5.400 4.900-5.300 3 .1 5 2.200 4.800 5.200-.2 2.800-2.300 4.900-5 4.800-2.700-.1-4.500-2-4.700-4.700z"/>
-      <path class="dot" d="M19.300 6.300v.1M22.600 6.200v.1"/><path class="thin" d="M18.900 8.900c1.300 1.100 2.700 1 3.900-.1"/>
-      <path class="keys" d="M1.200 22.400l12.300-5.600 1.700 3.700-12.300 5.600z"/><path class="thin" d="M3.700 21.300l1.700 3.700M6.100 20.200l1.700 3.700M8.600 19.100l1.700 3.700M11 18l1.700 3.700"/><path class="c2" style="stroke-width:1.6" d="M4.300 21.100l.7 1.500M6.700 20l.7 1.500M11.600 17.800l.7 1.500"/>
-    </svg>
-    <svg class="her kid" id="her" viewBox="0 0 30 32" aria-hidden="true">
-      <path d="M11.600 24.600c-.1 2-.4 4-.5 6M16.600 24.700c.3 2 .3 3.900.5 5.900"/>
-      <path class="hair" d="M8.900 8.200c-1.100-3.600.9-6.700 5.200-6.800 4.300-.1 6.200 3.100 5.100 6.700z"/>
-      <path class="c3 fill" d="M14 12.200c-2.300 4-4.300 8.100-6.100 12.300 4 .9 8.100.8 12.100-.2-1.700-4.200-3.700-8.200-6-12.100z"/>
-      <path class="wave" d="M11.800 15.200c-3.400-2-5.600-4.900-6.800-8.500"/><path d="M15.800 15c2.500 1 4.500 2.600 6 4.600"/>
-      <path class="face" d="M9.500 7.400c-.2-2.900 1.900-5 4.600-4.900 2.800.1 4.700 2.100 4.500 4.900-.2 2.700-2.200 4.600-4.700 4.500-2.600-.1-4.200-1.900-4.400-4.500z"/>
-      <path class="hair" d="M9.700 5.600c.5-2.200 2.200-3.400 4.400-3.300 2.200.1 3.800 1.200 4.300 3.300-2.900-1.300-5.800-1.300-8.700 0z"/>
-      <path class="thin" style="stroke-width:.6" d="M10.400 7.900a1.750 1.750 0 1 0 3.500 0a1.750 1.750 0 1 0 -3.500 0M14.500 7.900a1.750 1.750 0 1 0 3.500 0a1.750 1.750 0 1 0 -3.500 0M13.900 7.700h.6"/>
-      <path class="dot" d="M12.200 8v.1M16.200 8v.1" style="stroke-width:1.3"/><path class="thin" d="M12.600 10.300c1 .7 2 .7 3-.1"/>
-      <path class="c2 beat" d="M25 4.400c-1.300-2.500-4.500-.5-2.700 1.900l2.800 2.900 2.600-3c1.700-2.500-1.600-4.300-2.700-1.800z"/>
+<div class="mapwrap" id="mapwrap">
+  <div class="map" id="map">
+    <svg viewBox="0 0 350 307" role="img" aria-label="Hand-drawn map of France and Italy with the route from Rome to Paris">
+      <g id="geo">
+      <g class="faint"><path d="M-0.7 27.8Q29.4 23.8 43.3 20.5Q57.2 17.2 70.0 16.6Q82.7 16.0 90.9 11.3Q99.2 6.6 95.8 3.6L92.4 0.7"/><path d="M52.4 167.0Q28.1 164.6 13.7 164.0L-0.7 163.4"/><path d="M124.0 185.1Q123.0 199.3 116.4 203.9Q109.9 208.5 100.6 212.7Q91.4 217.0 86.5 226.8L81.5 236.5"/></g>
+      <g class="land"><path d="M114.0 8.6Q101.7 11.5 101.6 18.9Q101.5 26.4 90.3 33.7Q79.2 40.9 70.6 42.4Q62.0 43.9 58.5 40.5Q54.9 37.1 55.3 48.0Q55.6 58.9 45.3 56.8Q35.0 54.8 23.3 59.5Q11.7 64.3 13.8 69.9Q15.9 75.5 27.6 78.3Q39.4 81.1 44.3 84.3Q49.2 87.6 55.0 97.7Q60.8 107.8 61.7 114.6Q62.5 121.3 61.7 131.3Q60.9 141.4 59.1 152.4Q57.4 163.5 55.2 164.8Q52.9 166.0 70.4 172.8Q87.8 179.6 95.5 181.8Q103.2 184.1 113.6 184.7Q124.0 185.4 122.6 178.5Q121.3 171.6 125.2 169.9Q129.1 168.2 133.6 166.5Q138.1 164.9 146.9 167.2Q155.8 169.5 161.7 171.0Q167.6 172.6 173.5 167.8Q179.4 163.0 182.5 160.8Q185.6 158.5 181.8 153.9Q177.9 149.4 177.1 140.3Q176.3 131.3 177.3 123.2Q178.3 115.2 172.4 111.6Q166.4 108.1 171.9 97.1Q177.5 86.1 182.4 82.9Q187.3 79.7 191.8 65.9Q196.3 52.0 183.1 46.6Q170.0 41.2 165.3 40.8Q160.6 40.3 154.0 34.9Q147.4 29.5 142.6 26.9Q137.7 24.2 130.9 19.4Q124.1 14.6 119.0 11.6L114.0 8.6"/><path d="M184.9 157.9Q195.1 152.8 200.0 149.3Q204.9 145.8 211.4 148.9Q217.9 152.0 221.7 158.2Q225.5 164.4 226.7 169.7Q227.8 174.9 232.5 180.9Q237.2 186.9 242.5 190.5Q247.7 194.1 250.4 196.7Q253.2 199.4 255.7 202.9Q258.3 206.4 262.1 207.8Q265.8 209.2 269.0 209.2Q272.3 209.3 275.9 213.9Q279.5 218.6 282.3 220.6Q285.2 222.7 288.6 227.4Q292.0 232.2 296.9 233.3Q301.9 234.5 303.5 240.2Q305.1 245.9 306.8 251.5Q308.6 257.1 307.0 259.6Q305.3 262.2 304.1 267.5Q302.9 272.7 303.2 275.3Q303.5 277.9 306.0 277.5Q308.4 277.1 311.3 272.7Q314.3 268.4 314.6 263.8Q314.9 259.1 319.0 256.2Q323.0 253.2 318.9 246.9Q314.7 240.7 316.9 233.1Q319.1 225.5 326.3 227.8Q333.6 230.0 336.7 235.1Q339.9 240.1 341.5 235.9Q343.1 231.7 339.2 226.7Q335.3 221.8 327.2 216.5Q319.0 211.2 313.4 208.9Q307.8 206.6 308.5 201.0Q309.2 195.4 300.7 194.6Q292.1 193.7 286.6 188.7Q281.1 183.8 276.6 172.4Q272.0 161.1 264.9 157.2Q257.7 153.3 256.0 149.0Q254.3 144.7 255.8 138.9Q257.2 133.2 255.8 129.5Q254.3 125.7 260.4 122.9Q266.4 120.1 270.5 119.8Q274.6 119.5 273.8 111.7Q273.0 103.8 262.2 98.2Q251.5 92.6 239.9 93.6Q228.3 94.7 225.1 101.0Q222.0 107.3 217.0 105.1Q212.1 102.9 205.6 103.8Q199.1 104.8 195.0 109.2Q190.9 113.6 184.3 113.9Q177.6 114.2 176.9 122.4Q176.3 130.6 177.2 140.2Q178.1 149.8 181.5 153.8L184.9 157.9"/><path d="M213.7 173.9Q215.8 193.3 214.0 199.9Q212.2 206.5 208.0 204.3Q203.8 202.1 202.3 193.9Q200.9 185.7 204.1 182.8Q207.4 179.8 210.5 176.8L213.7 173.9"/><path d="M210.6 210.8Q218.1 225.7 216.5 238.9Q215.0 252.0 211.4 253.7Q207.9 255.3 203.5 254.5Q199.0 253.7 198.9 242.8Q198.7 231.8 197.1 224.6Q195.4 217.5 203.0 214.1L210.6 210.8"/><path d="M257.3 277.1Q269.1 273.0 278.3 273.8Q287.5 274.7 293.8 272.1Q300.0 269.5 297.5 279.3Q295.0 289.1 294.3 296.3Q293.6 303.5 288.7 300.8Q283.7 298.1 273.9 292.9Q264.0 287.6 260.6 282.4L257.3 277.1"/></g>
+      <path class="deco" d="M184.3 110.5l7-12 6 9 8-15 9 14 6-8 8 12M198.3 110.5l4-6 4 6"/>
+      <path class="deco" d="M108 252c6-6 13-6 19 0s13 6 19 0M112 263c6-6 13-6 19 0s13 6 19 0M250 128c5-5 11-5 16 0s11 5 16 0M40 150c5-5 11-5 16 0"/>
+      <path class="deco" d="M322 30v36M316 37l6-7 6 7M308 48h28M26 286h60M26 282v8M56 284v4M86 282v8"/>
+      <path class="deco" d="M0 153.500h350M175 0v307" style="stroke-dasharray:2 9;opacity:.25"/>
+      <text class="lbl red" x="129.1" y="41.8">Paris, Lea 12.50</text><text class="lbl" x="271.1" y="182.5">Rome 09.05</text><text class="lbl red" x="273.1" y="232.0" style="font-size:11px" text-anchor="end">Naples, pizza was here</text><text class="lbl big" x="61.4" y="94.1">FRANCE</text><text class="lbl big" x="238.6" y="167.8" transform="rotate(38 238.6 167.8)">ITALIA</text><text class="lbl" x="197.1" y="76.8" style="font-size:11px">the Alps, roughly</text><text class="lbl" x="144.3" y="229.2" style="font-size:11px">sea, more or less</text><text class="lbl" x="328" y="26" style="font-size:12px">N</text><text class="lbl" x="26" y="300" style="font-size:10px">200 km, give or take</text>
+      <g class="tx">
+        <path class="deco" style="opacity:.9" d="M60 196c6-10 16-10 22 0s16 10 22 0M82 190c2-6 8-8 12-4M96 186l3-2M246 262c5-9 14-9 19 0s14 9 19 0M286 258c3-5 8-5 10-1"/>
+        <path class="deco" style="opacity:.9" d="M300 232l10-16 10 16zM310 216v-9M296 236c8 5 20 5 28 0"/>
+        <path class="deco" style="opacity:.9;stroke:var(--red);stroke-width:2.4" d="M84.1 49.8l12 12M96.1 49.8l-12 12"/>
+        <text class="lbl" x="34" y="222" style="font-size:12px">here be foot monsters</text>
+        <text class="lbl" x="252" y="282" style="font-size:11px">serpent, probably friendly</text>
+        <text class="lbl red" x="60.1" y="75.8" style="font-size:13px">X marks Lea</text>
+      </g>
+      <path class="route" id="route1" d="M253.6 198.5Q227.1 175.0 215.4 158.6Q203.6 142.2 190.7 130.5Q177.9 118.7 162.9 118.2Q147.9 117.7 138.9 100.8Q130.0 83.9 121.4 70.4Q112.9 56.9 112.5 55.1L112.1 53.2"/>
+      <path class="gone" id="gone1" d="M253.6 198.5Q227.1 175.0 215.4 158.6Q203.6 142.2 190.7 130.5Q177.9 118.7 162.9 118.2Q147.9 117.7 138.9 100.8Q130.0 83.9 121.4 70.4Q112.9 56.9 112.5 55.1L112.1 53.2" stroke-dasharray="0 999"/>
+      <g class="stop" data-i="0" tabindex="0" role="button" aria-label="Fiumicino"><circle class="hit" cx="253.6" cy="198.5" r="13"/><circle class="dot" cx="253.6" cy="198.5" r="3.4"/></g><g class="stop" data-i="1" tabindex="0" role="button" aria-label="the sea, more or less"><circle class="hit" cx="227.1" cy="175.0" r="13"/><circle class="dot" cx="227.1" cy="175.0" r="3.4"/></g><g class="stop" data-i="2" tabindex="0" role="button" aria-label="Genoa from above"><circle class="hit" cx="203.6" cy="142.2" r="13"/><circle class="dot" cx="203.6" cy="142.2" r="3.4"/></g><g class="stop" data-i="3" tabindex="0" role="button" aria-label="the Alps, roughly"><circle class="hit" cx="177.9" cy="118.7" r="13"/><circle class="dot" cx="177.9" cy="118.7" r="3.4"/></g><g class="stop" data-i="4" tabindex="0" role="button" aria-label="Lyon"><circle class="hit" cx="147.9" cy="117.7" r="13"/><circle class="dot" cx="147.9" cy="117.7" r="3.4"/></g><g class="stop" data-i="5" tabindex="0" role="button" aria-label="somewhere over cheese"><circle class="hit" cx="130.0" cy="83.9" r="13"/><circle class="dot" cx="130.0" cy="83.9" r="3.4"/></g><g class="stop" data-i="6" tabindex="0" role="button" aria-label="Orly"><circle class="hit" cx="112.9" cy="56.9" r="13"/><circle class="dot" cx="112.9" cy="56.9" r="3.4"/></g>
+      <g transform="translate(259.1 187.5)"><path class="deco" style="opacity:1" d="M-9 4V-4c0-6 18-6 18 0v8zM-9 0h18M-6 4v-2a1.500 1.500 0 0 1 3 0v2M-1.500 4v-2a1.500 1.500 0 0 1 3 0v2M3 4v-2a1.500 1.500 0 0 1 3 0v2"/></g>
+      <g transform="translate(282.1 218.0)"><path class="deco" style="opacity:1;stroke:var(--red)" d="M-6-5c4-2 8-2 12 0L0 8zM-2-1v.1M2 0v.1M0 3v.1"/></g>
+      <g transform="translate(112.1 53.8)"><path class="deco" style="opacity:1" d="M-14 -14v2M-14-12c-.7 6-2.500 13-6 22M-14-12c.7 6 2.500 13 6 22M-17-3h6M-19 4h10"/></g>
+      </g>
+      <g id="metro" style="display:none">
+        <path class="deco" style="stroke-width:5;opacity:.16" d="M14 128H176L246 198H338"/>
+        <path class="deco" style="stroke-width:5;opacity:.16;stroke:var(--red)" d="M336 290L282 236V162"/>
+        <text class="lbl" x="18" y="118" style="font-size:11px;opacity:.6">line C, croissants only</text>
+        <text class="lbl red" x="290" y="268" style="font-size:11px;opacity:.7">line P, pizza</text>
+        <text class="lbl big" x="6" y="22" style="letter-spacing:.06em;opacity:.85">Line L</text>
+        <text class="lbl" x="6" y="38" style="font-size:13px">direction Lea</text>
+        <text class="lbl" x="62" y="298" style="font-size:12px">next train is you. mind the gap of a few days</text>
+        <path class="route" id="route3" d="M38 262L112 262L162 212L232 212L282 162L282 98L232 48L168 48"/>
+        <path class="gone" id="gone3" d="M38 262L112 262L162 212L232 212L282 162L282 98L232 48L168 48" stroke-dasharray="0 999"/>
+        <g class="stop" data-i="0" tabindex="0" role="button" aria-label="Fiumicino"><circle class="hit" cx="38" cy="262" r="14"/><circle class="dot" cx="38" cy="262" r="5"/></g><g class="stop" data-i="1" tabindex="0" role="button" aria-label="the sea, more or less"><circle class="hit" cx="112" cy="262" r="14"/><circle class="dot" cx="112" cy="262" r="5"/></g><g class="stop" data-i="2" tabindex="0" role="button" aria-label="Genoa from above"><circle class="hit" cx="162" cy="212" r="14"/><circle class="dot" cx="162" cy="212" r="5"/></g><g class="stop" data-i="3" tabindex="0" role="button" aria-label="the Alps, roughly"><circle class="hit" cx="232" cy="212" r="14"/><circle class="dot" cx="232" cy="212" r="5"/></g><g class="stop" data-i="4" tabindex="0" role="button" aria-label="Lyon"><circle class="hit" cx="282" cy="162" r="14"/><circle class="dot" cx="282" cy="162" r="5"/></g><g class="stop" data-i="5" tabindex="0" role="button" aria-label="somewhere over cheese"><circle class="hit" cx="282" cy="98" r="14"/><circle class="dot" cx="282" cy="98" r="5"/></g><g class="stop" data-i="6" tabindex="0" role="button" aria-label="Orly"><circle class="hit" cx="232" cy="48" r="14"/><circle class="dot" cx="232" cy="48" r="5"/></g> <text class="lbl" x="42" y="253" style="font-size:13px" transform="rotate(-32 42 253)">Fiumicino</text><text class="lbl" x="116" y="253" style="font-size:13px" transform="rotate(-32 116 253)">the sea</text><text class="lbl" x="166" y="203" style="font-size:13px" transform="rotate(-32 166 203)">Genoa</text><text class="lbl" x="236" y="203" style="font-size:13px" transform="rotate(-32 236 203)">the Alps</text><text class="lbl" x="293" y="166" style="font-size:13px">Lyon</text><text class="lbl" x="293" y="102" style="font-size:13px">cheese</text><text class="lbl" x="236" y="39" style="font-size:13px" transform="rotate(-32 236 39)">Orly</text>
+        <text class="lbl red" x="160" y="68" text-anchor="end" style="font-size:14px">Lea, 12.50</text>
+      </g>
+      <g id="herg"><g class="kid" id="her" transform="scale(.78) translate(-9 -31)">
+        <path d="M11.600 24.600c-.1 2-.4 4-.5 6M16.600 24.700c.3 2 .3 3.900.5 5.900"/>
+        <path class="hair" d="M8.900 8.200c-1.100-3.600.9-6.700 5.200-6.800 4.300-.1 6.200 3.100 5.100 6.700z"/>
+        <path class="dress" d="M14 12.200c-2.300 4-4.300 8.100-6.100 12.300 4 .9 8.100.8 12.100-.2-1.700-4.200-3.700-8.200-6-12.100z"/>
+        <path class="wave" d="M11.800 15.200c-3.400-2-5.600-4.900-6.800-8.500"/><path d="M15.800 15c2.500 1 4.500 2.600 6 4.600"/>
+        <path class="face" style="stroke-width:1.1" d="M9.500 7.400c-.2-2.900 1.900-5 4.600-4.900 2.800.1 4.700 2.100 4.500 4.900-.2 2.700-2.200 4.600-4.700 4.500-2.600-.1-4.200-1.900-4.400-4.500z"/>
+        <path class="hair" d="M9.700 5.600c.5-2.200 2.200-3.400 4.400-3.300 2.200.1 3.800 1.200 4.300 3.300-2.900-1.300-5.800-1.300-8.700 0z"/>
+        <path style="stroke-width:.6" d="M10.400 7.900a1.750 1.750 0 1 0 3.500 0a1.750 1.750 0 1 0 -3.500 0M14.500 7.900a1.750 1.750 0 1 0 3.500 0a1.750 1.750 0 1 0 -3.500 0M13.900 7.700h.6"/>
+        <path class="dotp" style="stroke-width:1.3" d="M12.200 8v.1M16.200 8v.1"/><path style="stroke-width:.9" d="M12.600 10.300c1 .7 2 .7 3-.1"/>
+        <path class="r beat" d="M25 4.400c-1.300-2.500-4.500-.5-2.700 1.900l2.800 2.900 2.600-3c1.700-2.500-1.600-4.300-2.700-1.800z"/>
+      </g></g>
+      <text class="lbl red" id="mepct" x="0" y="0" style="font-size:12px">me</text>
+      <g id="meg"><g class="kid" transform="scale(.78) translate(-20 -31)">
+        <path class="leg" d="M20.200 21.500c-1.500 2.800-2.600 5.600-3.900 8.600"/><path class="leg b" d="M20.200 21.500c1.300 2.900 2.900 5.500 4.300 8.500"/>
+        <path d="M20 12.300c.4 3.100-.3 6.100.2 9.200"/>
+        <path d="M20.100 15.200c-3 .9-5.600 2.400-8 4.400"/><path d="M20.100 15.200c3.100-.4 6-1.600 8.600-3.600"/>
+        <path class="face" d="M15.200 7.300c-.3-3 2-5.400 4.900-5.300 3 .1 5 2.200 4.800 5.200-.2 2.800-2.300 4.900-5 4.800-2.700-.1-4.500-2-4.700-4.700z"/>
+        <path class="dotp" d="M19.300 6.300v.1M22.600 6.200v.1"/><path style="stroke-width:.9" d="M18.900 8.900c1.300 1.100 2.700 1 3.900-.1"/>
+        <path class="keys" style="stroke-width:1.2" d="M1.200 22.400l12.300-5.600 1.700 3.700-12.300 5.600z"/><path style="stroke-width:.9" d="M3.700 21.300l1.700 3.700M6.100 20.200l1.700 3.700M8.600 19.100l1.700 3.700M11 18l1.700 3.700"/>
+      </g></g>
     </svg>
   </div>
-  <div class="cap tiny"><span>Bye 25 Dec 17.40</span><span id="pct">&nbsp;</span><span>Lea</span></div>
-  <ol class="stops">
-    <li id="t1"><b>09.05</b>Take off<small>Rome Fiumicino</small></li>
-    <li id="t2"><a class="follow" href="https://www.flightradar24.com/data/flights/to3911" target="_blank" rel="noopener"><b>TO 3911</b><span>Follow it live ↗</span><small>lands 11.20, Orly</small></a></li>
-    <li id="t3"><b>12.50</b>Lea<small>Fri 8 Jan 2027</small></li>
-  </ol>
-</section>
+</div>
+<div class="score"><span class="ink" id="hint">tap the weird things</span><button class="mapbtn" id="mapbtn">other map</button><span>caught <b id="caught">0</b></span></div>
 
 <style>
-.copy{flex:none;display:flex;flex-direction:column;gap:8px}
-.cells{--paper:#fffaf0;--pen:#1b1613;filter:drop-shadow(0 2px 3px #1b161340);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;transform:rotate(-.5deg)}
-.cell{background:var(--paper);color:var(--pen);border:0;border-left:1px dashed #1b161366;padding:9px 6px 12px 10px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0;
+.copy{flex:none;display:flex;flex-direction:column;gap:6px}
+.cells{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;transform:rotate(-.5deg);filter:drop-shadow(0 2px 3px #1c36c930)}
+.cell{background:var(--slip);border-left:1px dashed var(--soft);padding:6px 6px 10px 9px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;
   clip-path:polygon(0 0,100% 0,100% 94%,86% 100%,70% 95%,52% 100%,34% 94%,16% 100%,0 95%)}
 .cell:first-child{border-left:0}
-.cell .tiny{color:#6d6357;font-size:17px}
-.cell .val{font-family:var(--display);font-weight:500;font-size:clamp(15px,4.4vw,18px);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;line-height:1;white-space:nowrap}
-.cell.wide{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px;border-left:0;margin-top:5px;padding:11px 10px 13px;
+.cell .tiny{font-size:19px;opacity:.75}
+.cell .val{font-size:27px;line-height:.85;white-space:nowrap}
+.cell:active,.cell.ok{color:var(--red)}
+.cell.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;border-left:0;margin-top:4px;min-height:48px;padding:6px 10px 11px;
   clip-path:polygon(0 0,100% 0,100% 92%,93% 100%,84% 93%,73% 100%,61% 94%,50% 100%,38% 93%,27% 100%,15% 94%,6% 100%,0 93%)}
-.cell.wide .val{font-size:clamp(26px,8vw,34px);font-weight:700;letter-spacing:-.05em}
-.cell.wide{min-height:66px;align-items:center}
-.cell.wide .what{font-size:22px;font-weight:600;line-height:.95;flex:1;min-width:0}
-.cell.wide .pill{flex:none;align-self:center;border:1px solid var(--pen);border-radius:999px;padding:2px 12px 4px;font-size:17px;font-weight:600}
+.cell.wide .val{font-size:40px;line-height:.7;-webkit-text-stroke:.6px currentColor}
+.cell.wide .what{font-size:23px;line-height:.85;flex:1;min-width:0}
 .cell.wide .val,.cell.wide .what{transition:transform .18s ease-in,opacity .18s ease-in}
 .cell.wide.flip .val,.cell.wide.flip .what{transform:translateY(-70%) rotate(-3deg);opacity:0}
 .cell.torn{visibility:hidden}
 .cell.regrow{animation:regrow .35s ease-out}
-.slip{position:fixed;z-index:9;margin:0;pointer-events:none;filter:drop-shadow(0 6px 8px #1b161355);animation:tear .95s cubic-bezier(.3,0,.7,1) forwards}
-@keyframes tear{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-1px,3px) rotate(-2.5deg)}22%{transform:translate(2px,9px) rotate(3deg)}100%{transform:translate(var(--dx),150px) rotate(var(--rot));opacity:0}}
-@keyframes regrow{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
-.out{display:flex;gap:10px;align-items:baseline;min-height:19px}
-.out output{flex:1;font-size:18px;line-height:1;font-weight:600;user-select:all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.slip{position:fixed;z-index:9;margin:0;pointer-events:none;filter:drop-shadow(0 6px 8px #1c36c944);animation:tear .95s cubic-bezier(.3,0,.7,1) forwards}
+.out{display:flex;gap:10px;align-items:baseline;min-height:20px;font-size:20px}
+.out output{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;color:var(--red)}
+.getapp{flex:none;color:var(--red);border-bottom:1.5px solid var(--red)}
+body.tiny .out #outTitle{display:none}
+.note{position:absolute;left:14px;right:14px;top:calc(96px + env(safe-area-inset-top));z-index:6;background:var(--slip);color:var(--pen);text-align:left;font-size:27px;line-height:.9;padding:20px 16px 16px;transform:rotate(-2deg);filter:drop-shadow(0 4px 7px #1c36c955);
+  clip-path:polygon(0 4%,9% 0,22% 5%,37% 1%,52% 5%,68% 0,83% 4%,100% 0,100% 100%,0 100%);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1)}
+.note[hidden]{display:none}
+.note small{display:block;margin-top:6px;font-size:20px;opacity:.7}
+.note .zh{display:block;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:40px;font-weight:700;line-height:1.1}
+.note .py{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;color:var(--red);margin:3px 0 5px}
+.note .it{display:block;font-size:31px}
 </style>
 <section class="copy" aria-label="Copy the count">
   <div class="cells">
-    <button class="cell" data-u="seconds"><span class="tiny">Seconds</span><span class="val">&nbsp;</span></button>
-    <button class="cell" data-u="minutes"><span class="tiny">Minutes</span><span class="val">&nbsp;</span></button>
-    <button class="cell" data-u="hours"><span class="tiny">Hours</span><span class="val">&nbsp;</span></button>
-    <button class="cell" data-u="days"><span class="tiny">Days</span><span class="val">&nbsp;</span></button>
-    <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what"><span id="sillyName">silly units</span> until Lea</span><span class="pill">Copy</span></button>
+    <button class="cell" data-u="seconds"><span class="tiny">seconds</span><span class="val">&nbsp;</span></button>
+    <button class="cell" data-u="minutes"><span class="tiny">minutes</span><span class="val">&nbsp;</span></button>
+    <button class="cell" data-u="hours"><span class="tiny">hours</span><span class="val">&nbsp;</span></button>
+    <button class="cell" data-u="days"><span class="tiny">days</span><span class="val">&nbsp;</span></button>
+    <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what"><span id="sillyName">silly units</span> until Lea</span></button>
   </div>
-  <div class="out" aria-live="polite"><span class="tiny" id="outTitle">Tear one off to copy it</span><output id="outText"></output><button class="getapp" id="getapp" hidden>Save as app</button></div>
+  <div class="out" aria-live="polite"><span id="outTitle">tear one off to copy it</span><output id="outText"></output><button class="getapp" id="getapp" hidden>save as app</button></div>
 </section>
+<button class="note" id="note" hidden></button>
 </main>
+
 <style>
-.getapp{flex:none;background:none;border:0;padding:0;font-size:17px;font-weight:700;line-height:1;text-decoration:underline;-webkit-text-decoration-color:var(--a2);text-decoration-color:var(--a2);-webkit-text-decoration-style:wavy;text-decoration-style:wavy;text-underline-offset:3px}
-.guide{position:fixed;inset:0;z-index:20;background:#1b1613b0;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(22px + env(safe-area-inset-bottom))}
+.guide{position:fixed;inset:0;z-index:20;background:#0f1a5cb0;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(22px + env(safe-area-inset-bottom))}
 .guide[hidden]{display:none}
-.sheet{width:100%;max-width:400px;background:#fffaf0;color:#1b1613;padding:26px 20px 20px;transform:rotate(-1deg);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1);
+.sheet{width:100%;max-width:400px;background:var(--slip);color:var(--pen);padding:26px 20px 20px;transform:rotate(-1deg);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1);
   clip-path:polygon(0 3%,8% 0,20% 3%,34% 0,50% 3%,66% 0,82% 3%,100% 0,100% 100%,0 100%)}
-.sheet h2{margin:0 0 4px;font-size:30px;line-height:1;font-weight:700}
-.sheet p{margin:0 0 12px;font-size:18px;line-height:1.1;color:#6d6357}
+.sheet h2{margin:0 0 6px;font-size:40px;line-height:.85;font-weight:400}
+.sheet p{margin:0 0 14px;font-size:23px;line-height:.9;opacity:.8}
 .sheet ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:12px}
-.sheet li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:21px;font-weight:600;line-height:1.05}
-.sheet li b{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.04em}
-.sheet li svg{display:inline-block;width:20px;height:22px;vertical-align:-4px;fill:none;stroke:#1b1613;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.sheet .ok{width:100%;background:#1b1613;color:#fffaf0;border:0;border-radius:999px;padding:9px 0 11px;font-size:22px;font-weight:700}
+.sheet li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;font-size:27px;line-height:.88}
+.sheet li b{font-weight:400;font-size:44px;color:var(--red)}
+.sheet li svg{display:inline-block;width:19px;height:21px;vertical-align:-3px;fill:none;stroke:var(--pen);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sheet .ok{width:100%;border:1.8px solid var(--pen);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:7px 0 9px;font-size:30px}
 </style>
 <div class="guide" id="guide" hidden>
   <div class="sheet" role="dialog" aria-labelledby="guideTitle">
@@ -239,7 +241,7 @@ body.tiny .track{height:60px}
       <li><b>2</b><span>Scroll the list and tap Add to Home Screen</span></li>
       <li><b>3</b><span>Tap Add, top right. Lea is now on your Home Screen</span></li>
     </ol>
-    <button class="ok" id="guideOk">Got it</button>
+    <button class="ok" id="guideOk">got it</button>
   </div>
 </div>
 
@@ -249,6 +251,25 @@ const START = Date.UTC(2026,11,25,16,40,0);      // we said goodbye, 17.40 in Ro
 const TAKEOFF = Date.UTC(2027,0,8,8,5,0);
 const LANDING = Date.UTC(2027,0,8,10,20,0);
 const LEA = LANDING + 90*60*1000;                // 12.50 in Paris
+var ac=null;
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const num = (n,dec=0) => n.toLocaleString("en-GB",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const left = () => Math.max(0, LEA - Date.now())/1000;
+const rnd = (a,b) => a+Math.random()*(b-a);
+
+// handwriting: every letter gets its own small tilt, lift and size, so no two are alike
+function ink(el, text){
+  if(text===undefined) text=el.textContent;
+  if(el._n!==text.length){
+    el.textContent=""; el._n=text.length; el.setAttribute("aria-label",text);
+    for(let k=0;k<text.length;k++){ const s=document.createElement("span"); s.className="ch"; s.setAttribute("aria-hidden","true");
+      s.style.cssText="--r:"+rnd(-5,5).toFixed(1)+"deg;--y:"+rnd(-1.4,1.4).toFixed(1)+"px;--s:"+rnd(.93,1.08).toFixed(2); el.appendChild(s); }
+  } else el.setAttribute("aria-label",text);
+  for(let k=0;k<text.length;k++){ const c=el.children[k]; if(c.textContent!==text[k]) c.textContent=text[k]; }
+}
+document.querySelectorAll(".ink,.tiny,#outTitle,#dl,#line,.sheet h2,.sheet p,.ok,#getapp").forEach(e=>ink(e));
+document.querySelectorAll("text.lbl").forEach(t=>{ const n=t.textContent.length; let r="",dy=""; for(let k=0;k<n;k++){ r+=rnd(-7,7).toFixed(0)+" "; dy+=(k?rnd(-.9,.9).toFixed(1):"0")+" "; } t.setAttribute("rotate",r); t.setAttribute("dy",dy); });
 
 const SILLY = [
   [90,"pizzas baked in a wood oven"],[25,"espresso shots pulled"],[900,"cat naps"],[.25,"puppy tail wags"],[30,"downward dogs held"],
@@ -265,20 +286,21 @@ let bag=[], iSilly=0;
 function nextSilly(){ if(!bag.length){ bag=SILLY.map((_,k)=>k); for(let k=bag.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [bag[k],bag[j]]=[bag[j],bag[k]]; } if(bag[bag.length-1]===iSilly && bag.length>1) bag.unshift(bag.pop()); } iSilly=bag.pop(); }
 nextSilly();
 
-const $ = id => document.getElementById(id);
-var ac=null;
-const VB = [358,92];
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-function place(p){
-  const road=$("road"), L=road.getTotalLength(), W=$("track").clientWidth, H=$("track").clientHeight, d=p*(L-40);
-  const a=road.getPointAtLength(d), b=road.getPointAtLength(L);
-  $("plane").style.left=(a.x*W/VB[0]-38)+"px"; $("plane").style.top=(a.y*H/VB[1]-42)+"px";
-  $("her").style.left=(b.x*W/VB[0]-19)+"px"; $("her").style.top=(b.y*H/VB[1]-42)+"px";
-  $("gone").setAttribute("stroke-dasharray", d.toFixed(1)+" "+(L+10).toFixed(1));
+
+const STOPS = ["Stop 1, Fiumicino. Pay six euro for an espresso and feel nothing.","Stop 2, the sea, more or less. Wave at one fish. It will not wave back.","Stop 3, Genoa from above. Think about pesto for eleven seconds.","Stop 4, the Alps, roughly. Yodel once, quietly, into the window.","Stop 5, Lyon. Resist a second croissant. Fail.","Stop 6, somewhere over cheese. Nobody knows which cheese.","Stop 7, Orly. Stand at the wrong baggage belt with great confidence."];
+// three drawings of the same trip: an atlas page, a treasure map and a metro line
+const MAPS=[{g:"geo",r:"route1",o:"gone1",cls:"",name:"atlas"},{g:"geo",r:"route1",o:"gone1",cls:"treasure",name:"treasure map"},{g:"metro",r:"route3",o:"gone3",cls:"metro",name:"metro map"}];
+let V=0, route=null, goneEl=null, RL=1, stopsEl=[], stopAt=[], lastP=-1;
+function setMap(v){
+  V=((v%MAPS.length)+MAPS.length)%MAPS.length; const o=MAPS[V];
+  $("geo").style.display = o.g==="geo" ? "" : "none"; $("metro").style.display = o.g==="metro" ? "" : "none";
+  $("map").className="map "+o.cls; route=$(o.r); goneEl=$(o.o); RL=route.getTotalLength();
+  stopsEl=[...$(o.g).querySelectorAll(".stop")];
+  stopAt=stopsEl.map(g=>{ const c=g.querySelector(".dot"), x=+c.getAttribute("cx"), y=+c.getAttribute("cy"); let best=0,bd=1e9; for(let l=0;l<=RL;l+=2){ const p=route.getPointAtLength(l), d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;best=l;} } return best/RL; });
+  const e=route.getPointAtLength(RL); $("herg").setAttribute("transform","translate("+e.x.toFixed(1)+" "+e.y.toFixed(1)+")");
+  ink($("mapbtn"), o.name+" ↻"); try{ localStorage.setItem("lea-map",String(V)); }catch(e){}
+  lastP=-1;
 }
-const num = (n,dec=0) => n.toLocaleString("en-GB",{minimumFractionDigits:dec,maximumFractionDigits:dec});
-const left = () => Math.max(0, LEA - Date.now())/1000;
-const two = n => String(n).padStart(2,"0");
 
 function value(u){
   const r = left();
@@ -289,30 +311,27 @@ function value(u){
   const [sec,name] = SILLY[iSilly], q = r/sec;
   return [num(q, q<10?2:q<100?1:0), name];
 }
-
+const two = n => String(n).padStart(2,"0");
 function tick(){
   const now = Date.now(), r = Math.floor(left()), dd = Math.floor(r/86400);
-  $("d").textContent = dd;
-  $("dl").textContent = dd===1 ? "day" : "days";
-  $("hms").textContent = two(Math.floor(r%86400/3600))+"."+two(Math.floor(r%3600/60))+"."+two(r%60);
+  ink($("d"), String(dd));
+  ink($("dl"), dd===1 ? "day" : "days");
+  ink($("hms"), Math.floor(r%86400/3600)+" h "+two(Math.floor(r%3600/60))+" min "+two(r%60)+" s");
   const p = Math.min(1, Math.max(0,(now-START)/(LEA-START)));
-  $("fill").style.width = (p*100)+"%";
-  place(p);
-  $("pct").textContent = num(p*100,1)+"% of the wait gone";
-  $("burstPct").innerHTML = "<b>"+Math.floor(p*100)+"%</b>there";
-  $("t1").classList.toggle("done",now>=TAKEOFF);
-  $("t2").classList.toggle("done",now>=LANDING);
-  $("t3").classList.toggle("done",now>=LEA);
-  const a = Math.max(0, Math.floor((now-START)/60000)), ad = Math.floor(a/1440), ah = Math.floor(a%1440/60), am = a%60;
-  const ago = ad ? ad+" d "+ah+" h" : ah ? ah+" h "+am+" min" : am+" min";
-  $("line").textContent = "until I see Lea again. We said bye "+ago+" ago.";
-  if(now>=LEA) $("line").textContent = "You are with Lea. Put the phone down.";
-  else if(now>=LANDING) $("line").textContent = "Landed at Orly. Only the ride to Lea is left.";
-  else if(now>=TAKEOFF) $("line").textContent = "In the air to Paris. Then an hour and a half to Lea.";
-  document.querySelectorAll(".cell").forEach(b=>{ b.querySelector(".val").textContent = value(b.dataset.u)[0]; });
-  $("sillyName").textContent = SILLY[iSilly][1];
+  if(Math.abs(p-lastP)>.0005){ lastP=p;
+    const d=p*(RL-6), a=route.getPointAtLength(d);
+    $("meg").setAttribute("transform","translate("+a.x.toFixed(1)+" "+a.y.toFixed(1)+")");
+    goneEl.setAttribute("stroke-dasharray", d.toFixed(1)+" "+(RL+10).toFixed(1));
+    stopsEl.forEach((g,k)=>g.classList.toggle("done", p>=stopAt[k]-.001));
+    $("mepct").textContent = "me, "+num(p*100,p<.1?1:0)+"% there";
+    $("mepct").setAttribute("x",Math.max(4,a.x-64).toFixed(1)); $("mepct").setAttribute("y",(a.y-20).toFixed(1));
+  }
+  let line="until I see Lea again";
+  if(now>=LEA) line="You are with Lea. Put the phone down."; else if(now>=LANDING) line="landed. only the ride to Lea is left"; else if(now>=TAKEOFF) line="in the air to Paris";
+  ink($("line"), line);
+  document.querySelectorAll(".cell").forEach(b=>ink(b.querySelector(".val"), value(b.dataset.u)[0]));
+  ink($("sillyName"), SILLY[iSilly][1]);
 }
-tick(); setInterval(tick, 100);
 let sillyAt=Date.now();
 setInterval(()=>{
   const w=document.querySelector(".cell.wide"); if(Date.now()-sillyAt<5500 || w.classList.contains("torn")) return;
@@ -320,29 +339,10 @@ setInterval(()=>{
   setTimeout(()=>{ nextSilly(); tick(); }, 180); setTimeout(()=>w.classList.remove("flip"), 380);
 }, 500);
 
-document.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{
-  const [n,name] = value(b.dataset.u);
-  const t = left()<=0 ? "Zero. I am with Lea" : n+" "+name+" until Lea";
-  $("outText").textContent = t;
-  const ok = ()=>{ $("outTitle").textContent="Copied"; };
-  rip(b);
-  const ko = ()=>{ $("outTitle").textContent="Select to copy";
-    try{ const s=getSelection(), g=document.createRange(); g.selectNodeContents($("outText")); s.removeAllRanges(); s.addRange(g);}catch(e){} };
+function copyText(t){
+  ink($("outText"), t);
+  const ok=()=>ink($("outTitle"),"copied"), ko=()=>ink($("outTitle"),"select to copy");
   try{ navigator.clipboard.writeText(t).then(ok,ko); }catch(e){ ko(); }
-  if(b.dataset.u==="silly") setTimeout(()=>{ nextSilly(); tick(); sillyAt=Date.now(); }, 650);
-}));
-
-// copying tears the slip of paper off
-function rip(b){
-  if(calm || b.classList.contains("torn")) return;
-  const r=b.getBoundingClientRect(), c=b.cloneNode(true);
-  c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
-  let top="", n=9; for(let k=0;k<=n;k++) top+=(k*100/n)+"% "+(Math.random()*9)+"%,";
-  c.classList.add("slip");
-  c.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;--dx:"+(Math.random()*60-30)+"px;--rot:"+(Math.random()*36-18)+"deg;clip-path:polygon("+top+"100% 94%,80% 100%,60% 95%,40% 100%,20% 94%,0 100%)";
-  document.body.appendChild(c); c.addEventListener("animationend",()=>c.remove());
-  b.classList.add("torn"); ripSound();
-  setTimeout(()=>{ b.classList.remove("torn"); b.classList.add("regrow"); setTimeout(()=>b.classList.remove("regrow"),400); }, 650);
 }
 function ripSound(){
   if(!ac || ac.state!=="running") return;
@@ -352,6 +352,22 @@ function ripSound(){
   src.buffer=buf; bp.type="bandpass"; bp.frequency.setValueAtTime(1800,t); bp.frequency.linearRampToValueAtTime(4200,t+.2); bp.Q.value=.8; v.gain.value=.35;
   src.connect(bp); bp.connect(v); v.connect(ac.destination); src.start(t);
 }
+function flyOff(el, jag){
+  if(calm) return;
+  const r=el.getBoundingClientRect(), c=el.cloneNode(true);
+  c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id")); c.removeAttribute("id"); c.classList.add("slip");
+  let top=""; if(jag){ const n=9; for(let k=0;k<=n;k++) top+=(k*100/n)+"% "+(Math.random()*9)+"%,"; }
+  c.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;right:auto;bottom:auto;--dx:"+rnd(-30,30)+"px;--rot:"+rnd(-18,18)+"deg"+(jag?";clip-path:polygon("+top+"100% 94%,80% 100%,60% 95%,40% 100%,20% 94%,0 100%)":"");
+  document.body.appendChild(c); c.addEventListener("animationend",()=>c.remove()); ripSound();
+}
+document.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{
+  if(b.classList.contains("torn")) return;
+  const [n,name] = value(b.dataset.u);
+  copyText(left()<=0 ? "Zero. I am with Lea" : n+" "+name+" until Lea");
+  flyOff(b,true);
+  if(!calm){ b.classList.add("torn"); setTimeout(()=>{ b.classList.remove("torn"); b.classList.add("regrow"); setTimeout(()=>b.classList.remove("regrow"),400); }, 650); }
+  if(b.dataset.u==="silly") setTimeout(()=>{ nextSilly(); tick(); sillyAt=Date.now(); }, 650);
+}));
 
 // lame jokes: a few dozen written by hand, the rest assembled from pieces. None comes back until all have been told
 const HAND = [
@@ -425,6 +441,7 @@ function nextJoke(){
   return jokeAt(i);
 }
 
+
 // word of the day: something silly, in Chinese and in Italian. One a day, the same all day
 const WORDS = [
   ["马马虎虎","mǎmǎhūhū","così così","alla lettera cavallo cavallo tigre tigre"],
@@ -478,11 +495,12 @@ const WORDS = [
   ["流口水","liú kǒushuǐ","sbavare",""],
   ["发呆","fādāi","fissare il vuoto",""]
 ];
+
 let noteText="", noteTimer=null;
 function hideNote(){ $("note").hidden=true; clearTimeout(noteTimer); }
 function showNote(parts, text){
   const n=$("note"); n.hidden=true; void n.offsetWidth; n.innerHTML="";
-  for(const [cls,t] of parts){ if(!t) continue; const e=document.createElement(cls==="small"?"small":"span"); if(cls && cls!=="small") e.className=cls; e.textContent=t; n.append(e); }
+  for(const [cls,t] of parts){ if(!t) continue; const e=document.createElement(cls==="small"?"small":"span"); if(cls && cls!=="small") e.className=cls; e.textContent=t; n.append(e); if(cls!=="zh" && cls!=="py") ink(e); }
   noteText=text; n.hidden=false; blip(); setTimeout(blip,140);
   clearTimeout(noteTimer); noteTimer=setTimeout(hideNote, 14000);
 }
@@ -491,16 +509,8 @@ $("word").addEventListener("click",()=>{
   const d=new Date(), day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000), w=WORDS[day%WORDS.length];
   showNote([["small","word of the day"],["zh",w[0]],["py",w[1]],["it",w[2]],["small",w[3]]], w[0]+" ("+w[1]+") "+w[2]);
 });
-$("note").addEventListener("click",()=>{
-  const n=$("note"), t=noteText;
-  $("outText").textContent=t;
-  const ok=()=>{ $("outTitle").textContent="Copied"; }, ko=()=>{ $("outTitle").textContent="Select to copy"; };
-  try{ navigator.clipboard.writeText(t).then(ok,ko); }catch(e){ ko(); }
-  if(!calm){ const r=n.getBoundingClientRect(), c=n.cloneNode(true); c.removeAttribute("id"); c.classList.add("slip");
-    c.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;right:auto;bottom:auto;--dx:"+(Math.random()*60-30)+"px;--rot:"+(Math.random()*30-15)+"deg";
-    document.body.appendChild(c); c.addEventListener("animationend",()=>c.remove()); ripSound(); }
-  hideNote();
-});
+$("note").addEventListener("click",()=>{ copyText(noteText); flyOff($("note"),false); hideNote(); });
+document.querySelectorAll(".stop").forEach(g=>{ const k=+g.dataset.i; const go=()=>showNote([["",STOPS[k]],["small", g.classList.contains("done") ? "done. tear it off to copy" : "not there yet. tear it off to copy"]], STOPS[k]); g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); });
 
 // save as app: only offered on an iPhone or iPad in Safari, and never once it already runs as an app
 (function(){
@@ -514,7 +524,7 @@ $("note").addEventListener("click",()=>{
   $("guide").addEventListener("click",e=>{ if(e.target===$("guide")) $("guide").hidden=true; });
 })();
 
-// doodles that pop up along the road
+// the little game: weird things pop up on the map, tap them before they go. The foot monster waddles off and is worth five
 const DOODLES = [
   "M12 2v2M12 4c-.5 5-2.500 11-6 18M12 4c.5 5 2.500 11 6 18M9.300 12h5.400M7.800 17h8.400M9 22c.5-2.500 5.500-2.500 6 0",            // Eiffel tower
   "M3 6c6-3 12-3 18 0L12 22zM4.500 8.500c5-2 10-2 15 0M10 11a1 1 0 1 0 .1 0M14 12.500a1 1 0 1 0 .1 0M12 16a1 1 0 1 0 .1 0",   // pizza
@@ -544,64 +554,53 @@ const DOODLES = [
   "M8 9c1.800 0 2.800 2.500 2.300 5.500-.4 2.400-2.800 2.400-3.300 0C6.500 11.500 6.500 9 8 9zM5.800 6.800v.1M7.300 5.800v.1M8.900 5.600v.1M10.300 6.200v.1M16 13c1.800 0 2.800 2.500 2.300 5.500-.4 2.400-2.800 2.400-3.300 0-.5-3-.5-5.500 1-5.500zM13.800 10.800v.1M15.300 9.800v.1M16.900 9.600v.1M18.300 10.200v.1", // little feet
   "M12 8a4 4 0 1 0 .1 0M9.500 8.500L9 5l2.200 2.500M14.500 8.500L15 5l-2.200 2.500M10.500 11.500v.1M13.500 11.500v.1M8 12c-3-2-5-1-6 1 1.500 0 2 1 2 2 1-.800 2-.500 2.500.500.500-1 1.200-1.300 1.800-1M16 12c3-2 5-1 6 1-1.500 0-2 1-2 2-1-.800-2-.500-2.500.500-.500-1-1.200-1.300-1.800-1M11 14l.5 1 .5-1 .5 1 .5-1" // a small bat
 ];
-const INKS = ["var(--ink)","#e2719f","var(--a1)","var(--a2)"];
-function doodle(){
-  const t=$("track"); if(calm || t.querySelectorAll(".doodle").length>2) return;
-  const sv=document.createElementNS("http://www.w3.org/2000/svg","svg"), pa=document.createElementNS("http://www.w3.org/2000/svg","path");
-  const size=18+Math.random()*12;
-  sv.setAttribute("viewBox","0 0 24 24"); sv.setAttribute("class","doodle"); sv.setAttribute("aria-hidden","true");
-  sv.style.cssText="width:"+size+"px;height:"+size+"px;left:"+(6+Math.random()*80)+"%;top:"+(Math.random()*52-12)+"px;stroke:"+INKS[Math.floor(Math.random()*INKS.length)]+";--rot:"+(Math.random()*40-20)+"deg";
-  pa.setAttribute("d",DOODLES[Math.floor(Math.random()*DOODLES.length)]); sv.appendChild(pa); t.appendChild(sv);
-  sv.addEventListener("animationend",()=>sv.remove());
-  blip();
-}
-setInterval(doodle, 1900); doodle();
 
-// the background keeps sketching itself: doodles draw in, drift and fade, never the same twice
-const NS="http://www.w3.org/2000/svg", COLS=4, ROWS=8, busy=new Set();
-function sketch(still){
-  const sky=$("sky"); if(busy.size>=16) return;
-  let c; do{ c=Math.floor(Math.random()*COLS*ROWS); }while(busy.has(c));
-  busy.add(c);
-  const sv=document.createElementNS(NS,"svg"), pa=document.createElementNS(NS,"path");
-  const size=30+Math.random()*34, life=2.8+Math.random()*2.6;
-  sv.setAttribute("viewBox","0 0 24 24");
-  pa.setAttribute("d",DOODLES[Math.floor(Math.random()*DOODLES.length)]);
-  sv.style.cssText="width:"+size+"px;height:"+size+"px;left:"+((c%COLS+Math.random()*.6)*100/COLS)+"%;top:"+((Math.floor(c/COLS)+Math.random()*.6)*100/ROWS)+"%;stroke:"+INKS[Math.floor(Math.random()*INKS.length)]
-    +";--o:"+(.2+Math.random()*.22).toFixed(2)+";--life:"+life.toFixed(1)+"s;--rot:"+(Math.random()*50-25)+"deg;--spin:"+(Math.random()*30-15)+"deg;--dx:"+(Math.random()*50-25)+"px;--dy:"+(Math.random()*50-25)+"px";
-  if(still){ sv.style.animation="none"; sv.style.opacity=".22"; sv.style.transform="rotate("+(Math.random()*50-25)+"deg)"; pa.style.animation="none"; }
-  else sv.addEventListener("animationend",e=>{ if(e.target===sv){ sv.remove(); busy.delete(c); } });
-  sv.appendChild(pa); sky.appendChild(sv);
-  if(!still){ let L=200; try{ L=Math.ceil(pa.getTotalLength())+2; }catch(e){} pa.style.strokeDasharray=L; pa.style.strokeDashoffset=L; }
+const MONSTER = '<path d="M6 22c-3-8 2-17 11-19 5-1 8 2 12 1 7-2 14 3 14 11 0 5-3 8-6 9"/><path d="M6 22c4 3 9 4 14 4 6 0 12 0 17-2"/><path d="M12.0 25.500l-.5 6"/><path class="foot" d="M12.0 31.500c-3.500-.5-6.500.3-6.500 2.300 0 1.700 3 2.200 6.200 2 2.300-.2 3-1.300 2.800-2.700-.2-1-1-1.500-2.500-1.600z"/><path class="p2" d="M5.6 31.600v.1M7.4 31v.1M9.2 31.200v.1"/><path d="M21.0 25.500l-.5 6"/><path class="foot" d="M21.0 31.500c-3.500-.5-6.500.3-6.500 2.300 0 1.700 3 2.200 6.200 2 2.300-.2 3-1.300 2.800-2.700-.2-1-1-1.500-2.500-1.600z"/><path class="p2" d="M14.6 31.600v.1M16.4 31v.1M18.2 31.200v.1"/><path d="M30.0 25.500l-.5 6"/><path class="foot" d="M30.0 31.500c-3.500-.5-6.500.3-6.500 2.300 0 1.700 3 2.200 6.200 2 2.300-.2 3-1.300 2.800-2.700-.2-1-1-1.500-2.500-1.600z"/><path class="p2" d="M23.6 31.600v.1M25.4 31v.1M27.2 31.200v.1"/><path d="M39.0 25.500l-.5 6"/><path class="foot" d="M39.0 31.500c-3.500-.5-6.500.3-6.500 2.300 0 1.700 3 2.200 6.200 2 2.300-.2 3-1.300 2.800-2.700-.2-1-1-1.500-2.500-1.600z"/><path class="p2" d="M32.6 31.600v.1M34.4 31v.1M36.2 31.200v.1"/><path class="w" d="M16 11a4 4 0 1 0 .1 0M28 10a4 4 0 1 0 .1 0"/><path class="p" d="M17 12v.1M29 11v.1"/><path d="M17 19l2 2 2-2 2 2 2-2 2 2 2-2"/>';
+const SAYS = ["got it","ouch","miao","bau","pìgu","oi","hop","ciao","boing","eek"];
+const NS="http://www.w3.org/2000/svg";
+let caught=0; try{ caught=parseInt(localStorage.getItem("lea-caught")||"0",10)||0; }catch(e){}
+ink($("caught"), String(caught));
+function spawn(){
+  const m=$("map"); if(calm || document.hidden || m.querySelectorAll(".thing").length>4) return;
+  const monster=Math.random()<.14, b=document.createElement("button"), life=monster?rnd(5,6.5):rnd(2.6,4.2);
+  b.className="thing"+(monster?" monster":""); b.setAttribute("aria-label", monster?"Foot monster, tap to catch":"Weird thing, tap to catch");
+  const fromLeft=Math.random()<.5;
+  b.style.cssText="left:"+(monster?(fromLeft?6:94):rnd(6,94))+"%;top:"+rnd(10,90)+"%;--life:"+life.toFixed(1)+"s;--rot:"+rnd(-20,20).toFixed(0)+"deg;--go:"+(fromLeft?34:-34)+"px;--ink:"+(Math.random()<.35?"var(--red)":"var(--pen)");
+  b.innerHTML = monster ? '<svg viewBox="0 0 48 40" aria-hidden="true">'+MONSTER+'</svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+DOODLES[Math.floor(Math.random()*DOODLES.length)]+'"/></svg>';
+  b.addEventListener("animationend",e=>{ if(e.target===b) b.remove(); });
+  b.addEventListener("click",()=>{
+    if(b.classList.contains("got")) return;
+    const pts=monster?5:1; caught+=pts; ink($("caught"), String(caught)); try{ localStorage.setItem("lea-caught",String(caught)); }catch(e){}
+    const r=b.getBoundingClientRect(), mr=m.getBoundingClientRect(), pl=document.createElement("span"); pl.className="plus";
+    pl.textContent="+"+pts+" "+(monster?"foot monster!":SAYS[Math.floor(Math.random()*SAYS.length)]); pl.style.left=Math.max(0,Math.min(mr.width-110, r.left-mr.left))+"px"; pl.style.top=(r.top-mr.top-6)+"px";
+    m.appendChild(pl); pl.addEventListener("animationend",()=>pl.remove());
+    b.style.left=(r.left-mr.left+r.width/2)+"px"; b.style.top=(r.top-mr.top+r.height/2)+"px"; b.classList.add("got"); blip();
+    ink($("hint"), monster ? "a foot monster!" : "tap the weird things");
+    if(Math.floor(caught/10) > Math.floor((caught-pts)/10)){ const j=nextJoke(); setTimeout(()=>showNote([["small",caught+" caught. your prize is a lame joke"],["",j],["small","tear it off to copy"]], j), 500); }
+  });
+  m.appendChild(b);
 }
-if(calm){ for(let k=0;k<10;k++) sketch(true); }
-else { for(let k=0;k<9;k++) setTimeout(sketch, k*120); setInterval(sketch, 260); }
+setInterval(spawn, 1100); setTimeout(spawn, 600);
 
-// little hearts keep rising from Lea
-function puff(){
-  if(calm) return;
-  const h=$("her"), sv=document.createElementNS(NS,"svg"), pa=document.createElementNS(NS,"path");
-  sv.setAttribute("viewBox","0 0 24 24"); sv.setAttribute("class","puff");
-  pa.setAttribute("d","M12 20c-5-4-8-7-8-10.500 0-4.500 6-5.500 8-1.500 2-4 8-3 8 1.500 0 3.500-3 6.500-8 10.500z");
-  sv.style.cssText="left:"+((parseFloat(h.style.left)||0)+18+Math.random()*10)+"px;top:"+((parseFloat(h.style.top)||0)-4)+"px;--dx:"+(Math.random()*30-22)+"px";
-  sv.appendChild(pa); $("track").appendChild(sv); sv.addEventListener("animationend",()=>sv.remove());
-}
-setInterval(puff, 1700);
 function fit(){
   let H=innerHeight, alone=false; try{ alone = window.top===window; }catch(e){}
   // Safari on iPhone sometimes reports a collapsed viewport (about half the screen). When the number is implausible, go by the screen instead
   if(alone && ("ontouchstart" in window) && screen.height && H < screen.height*.62) H = screen.height-205;
   document.documentElement.style.setProperty("--h", H+"px");
-  const W=Math.min(innerWidth,460), b=document.body, hero=document.querySelector(".hero"), line=$("line");
-  b.classList.toggle("short",H<660); b.classList.toggle("tiny",H<570); b.classList.remove("noline");
-  let room=hero.clientHeight-line.offsetHeight-12;
-  if(room<96){ b.classList.add("noline"); room=hero.clientHeight-4; }
-  hero.style.setProperty("--num", Math.max(64, Math.min(W*.48, room/.8, 220))+"px");
-  tick();
+  const W=Math.min(innerWidth,460)-32;
+  document.body.classList.toggle("tiny",H<570);
+  document.querySelector(".count").style.setProperty("--num", Math.max(110, Math.min(W*.62, H*.27, 240))+"px");
+  const w=$("mapwrap"), m=$("map"); m.style.width="10px"; m.style.height="10px";
+  const k=Math.min(w.clientWidth/350, w.clientHeight/307);
+  m.style.width=Math.max(160,350*k)+"px"; m.style.height=Math.max(140,307*k)+"px";
+  lastP=-1; tick();
 }
 addEventListener("resize",fit); addEventListener("orientationchange",()=>setTimeout(fit,300)); addEventListener("pageshow",fit);
 if(window.visualViewport) visualViewport.addEventListener("resize",fit);
+{ let v=0; try{ v=parseInt(localStorage.getItem("lea-map")||"0",10)||0; }catch(e){} setMap(v); }
+$("mapbtn").addEventListener("click",()=>{ setMap(V+1); tick(); blip(); });
 fit(); setTimeout(fit,400); setTimeout(fit,1500); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+setInterval(tick, 200);
 
 // generative ambient music: a very soft felt piano on loops of different lengths, over a slow breathing bed of low tones
 let out=null, timer=null, thump=null;

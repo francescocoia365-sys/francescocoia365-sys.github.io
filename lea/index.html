@@ -606,7 +606,7 @@ const GM=(function(){
     {n:"train",z:[0],w:56,h:26,vx:35,say:["WRONG TRAIN","CASERTA!"],end:"YOU TOOK THE TRAIN TO CASERTA."},
     {n:"cow",z:[1],w:34,h:22,vx:0,say:["MOO","SORRY, COW"],end:"A COW IS LAUGHING AT YOU."},
     {n:"dj",z:[1],w:34,h:30,vx:0,say:["UNTZ UNTZ","TECHNO!"],end:"UNFORTUNATELY, THEY STARTED PLAYING TECHNO."},
-    {n:"dog",z:[1],w:30,h:20,vx:30,say:["WOOF","LEA BARKED FIRST"],end:"LEA BARKED AT A DOG. THE DOG HAD FRIENDS."},
+    {n:"dog",z:[1],w:30,h:20,vx:30,say:["WOOF","GOOD BOY?"],end:"THE DOG WANTED TO PLAY. FOR HOURS."},
     {n:"alarm",z:[1,2],w:24,h:26,vx:0,say:["DRIIIN","NO MORE CUDDLES"],end:"THE ALARM INTERRUPTED THE CUDDLES."},
     {n:"baguette",z:[2],w:34,h:11,vx:0,say:["BAGUETTE!","PARDON"],end:"DEFEATED BY BREAD."},
     {n:"french",z:[2],w:16,h:40,vx:-30,say:["EN FRANÇAIS!","JE NE... UH"],end:"THEY WANTED YOU TO SPEAK FRENCH."},
@@ -618,9 +618,9 @@ const GM=(function(){
   ];
   const ENDS=["YOUR CUTIE FELL ASLEEP.","YOU FORGOT TO FEED YOUR CUTIE.","YOU TRIED TO DANCE.","YOU STOPPED TO ADMIRE HER NOSE.","YOU GOT DISTRACTED BY HER TINY FEET."];
   // what you can pick up: the picture, its name, what it does
-  const PU=[["🍲","VEGETARIAN SOUP","ALL YOUR ENERGY IS BACK","soup"],["👃","CUTE LITTLE NOSE","YOU ARE INVINCIBLE","inv"],["🛁","BATH BOMB","A SHIELD OF BUBBLES","shield"],["🙏","BUDDHIST BLESSING","TIME SLOWS DOWN","slow"],
+  const PU=[["🍲","VEGETARIAN SOUP","ALL YOUR ENERGY IS BACK","soup"],["👃","CUTE LITTLE NOSE","YOU ARE INVINCIBLE","inv"],["🛁","BATH BOMB","A SHIELD OF BUBBLES","shield"],["😘","FOREHEAD KISS","TIME SLOWS DOWN","slow"],
             ["🏺","CERAMIC MASTERPIECE","ONE MORE LIFE","life"],["☕","ITALIAN COFFEE","TOO FAST, TOO AWAKE","fast"],["🎤","VOICE MESSAGE","LEA FEELS 60 KM CLOSER","skip"],["😴","SLEEPY FACE","INSTANT HAPPINESS. THAT'S ALL","none"],["🦶","TINY FEET","SUPER SPEED AND NOTHING CAN STOP YOU","feet"]];
-  const SIGNS=["HI LEA","PÌGU","接机: LEA","★★★★★ ACUPUNCTURE. RISK OF LOVE","VEGETARIAN SOUP IN NAPLES: NOT FOUND","DETOUR VIA JAPAN? THEY ARE FASTER","YOGA AT 7","I AM A BAT","MUSIC FOR AIRPORTS","CERAMICS WORKSHOP THIS WAY","HUG A TREE","LEA STOPPED TO HELP SOMEONE","MANDALA ON THE WRIST","GO GO GO"];
+  const SIGNS=["HI LEA","PÌGU","接机: LEA","★★★★★ ACUPUNCTURE. RISK OF LOVE","VEGETARIAN SOUP IN NAPLES: NOT FOUND","DETOUR VIA JAPAN? THEY ARE FASTER","YOGA AT 7","I AM A BAT","MUSIC FOR AIRPORTS","CERAMICS WORKSHOP THIS WAY","HUG A TREE","GO GO GO"];
   const LEASAYS=["YOU'RE LATE","DID YOU BRING SOUP?","NICE BASS","WHY ARE YOU SWEATING","PÌGU!","FINALLY","YOU RAN? THERE WAS A PLANE"];
   let LH=600, GS=420, G=280, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-km",0), bestT=+store.get("lea-run-time",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, pops=[], banner=null, zone=-1, trips=0,
       kind=LIVES[0], lives=3, lives0=3, fly=[], nextFly=2, gone=[], leaSay="", lostSay="", shake=0, mult=1, endT=0, newBest=false, inv=0, shield=false, slow=0, fast=0, fxName="", lastOb=null, eggs={}, hug=0, hearts=[], n108=0;
@@ -699,8 +699,7 @@ const GM=(function(){
   function flyer(f){
     const y=f.y+Math.sin(t*4+f.y)*5; c.strokeStyle=INK; c.lineWidth=3;
     if(f.n==="stomp"){ const a=Math.sin(Math.min(1,f.a)*Math.PI); icon("foot",W-60,-90+a*(G-30),130,.2); return; }
-    if(f.n==="buddha"){ c.font="26px sans-serif"; c.textAlign="center"; c.fillText("🧘",f.x,y+8); }
-    else if(f.n==="cow"){ cow(f.x-17,y+12); c.fillStyle="#fff"; for(const s of [-1,1]){ c.beginPath(); c.ellipse(f.x+3,y-16,5,11+Math.sin(t*20)*3,s*.7,0,7); c.fill(); c.stroke(); } }
+    if(f.n==="cow"){ cow(f.x-17,y+12); c.fillStyle="#fff"; for(const s of [-1,1]){ c.beginPath(); c.ellipse(f.x+3,y-16,5,11+Math.sin(t*20)*3,s*.7,0,7); c.fill(); c.stroke(); } }
     else icon(f.n,f.x,y,f.n==="ufo"?44:34,f.n==="bat"?Math.sin(t*14)*.18:0);
     if(f.s){ c.font="11px 'Patrick Hand', sans-serif"; const w=c.measureText(f.s).width+12, bx=f.x+(f.v<0?24:-24-w); c.lineWidth=2; line(f.x+(f.v<0?14:-14),y,bx+(f.v<0?0:w),y); c.fillStyle="#fff"; c.fillRect(bx,y-9,w,18); c.strokeRect(bx,y-9,w,18); c.fillStyle=INK; c.textAlign="left"; c.fillText(f.s,bx+6,y+4); c.lineWidth=3; }
   }
@@ -743,7 +742,7 @@ const GM=(function(){
   function say(a,b,sec){ banner=[a,sec||2.6,b||""]; }
   function power(p){ say(p[1],p[2]); GM.box(); const k=p[3];
     if(k==="soup") lives=Math.max(lives,lives0); else if(k==="life") lives++; else if(k==="skip") d=Math.min(TOTAL-80,d+60);
-    else if(k==="inv"){ inv=5; fxName="NOSE POWER"; } else if(k==="shield"){ shield=true; fxName="BUBBLES"; } else if(k==="slow"){ slow=5; fast=0; fxName="BLESSED"; }
+    else if(k==="inv"){ inv=5; fxName="NOSE POWER"; } else if(k==="shield"){ shield=true; fxName="BUBBLES"; } else if(k==="slow"){ slow=5; fast=0; fxName="KISSED"; }
     else if(k==="fast"){ fast=4; slow=0; fxName="COFFEE"; } else if(k==="feet"){ fast=4; inv=4; slow=0; fxName="TINY FEET"; } }
   function frame(now){
     const dt=Math.min(.04,(now-last)/1000||0); last=now; endT+=dt;
@@ -755,7 +754,6 @@ const GM=(function(){
       if(banner){ banner[1]-=dt; if(banner[1]<=0) banner=null; }
       if(!eggs.ff && t>.2){ eggs.ff=1; say("FRIENDS FIRST MODE","LASTS ABOUT THREE SECONDS",3); } if(eggs.ff===1 && t>3.3){ eggs.ff=2; say("MODE EXPIRED","OBVIOUSLY",1.6); }
       if(!eggs.xmas && d>560){ eggs.xmas=1; say("UNLOCKED BY ACCIDENT","CHRISTMAS DINNER WITH THE PARENTS"); GM.box(); }
-      if(Math.floor(d/108)>n108){ n108=Math.floor(d/108); fly.push({n:"buddha",x:W+30,v:-70,y:G-120,s:n108*108+" KM. OM"}); }
       mult=1+Math.min(4,Math.floor(d/230));                                                   // the band grows as you get closer
       nextObs-=dt*(v/150); if(nextObs<=0 && TOTAL-d>80){ const r=Math.random(), X=W+12;
         const put=(x)=>{ const q=pick(OB.filter(o=>o.z.includes(zone))); obs.push({x:x,k:q.n,q:q,y:q.air||0,w:q.w,h:q.h,vx:q.vx,id:Math.random()*9}); return q; };

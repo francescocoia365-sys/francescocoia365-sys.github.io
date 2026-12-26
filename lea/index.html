@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lea Counter</title>
+<title>Super Lea Turbo Countdown Deluxe 3000</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#fffdf6">
-<meta name="apple-mobile-web-app-title" content="Lea Counter">
+<meta name="apple-mobile-web-app-title" content="Lea 3000">
 <meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, with silly things popping up around them. There is a small running game from Rome to Paris, jumping over pizza, cows and baguettes. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
 <style>@font-face{font-family:"Gochi Hand";font-style:normal;font-weight:400;font-display:swap;src:url(gochi-hand.woff2) format("woff2")}@font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url(patrick-hand.woff2) format("woff2")}</style>
 <style>
@@ -41,7 +41,8 @@ button:focus-visible,.stop:focus-visible,.who:focus-visible{outline:3px solid va
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
-.name{font-family:var(--big);font-size:25px;line-height:1;white-space:nowrap;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;transform:rotate(-3deg);text-shadow:3px 3px 0 var(--ink)}
+.name{font-family:var(--big);font-size:17px;line-height:.92;white-space:nowrap;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;transform:rotate(-3deg);text-shadow:2px 2px 0 var(--ink);display:flex;flex-direction:column;min-width:0}
+.name i{font-style:normal;color:var(--sun)}.name b{font-weight:400;font-size:11.5px;-webkit-text-stroke-width:3.5px;transform:rotate(1.5deg);transform-origin:left}
 .btns{display:flex;gap:5px;font-size:15px}
 .btns .btn{padding:3px 7px 4px}
 .btns .btn:nth-child(1){transform:rotate(2deg);background:var(--pink)}
@@ -88,7 +89,7 @@ button:focus-visible,.stop:focus-visible,.who:focus-visible{outline:3px solid va
 @keyframes bobb{from{transform:translateY(-2.500px) rotate(-4deg)}to{transform:translateY(2.500px) rotate(4deg)}}
 </style>
 <header class="top">
-  <span class="name">Lea Counter</span>
+  <span class="name"><i>Super Lea Turbo</i><b>Countdown Deluxe 3000</b></span>
   <div class="btns"><button id="joke" class="btn">lame jokes</button><button id="word" class="btn">word</button><button id="sound" class="btn" aria-pressed="false" aria-label="Sound">♪ off</button></div>
 </header>
 <div class="mapwrap" id="mapwrap"><div class="map" id="map">
@@ -504,22 +505,53 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
 })();
 
 // the game, full screen: one run from Rome to Paris, where Lea is waiting. Tap to jump, tap again in the air to jump once more.
-// Each country has one thing in the way (pizza in Italy, cows in the Alps, baguettes in France). Tripping costs time, hearts make you sprint.
-// There is no losing: you always get to Lea, the score is how long it took
+// Every run hands you a few lives of some random kind (socks, moka pots, cats...). Each country has its own thing in the way, plus the odd
+// wild card. Question-mark boxes do something stupid, hearts make you sprint, and things fly past for no reason at all
 (function(){
-  const cv=$("cv"), c=cv.getContext("2d"), W=340, PX=96, INK="#141414", TOTAL=1100, K=.1;
-  let LH=600, G=420, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-time",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, boost=0, pops=[], banner=null, zone=-1, trips=0;
+  const cv=$("cv"), c=cv.getContext("2d"), W=340, PX=96, INK="#141414", TOTAL=1100, K=.1, GOD=location.hash==="#test";
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const IC={
+    pizza:[["#ffd92e","M6 10c9-4 19-4 28 0L20 36z"]], cat:[["#fff","M8 34V16L6 5l9 7h10l9-7-2 11v18z"]],
+    mush:[["#fff","M15 22h10v13H15z"],["#ff5a48","M4 22c0-20 32-20 32 0z"]],
+    foot:[["#ff9ec4","M12 36c-6-1-7-8-5-14 2-7 3-12 9-13 7-1 9 5 9 11 0 4 6 5 6 10 0 5-6 7-19 6z"]],
+    tea:[["#8fe3c0","M8 16h20v12c0 8-20 8-20 0z"],[null,"M28 18c7-2 8 8 0 9"]],
+    moka:[["#cfd9e6","M12 6h16l-3 13 5 17H10l5-17z"],[null,"M28 10l6 3v8M15 19h10"]],
+    sock:[["#b9a6ff","M14 4h12v18l8 6c3 3 1 8-4 8H18c-4 0-6-3-5-7z"],[null,"M14 10h12"]],
+    ufo:[["#d8fff0","M12 21c0-10 16-10 16 0"],["#b9a6ff","M4 24c0-5 32-5 32 0s-32 5-32 0z"]],
+    bat:[["#b9a6ff","M20 12c3 0 5 2 5 5 5-4 9-3 13 1-4 0-5 2-6 5-3-2-5-1-6 2-2-2-4-3-6-1-2-2-4-1-6 1-1-3-3-4-6-2-1-3-2-5-6-5 4-4 8-5 13-1 0-3 2-5 5-5z"]],
+    needle:[["#cfd9e6","M18.500 8h3v26l-1.500 5-1.500-5z"],["#ffd92e","M16 1h8v8h-8z"]],
+    key:[["#ffd92e","M3 12h34v16H3z"],[null,"M9 12v9M15 12v9M21 12v9M27 12v9M33 12v9"]],
+    box:[["#ffd92e","M5 5h30v30H5z"],[null,"M15 15c0-7 11-7 11 0 0 4-6 4-6 9M20 29v.5"]]
+  };
+  const EYES={cat:[[15,21],[25,21]], mush:[[18,28],[22,28]], bat:[[18,17],[22,17]], ufo:[[11,25],[20,26],[29,25]], tea:[[15,22],[21,22]]}, P2={};
+  function icon(n,x,y,s,rot){ c.save(); c.translate(x,y); if(rot) c.rotate(rot); c.scale(s/40,s/40); c.translate(-20,-20); c.lineWidth=Math.min(4.5,3*40/s); c.strokeStyle=INK;
+    for(const [f,dd] of IC[n]){ const p=P2[dd]||(P2[dd]=new Path2D(dd)); if(f){ c.fillStyle=f; c.fill(p); } c.stroke(p); }
+    c.fillStyle=INK; for(const [ex,ey] of (EYES[n]||[])){ c.beginPath(); c.arc(ex,ey,1.9,0,7); c.fill(); } c.restore(); c.lineWidth=3; }
+  const LIVES=[["MOKA POTS","MOKA POT","moka"],["SOCKS","SOCK","sock"],["MUSHROOMS","MUSHROOM","mush"],["CUPS OF TEA","CUP OF TEA","tea"],["LITTLE FEET","LITTLE FOOT","foot"],["PIZZA SLICES","PIZZA SLICE","pizza"],["CATS","CAT","cat"],["ACUPUNCTURE NEEDLES","NEEDLE","needle"],["TINY KEYBOARDS","TINY KEYBOARD","key"]];
   const ZONES=[[0,"ITALY","#ffe0a8","#e9b872","MIND THE PIZZA"],[380,"THE ALPS","#d6efff","#ffffff","MIND THE COWS"],[720,"FRANCE","#d9ccff","#a6ec74","MIND THE BAGUETTES"]];
+  const WILD=["cat","mush","needle","tea","moka"];
+  const OUCH={0:["PIZZA!","MARGHERITA!","TOO HOT"],1:["MOO","SORRY, COW","MILK!"],2:["BAGUETTE!","PARDON","OH LÀ LÀ"],cat:["MIAO","MEOW?","BAD CAT"],mush:["FUNGO!","PORCINO!","SPORES"],needle:["ACUPUNCTURE!","MY CHI","VERY RELAXING"],tea:["TEA TIME","TOO MUCH TEA","EARL GREY!"],moka:["ESPRESSO!","COFFEE BREAK","GURGLE"]};
+  const SIGNS=["HI LEA","PÌGU","EAT MORE PIZZA","NAPOLI WAS NICE","YOGA AT 7","FEET.","I AM A BAT","MUSIC FOR AIRPORTS","WASH YOUR SOCKS","GO GO GO","MUSHROOMS ARE WATCHING","LEA SAYS HURRY"];
+  const LEASAYS=["YOU'RE LATE","DID YOU BRING PIZZA?","NICE KEYBOARD","WHY ARE YOU SWEATING","PÌGU!","FINALLY","YOU RAN? THERE WAS A PLANE","IS THAT A COW?"];
+  const LOST=["LEA IS STILL WAITING","A COW IS LAUGHING AT YOU","THE PIZZA WON THIS TIME","HAVE YOU TRIED JUMPING","THE BAT SAW EVERYTHING","TAKE THE PLANE NEXT TIME"];
+  const BOX=[["moon","LOW GRAVITY","THE MOON IS VERY CLOSE TODAY"],["tiny","TINY MODE","YOU DRANK THE WRONG TEA"],["giant","GIANT MODE","TOO MUCH PIZZA. NOTHING CAN STOP YOU"],["disco","DISCO","NOBODY ASKED FOR THIS"],["none","IT WAS EMPTY","CLASSIC"],["feet","FOOT RAIN","FORECAST: TOES"],["life","FREE STUFF","SOMEBODY LEFT THIS HERE"]];
+  let LH=600, G=420, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-time",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, boost=0, pops=[], banner=null, zone=-1, trips=0,
+      kind=LIVES[0], lives=3, fx="", fxT=0, fly=[], nextFly=2, rain=[], gone=[], leaSay="", lostSay="", shake=0;
   const showBest=()=>{ $("best").textContent = best ? "best "+best.toFixed(1)+" s" : "new"; }; showBest();
-  function reset(){ t=0; d=0; scroll=0; py=0; vy=0; jumps=0; spin=0; obs=[]; nextObs=1.1; stun=0; boost=0; pops=[]; banner=null; zone=-1; trips=0; }
+  function reset(){ t=0; d=0; scroll=0; py=0; vy=0; jumps=0; spin=0; obs=[]; nextObs=1.1; stun=0; boost=0; pops=[]; banner=null; zone=-1; trips=0;
+    kind=pick(LIVES); lives=GOD?99:3+Math.floor(Math.random()*3); fx=""; fxT=0; fly=[]; nextFly=1.5; rain=[]; gone=[]; leaSay=pick(LEASAYS); lostSay=pick(LOST); shake=0; }
   function size(){ const w=cv.clientWidth||340, h=cv.clientHeight||600, r=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*r); cv.height=Math.round(h*r); LH=h*W/w; G=LH-Math.max(110,LH*.24); }
   const line=(a,b,x,y)=>{ c.beginPath(); c.moveTo(a,b); c.lineTo(x,y); c.stroke(); };
   const dot=(x,y,r)=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); };
   function fat(txt,x,y,px,fill,align){ c.font=px+"px 'Gochi Hand', sans-serif"; c.textAlign=align||"left"; c.lineJoin="round"; c.lineWidth=Math.max(4,px*.22); c.strokeStyle=INK; c.strokeText(txt,x,y); c.fillStyle=fill||"#fff"; c.fillText(txt,x,y); c.lineWidth=3; }
   function small(txt,x,y,px,align){ c.font=(px||15)+"px 'Patrick Hand', sans-serif"; c.fillStyle=INK; c.textAlign=align||"left"; c.fillText(txt,x,y); }
+  function bubble(txt,x,y){ c.font="14px 'Patrick Hand', sans-serif"; const w=c.measureText(txt).width+16, tx=x; x=Math.max(6,Math.min(W-w-6,x-w/2)); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=2.5;
+    c.beginPath(); if(c.roundRect) c.roundRect(x,y-24,w,24,9); else c.rect(x,y-24,w,24); c.fill(); c.stroke(); c.beginPath(); c.moveTo(tx-5,y-1); c.lineTo(tx,y+8); c.lineTo(tx+5,y-1); c.fill(); c.stroke();
+    c.fillRect(tx-4,y-3,8,3); c.fillStyle=INK; c.textAlign="left"; c.fillText(txt,x+8,y-7); c.lineWidth=3; }
   function heart(x,y,s){ c.beginPath(); c.moveTo(x,y+s*.9); c.bezierCurveTo(x-s*1.5,y-s*.2,x-s*.7,y-s*1.2,x,y-s*.35); c.bezierCurveTo(x+s*.7,y-s*1.2,x+s*1.5,y-s*.2,x,y+s*.9); c.closePath(); c.fillStyle="#ff5a48"; c.fill(); c.stroke(); }
+  const scl=()=> fx==="tiny" ? .55 : fx==="giant" ? 1.7 : 1;
   function guy(x,y,ph){
-    const s=Math.sin(ph)*7, air=py>2; c.save(); c.translate(x,y-20); c.rotate(spin); c.translate(-x,-(y-20)); c.lineWidth=3; c.strokeStyle=INK;
+    const s=Math.sin(ph)*7, air=py>2, k=scl(); c.save(); c.translate(x,y); c.scale(k,k); c.translate(-x,-y); c.translate(x,y-20); c.rotate(spin); c.translate(-x,-(y-20)); c.lineWidth=3; c.strokeStyle=INK;
     line(x,y-12,x-(air?7:s),y-(air?3:0)); line(x,y-12,x+(air?7:s),y-(air?3:0)); line(x,y-26,x,y-12); line(x,y-22,x+10,y-(air?34:28));
     c.save(); c.translate(x-9,y-17); c.rotate(-.42); c.fillStyle="#ffd92e"; c.fillRect(-10,-3,20,7); c.strokeRect(-10,-3,20,7); c.restore();
     c.beginPath(); c.arc(x,y-34,8,0,7); c.fillStyle="#fff"; c.fill(); c.stroke();
@@ -541,15 +573,18 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
     c.beginPath(); c.moveTo(x,y-138); c.quadraticCurveTo(x-4,y-56,x-34,y); c.moveTo(x,y-138); c.quadraticCurveTo(x+4,y-56,x+34,y); c.stroke();
     line(x-9,y-88,x+9,y-88); line(x-17,y-46,x+17,y-46); c.beginPath(); c.arc(x,y,16,Math.PI,0); c.stroke();
   }
-  const OW=[22,34,34];
+  function cow(x,y){ c.lineWidth=3; c.strokeStyle=INK; line(x+9,y-10,x+9,y); line(x+15,y-10,x+15,y); line(x+25,y-10,x+25,y); line(x+31,y-10,x+31,y);
+    c.fillStyle="#fff"; c.beginPath(); if(c.roundRect) c.roundRect(x+6,y-24,28,15,6); else c.rect(x+6,y-24,28,15); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+20,y-18,3.2); dot(x+28,y-14,2.4);
+    c.fillStyle="#fff"; c.beginPath(); c.ellipse(x+5,y-22,6,7,0,0,7); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+3,y-24,1.3); dot(x+7,y-24,1.3); c.fillStyle="#ff9ec4"; c.beginPath(); c.ellipse(x+5,y-18,3.4,2.2,0,0,7); c.fill(); c.lineWidth=1.6; c.stroke(); c.lineWidth=3; line(x+1,y-29,x-1,y-32); line(x+9,y-29,x+11,y-32); }
   function thing(o){
-    const x=o.x, y=G-(o.y||0); c.lineWidth=3; c.strokeStyle=INK;
-    if(o.k===9){ heart(x+11,y-11+Math.sin(t*5+o.id)*3,9); }
+    const x=o.x, y=G-(o.y||0), bob=Math.sin(t*5+o.id)*3; c.lineWidth=3; c.strokeStyle=INK;
+    if(o.k===9) heart(x+11,y-11+bob,9);
+    else if(o.k===8){ c.beginPath(); c.arc(x+13,y-13+bob,15,0,7); c.fillStyle="#fff"; c.fill(); c.stroke(); icon(kind[2],x+13,y-13+bob,20); }
+    else if(o.k===10) icon("box",x+13,y-13+bob,28,Math.sin(t*3+o.id)*.15);
     else if(o.k===0){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+11,y-26); c.lineTo(x+22,y); c.closePath(); c.fillStyle="#ffd92e"; c.fill(); c.stroke(); c.fillStyle="#ff5a48"; dot(x+8,y-7,2.2); dot(x+13,y-13,2.2); dot(x+11,y-4,2.2); }
-    else if(o.k===1){ line(x+9,y-10,x+9,y); line(x+15,y-10,x+15,y); line(x+25,y-10,x+25,y); line(x+31,y-10,x+31,y);
-      c.fillStyle="#fff"; c.beginPath(); if(c.roundRect) c.roundRect(x+6,y-24,28,15,6); else c.rect(x+6,y-24,28,15); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+20,y-18,3.2); dot(x+28,y-14,2.4);
-      c.fillStyle="#fff"; c.beginPath(); c.ellipse(x+5,y-22,6,7,0,0,7); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+3,y-24,1.3); dot(x+7,y-24,1.3); c.fillStyle="#ff9ec4"; c.beginPath(); c.ellipse(x+5,y-18,3.4,2.2,0,0,7); c.fill(); c.lineWidth=1.6; c.stroke(); c.lineWidth=3; line(x+1,y-29,x-1,y-32); line(x+9,y-29,x+11,y-32); }
-    else { c.beginPath(); if(c.roundRect) c.roundRect(x,y-11,34,11,5.5); else c.rect(x,y-11,34,11); c.fillStyle="#f2c078"; c.fill(); c.stroke(); line(x+8,y-9,x+11,y-3); line(x+16,y-9,x+19,y-3); line(x+24,y-9,x+27,y-3); }
+    else if(o.k===1) cow(x,y);
+    else if(o.k===2){ c.beginPath(); if(c.roundRect) c.roundRect(x,y-11,34,11,5.5); else c.rect(x,y-11,34,11); c.fillStyle="#f2c078"; c.fill(); c.stroke(); line(x+8,y-9,x+11,y-3); line(x+16,y-9,x+19,y-3); line(x+24,y-9,x+27,y-3); }
+    else icon(o.k,x+o.w/2,y-o.h/2,o.h+4);
   }
   function prop(z,x){
     c.lineWidth=2.5; c.strokeStyle=INK; const y=G;
@@ -557,52 +592,84 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
     else if(z===1){ c.fillStyle="#b9c9dc"; c.beginPath(); c.moveTo(x-20,y); c.lineTo(x+25,y-84); c.lineTo(x+70,y); c.closePath(); c.fill(); c.stroke(); c.fillStyle="#fff"; c.beginPath(); c.moveTo(x+11,y-58); c.lineTo(x+25,y-84); c.lineTo(x+39,y-58); c.lineTo(x+31,y-64); c.lineTo(x+25,y-55); c.lineTo(x+18,y-64); c.closePath(); c.fill(); c.stroke(); }
     else { line(x+25,y,x+25,y-26); c.fillStyle="#6fd36a"; c.beginPath(); c.arc(x+25,y-36,15,0,7); c.fill(); c.stroke(); }
   }
+  function flyer(f){
+    const y=f.y+Math.sin(t*4+f.y)*5; c.strokeStyle=INK; c.lineWidth=3;
+    if(f.n==="stomp"){ const a=Math.sin(Math.min(1,f.a)*Math.PI); icon("foot",W-70,-90+a*(G-40),150,.2); return; }
+    if(f.n==="cow"){ cow(f.x-17,y+12); c.fillStyle="#fff"; for(const s of [-1,1]){ c.beginPath(); c.ellipse(f.x+3,y-16,5,11+Math.sin(t*20)*3,s*.7,0,7); c.fill(); c.stroke(); } }
+    else icon(f.n,f.x,y,f.n==="ufo"?44:34,f.n==="bat"?Math.sin(t*14)*.18:0);
+    if(f.s){ c.font="13px 'Patrick Hand', sans-serif"; const w=c.measureText(f.s).width+14, bx=f.x+(f.v<0?24:-24-w); c.lineWidth=2; line(f.x+(f.v<0?14:-14),y,bx+(f.v<0?0:w),y); c.fillStyle="#fff"; c.fillRect(bx,y-10,w,20); c.strokeRect(bx,y-10,w,20); c.fillStyle=INK; c.textAlign="left"; c.fillText(f.s,bx+7,y+4.5); c.lineWidth=3; }
+  }
   function draw(){
     const k=cv.width/W; c.setTransform(k,0,0,k,0,0); c.lineCap="round"; c.lineJoin="round";
     const z=Math.max(0,zone), Z=ZONES[z], left=Math.max(0,TOTAL-d), leaX=PX+30+left/K;
-    c.fillStyle=Z[2]; c.fillRect(0,0,W,LH);
+    c.fillStyle = fx==="disco" ? "hsl("+Math.floor(t*4)*47%360+" 90% 78%)" : Z[2]; c.fillRect(0,0,W,LH);
+    if(shake>0) c.translate(rnd(-4,4),rnd(-4,4));
     c.strokeStyle=INK; c.lineWidth=2.5; c.fillStyle="#fff"; for(let n=0;n<3;n++){ const cx=((n*150+60-scroll*.12)%(W+90)+W+90)%(W+90)-45, cy=G-250+n*44; c.beginPath(); c.ellipse(cx,cy,26,9,0,0,7); c.fill(); c.stroke(); }
+    if(fx==="moon"){ c.fillStyle="#fff7c2"; c.beginPath(); c.arc(W-64,G-230,46,0,7); c.fill(); c.stroke(); c.fillStyle=INK; dot(W-80,G-238,3); dot(W-52,G-238,3); c.beginPath(); c.arc(W-66,G-220,10,.2,Math.PI-.2); c.stroke(); }
+    fly.forEach(flyer);
     const off=(scroll*.45)%210; for(let x=-off-50;x<W+70;x+=210) if(x+60<leaX-70) prop(z,x+60);
     if(leaX<W+80) tower(leaX+34);
     c.fillStyle=Z[3]; c.fillRect(-6,G,W+12,LH-G+6); c.lineWidth=3; c.strokeStyle=INK; line(-6,G,W+6,G);
     const go=scroll%46; c.lineWidth=2; for(let x=-go;x<W+40;x+=46){ line(x,G+14,x+12,G+14); line(x+22,G+34,x+30,G+34); line(x+6,G+58,x+16,G+58); } c.lineWidth=3;
-    obs.forEach(thing); if(leaX<W+30) lea(leaX, t*9);
+    obs.forEach(thing); for(const r of rain) icon("foot",r.x,r.y,16,r.r); for(const g of gone) icon(kind[2],g.x,g.y,20,g.r);
+    if(leaX<W+30){ lea(leaX, t*9); if(mode==="win" || leaX<W-40) bubble(leaSay, leaX+6, G-58); }
     guy(PX, G-py, mode==="run" ? t*(boost>0?24:16) : 0);
-    if(mode==="win") heart(PX+15, G-66-Math.sin(t*4)*3, 11);
+    if(mode==="win") heart(PX+15, G-100-Math.sin(t*4)*3, 11);
     for(const p of pops){ c.globalAlpha=Math.max(0,1-p.a); fat(p.s,p.x,p.y-p.a*46,18,p.c,"center"); c.globalAlpha=1; }
+    c.setTransform(k,0,0,k,0,0);
     const top=14+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0);
     fat(Math.ceil(left)+" KM TO LEA",14,top+30,30,"#fff"); small(t.toFixed(1)+" s"+(best?"   BEST "+best.toFixed(1)+" s":""),16,top+50);
-    const bx=18, bw=W-36, by=top+70, m=bx+bw*Math.min(1,d/TOTAL);                       // the road so far: Italy, the Alps, France, Lea
+    const bx=18, bw=W-36, by=top+68, m=bx+bw*Math.min(1,d/TOTAL);                       // the road so far: Italy, the Alps, France, Lea
     ZONES.forEach((q,n)=>{ const a=bx+bw*q[0]/TOTAL, b=bx+bw*(n<2?ZONES[n+1][0]:TOTAL)/TOTAL; c.fillStyle=q[3]; c.fillRect(a,by-5,b-a,10); });
     c.lineWidth=2.5; c.strokeStyle=INK; c.strokeRect(bx,by-5,bw,10); heart(bx+bw,by,7); c.fillStyle="#ffd92e"; c.beginPath(); c.arc(m,by,7,0,7); c.fill(); c.stroke();
-    if(banner){ c.globalAlpha=Math.min(1,banner[1]*2); fat(banner[0],W/2,Math.max(top+150,G-190),30,"#ffd92e","center"); small(banner[2],W/2,Math.max(top+150,G-190)+22,16,"center"); c.globalAlpha=1; }
-    if(mode!=="run"){ const y=Math.max(top+110,G-250); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(30,y,280,128,18); else c.rect(30,y,280,128); c.fill(); c.stroke();
+    const show=Math.min(lives,7); for(let n=0;n<show;n++) icon(kind[2],28+n*25,by+27,22,Math.sin(t*3+n)*.12);        // the lives, whatever they are today
+    small((lives>7?"+"+(lives-7)+"  ":"")+(lives===1?"LAST "+kind[1]:kind[0]),22+show*25,by+32,13);
+    if(fx && fx!=="none"){ small(BOX.find(b=>b[0]===fx)[1]+" "+Math.ceil(fxT),W-18,top+50,15,"right"); }
+    if(banner){ c.globalAlpha=Math.min(1,banner[1]*2); const y=Math.max(top+160,G-190); fat(banner[0],W/2,y,30,"#ffd92e","center"); small(banner[2],W/2,y+22,16,"center"); c.globalAlpha=1; }
+    if(mode!=="run"){ const y=Math.max(top+116,G-250); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(24,y,292,132,18); else c.rect(24,y,292,132); c.fill(); c.stroke();
       if(mode==="win"){ const days=Math.max(0,Math.floor((LEA-Date.now())/864e5));
-        fat("YOU GOT TO LEA!",170,y+36,28,"#ff9ec4","center"); small(t.toFixed(1)+" SECONDS, "+(trips?trips+(trips===1?" TRIP":" TRIPS"):"NOT A SINGLE TRIP")+(best && t<=best?". NEW BEST":""),170,y+62,17,"center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" TO GO",170,y+84,17,"center"); small("TAP TO RUN AGAIN",170,y+110,15,"center"); }
-      else { fat("RUN TO LEA",170,y+38,30,"#ffd92e","center"); small("ROME TO PARIS, AS FAST AS YOU CAN",170,y+64,17,"center"); small("TAP TO JUMP, TAP TWICE TO JUMP HIGHER",170,y+86,15,"center"); small("HEARTS MAKE YOU SPRINT",170,y+110,15,"center"); } }
+        fat("YOU GOT TO LEA!",170,y+36,28,"#ff9ec4","center"); small(t.toFixed(1)+" SECONDS, "+(trips?trips+(trips===1?" TRIP":" TRIPS"):"NOT A SINGLE TRIP")+(best && t<=best?". NEW BEST":""),170,y+62,17,"center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" TO GO",170,y+84,17,"center"); small("TAP TO RUN AGAIN",170,y+112,15,"center"); }
+      else if(mode==="over"){ fat("OUT OF "+kind[0],170,y+36,kind[0].length>12?20:26,"#ff5a48","center"); small("LEA WAS ONLY "+Math.ceil(left)+" KM AWAY",170,y+62,17,"center"); small(lostSay,170,y+84,17,"center"); small("TAP TO RUN AGAIN",170,y+112,15,"center"); }
+      else { fat("RUN TO LEA",170,y+38,30,"#ffd92e","center"); small("TAP TO JUMP, TAP TWICE TO JUMP HIGHER",170,y+62,15,"center"); small("TODAY YOUR LIVES ARE "+lives+" "+kind[0],170,y+86,17,"center"); small("DON'T ASK WHY. OPEN THE ? BOXES",170,y+110,15,"center"); } }
   }
   function pop(s,x,y,col){ pops.push({s:s,x:x,y:y,a:0,c:col||"#fff"}); }
+  function setFx(b){ fx=b[0]; fxT=fx==="none"?0:5.5; banner=[b[1],2.4,b[2]]; if(fx==="feet"){ for(let n=0;n<26;n++) rain.push({x:rnd(0,W),y:rnd(-300,-10),v:rnd(120,220),r:rnd(-1,1)}); fx=""; }
+    if(fx==="life"){ lives++; fx=""; pop("+1 "+kind[1],PX+34,G-py-56,"#a6ec74"); } if(fx==="none") fx=""; }
   function frame(now){
     const dt=Math.min(.04,(now-last)/1000||0); last=now;
     if(mode==="run"){
-      t+=dt; stun=Math.max(0,stun-dt); boost=Math.max(0,boost-dt);
-      const v = stun>0 ? 70 : boost>0 ? 330 : 215+d*.05; scroll+=v*dt; d+=v*dt*K;
-      vy-=1350*dt; py+=vy*dt; if(py<=0){ py=0; vy=0; jumps=0; spin=0; } else if(jumps===2) spin+=dt*13;
+      t+=dt; stun=Math.max(0,stun-dt); boost=Math.max(0,boost-dt); shake=Math.max(0,shake-dt); if(fx){ fxT-=dt; if(fxT<=0) fx=""; }
+      const v = stun>0 ? 70 : boost>0 ? 330 : 215+d*.05, sc=scl(); scroll+=v*dt; d+=v*dt*K;
+      vy-=(fx==="moon"?520:1350)*dt; py+=vy*dt; if(py<=0){ py=0; vy=0; jumps=0; spin=0; } else if(jumps===2) spin+=dt*13;
       let zn=0; ZONES.forEach((Z,k)=>{ if(d>=Z[0]) zn=k; }); if(zn!==zone){ zone=zn; banner=[ZONES[zn][1],2.4,ZONES[zn][4]]; blip(); }
       if(banner){ banner[1]-=dt; if(banner[1]<=0) banner=null; }
-      nextObs-=dt*(v/215); if(nextObs<=0 && TOTAL-d>55){ const h=Math.random()<.28; obs.push({x:W+12,k:h?9:zone,y:h?58:0,w:h?22:OW[zone],id:obs.length,hit:false}); nextObs=rnd(1,1.7); }
-      for(const o of obs){ o.x-=v*dt; if(o.hit || o.x>PX+8 || o.x+o.w<PX-8) continue;
-        const lo=o.y||0, hi=lo+(o.k===2?11:22);                       // my feet are at py, my head at py+40
-        if(py<hi-3 && py+40>lo+3){ o.hit=true;
+      nextObs-=dt*(v/215); if(nextObs<=0 && TOTAL-d>55){ const r=Math.random(); let o;
+        if(r<.16) o={k:9,y:58,w:22,h:22}; else if(r<.27) o={k:10,y:rnd(50,70),w:26,h:26}; else if(r<.33) o={k:8,y:62,w:26,h:26};
+        else if(r<.56){ const n=pick(WILD); o={k:n,y:0,w:n==="needle"?12:24,h:n==="needle"?36:24}; }
+        else o={k:zone,y:0,w:[22,34,34][zone],h:zone===2?11:22};
+        o.x=W+12; o.id=Math.random()*9; obs.push(o); nextObs=rnd(.95,1.6); }
+      nextFly-=dt; if(nextFly<=0){ nextFly=rnd(3,6); const n=pick(["bat","bat","ufo","cow","stomp"]), l=Math.random()<.5;
+        fly.push(n==="stomp" ? {n:n,a:0} : {n:n,x:l?-40:W+40,v:(l?1:-1)*rnd(70,130),y:rnd(G-250,G-120),s:n==="bat"||Math.random()<.4?pick(SIGNS):""}); }
+      for(const f of fly){ if(f.n==="stomp"){ const b=f.a; f.a+=dt*.9; if(b<.5 && f.a>=.5){ shake=.25; ripSound(); } } else f.x+=f.v*dt; }
+      fly=fly.filter(f=>f.n==="stomp" ? f.a<1 : f.x>-220 && f.x<W+220);
+      for(const r of rain){ r.y+=r.v*dt; r.r+=dt*3; } rain=rain.filter(r=>r.y<LH+20);
+      for(const g of gone){ g.x+=g.vx*dt; g.y+=g.vy*dt; g.vy+=900*dt; g.r+=dt*9; } gone=gone.filter(g=>g.y<LH+30);
+      for(const o of obs){ o.x-=v*dt; if(o.hit || o.x>PX+8*sc || o.x+o.w<PX-8*sc) continue;
+        const lo=o.y||0, hi=lo+o.h;                                   // my feet are at py, my head at py+40 (times my size today)
+        if(py<hi-3 && py+40*sc>lo+3){ o.hit=true;
           if(o.k===9){ boost=1.6; pop("ZOOM",PX+30,G-py-50,"#ff9ec4"); blip(); setTimeout(blip,90); }
-          else { stun=.7; boost=0; trips++; pop(["PIZZA!","MOO","BAGUETTE!"][o.k],PX+24,G-py-50,"#ff5a48"); ripSound(); } } }
-      obs=obs.filter(o=>o.x>-50 && !(o.hit && o.k===9)); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
-      if(d>=TOTAL){ d=TOTAL; mode="win"; py=0; vy=0; spin=0; stun=0; t=Math.round(t*10)/10; blip(); setTimeout(blip,120); setTimeout(blip,240);
-        if(!best || t<best){ best=t; store.set("lea-run-time",best); showBest(); } }
-    } else if(mode==="win") { pops=[]; }
+          else if(o.k===8){ lives++; pop("+1 "+kind[1],PX+34,G-py-56,"#a6ec74"); blip(); setTimeout(blip,90); }
+          else if(o.k===10){ setFx(pick(BOX)); blip(); setTimeout(blip,70); setTimeout(blip,140); }
+          else if(fx==="giant"){ o.smash=true; gone.push({x:o.x,y:G-20,vx:260,vy:-420,r:0}); pop("SMASH",PX+30,G-70,"#ffd92e"); ripSound(); }
+          else { stun=.55; boost=0; trips++; lives--; shake=.18; gone.push({x:PX,y:G-py-40,vx:-90,vy:-380,r:0}); pop(pick(OUCH[o.k]),PX+26,G-py-52,"#ff5a48"); pop("-1 "+kind[1],PX-10,G-py-80,"#fff"); ripSound(); } } }
+      obs=obs.filter(o=>o.x>-50 && !(o.hit && (o.k===9||o.k===8||o.k===10||o.smash))); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
+      if(lives<=0){ mode="over"; fx=""; }
+      else if(d>=TOTAL){ d=TOTAL; mode="win"; py=0; vy=0; spin=0; stun=0; fx=""; t=Math.round(t*10)/10; blip(); setTimeout(blip,120); setTimeout(blip,240);
+        if(!GOD && (!best || t<best)){ best=t; store.set("lea-run-time",best); showBest(); } }
+    } else { pops=[]; shake=0; }
     draw(); if(!$("game").hidden) raf=requestAnimationFrame(frame);
   }
-  function tap(e){ if(e) e.preventDefault(); if(mode!=="run"){ reset(); mode="run"; } else if(jumps<2 && stun<=0){ vy = jumps ? 400 : 465; jumps++; if(py<=0) py=.01; blip(); } }
+  function tap(e){ if(e) e.preventDefault(); if(mode!=="run"){ if(mode!=="ready") reset(); mode="run"; } else if(jumps<2 && stun<=0){ vy = (jumps ? 400 : 465)*(fx==="moon"?.72:1); jumps++; if(py<=0) py=.01; blip(); } }
   cv.addEventListener("pointerdown",tap);
   function open(){ $("game").hidden=false; mode="ready"; reset(); zone=0; size(); last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
   $("play").addEventListener("click",open); addEventListener("resize",()=>{ if(!$("game").hidden) size(); });

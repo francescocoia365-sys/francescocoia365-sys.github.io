@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#efe6d3">
 <meta name="apple-mobile-web-app-title" content="Lea Counter">
-<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, based on a Rome to Paris flight plus an hour and a half of travel. It shows days, hours, minutes and seconds left, the trip plan with two hand-drawn stick figures on a winding road, one walking with a keyboard under his arm toward the other who waves, a self-drawing background of doodles such as the Eiffel tower, pizza, cats, a puppy, mushrooms, tea, yoga, music and film, handwritten labels a button for lame jokes that never repeat, a silly Chinese and Italian word of the day and a link to follow the flight and optional slow ambient generative music, and paper slips you tear off to copy the count to the clipboard in seconds, minutes, hours, days or silly units. Light paper poster look with tight bold grotesk numerals, three flat shapes in pink, tomato and yellow, hairlines and print grain.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter+Tight:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, based on a Rome to Paris flight plus an hour and a half of travel. It shows days, hours, minutes and seconds left, the trip plan with two hand-drawn stick figures on a winding road, one walking with a keyboard under his arm toward the other who waves, a self-drawing background of doodles such as the Eiffel tower, pizza, cats, a puppy, mushrooms, tea, yoga, music and film, handwritten labels a button for lame jokes that never repeat, a silly Chinese and Italian word of the day and a link to follow the flight and optional slow ambient generative music, plus a short guide for saving it to the iPhone Home Screen, and paper slips you tear off to copy the count to the clipboard in seconds, minutes, hours, days or silly units. Light paper poster look with tight bold grotesk numerals, three flat shapes in pink, tomato and yellow, hairlines and print grain.">
+<style>@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(caveat-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url(caveat-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
 <style>
 /* one phone screen, no scroll. paper poster: Helvetica numbers, handwritten words, three flat shapes, hairlines, print grain */
 :root{--bg:#efe6d3;--ink:#1b1613;--mute:#7b7166;--line:#1b161338;--a1:#3550f0;--a2:#f04e2a;--a3:#ffb0cf;--a4:#ffcf33;--dark:#1b1613;
@@ -75,7 +75,7 @@ body.noline .line{display:none}
 body.short main{gap:8px}
 body.short .track{height:72px}
 body.short .cell.wide{min-height:54px}
-body.tiny .stops small,body.tiny .out{display:none}
+body.tiny .stops small{display:none}
 body.tiny .track{height:60px}
 .note{position:absolute;left:-2px;right:14%;bottom:-6px;z-index:4;background:#fffaf0;color:#1b1613;border:0;text-align:left;font-family:var(--hand);font-size:21px;font-weight:600;line-height:1.02;padding:14px 14px 15px;transform:rotate(-2deg);filter:drop-shadow(0 4px 6px #1b161350);
   clip-path:polygon(0 4%,9% 0,22% 5%,37% 1%,52% 5%,68% 0,83% 4%,100% 0,100% 100%,0 100%);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1)}
@@ -173,7 +173,7 @@ body.tiny .track{height:60px}
       <path class="c2 beat" d="M25 4.400c-1.300-2.500-4.500-.5-2.700 1.900l2.800 2.900 2.600-3c1.700-2.500-1.600-4.300-2.700-1.800z"/>
     </svg>
   </div>
-  <div class="cap tiny"><span>Bye 24 Dec 15.30</span><span id="pct">&nbsp;</span><span>Lea</span></div>
+  <div class="cap tiny"><span>Bye 25 Dec 17.40</span><span id="pct">&nbsp;</span><span>Lea</span></div>
   <ol class="stops">
     <li id="t1"><b>09.05</b>Take off<small>Rome Fiumicino</small></li>
     <li id="t2"><a class="follow" href="https://www.flightradar24.com/data/flights/to3911" target="_blank" rel="noopener"><b>TO 3911</b><span>Follow it live ↗</span><small>lands 11.20, Orly</small></a></li>
@@ -203,7 +203,7 @@ body.tiny .track{height:60px}
 @keyframes tear{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-1px,3px) rotate(-2.5deg)}22%{transform:translate(2px,9px) rotate(3deg)}100%{transform:translate(var(--dx),150px) rotate(var(--rot));opacity:0}}
 @keyframes regrow{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
 .out{display:flex;gap:10px;align-items:baseline;min-height:19px}
-.out output{font-size:18px;line-height:1;font-weight:600;user-select:all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.out output{flex:1;font-size:18px;line-height:1;font-weight:600;user-select:all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 <section class="copy" aria-label="Copy the count">
   <div class="cells">
@@ -213,13 +213,39 @@ body.tiny .track{height:60px}
     <button class="cell" data-u="days"><span class="tiny">Days</span><span class="val">&nbsp;</span></button>
     <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what"><span id="sillyName">silly units</span> until Lea</span><span class="pill">Copy</span></button>
   </div>
-  <div class="out" aria-live="polite"><span class="tiny" id="outTitle">Tear one off to copy it</span><output id="outText"></output></div>
+  <div class="out" aria-live="polite"><span class="tiny" id="outTitle">Tear one off to copy it</span><output id="outText"></output><button class="getapp" id="getapp" hidden>Save as app</button></div>
 </section>
 </main>
+<style>
+.getapp{flex:none;background:none;border:0;padding:0;font-size:17px;font-weight:700;line-height:1;text-decoration:underline;-webkit-text-decoration-color:var(--a2);text-decoration-color:var(--a2);-webkit-text-decoration-style:wavy;text-decoration-style:wavy;text-underline-offset:3px}
+.guide{position:fixed;inset:0;z-index:20;background:#1b1613b0;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(22px + env(safe-area-inset-bottom))}
+.guide[hidden]{display:none}
+.sheet{width:100%;max-width:400px;background:#fffaf0;color:#1b1613;padding:26px 20px 20px;transform:rotate(-1deg);animation:noteIn .35s cubic-bezier(.3,1.5,.6,1);
+  clip-path:polygon(0 3%,8% 0,20% 3%,34% 0,50% 3%,66% 0,82% 3%,100% 0,100% 100%,0 100%)}
+.sheet h2{margin:0 0 4px;font-size:30px;line-height:1;font-weight:700}
+.sheet p{margin:0 0 12px;font-size:18px;line-height:1.1;color:#6d6357}
+.sheet ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:12px}
+.sheet li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:21px;font-weight:600;line-height:1.05}
+.sheet li b{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.04em}
+.sheet li svg{display:inline-block;width:20px;height:22px;vertical-align:-4px;fill:none;stroke:#1b1613;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sheet .ok{width:100%;background:#1b1613;color:#fffaf0;border:0;border-radius:999px;padding:9px 0 11px;font-size:22px;font-weight:700}
+</style>
+<div class="guide" id="guide" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">Keep it on your iPhone</h2>
+    <p>Three taps in Safari. Then it opens full screen like an app and works with no signal.</p>
+    <ol>
+      <li><b>1</b><span>Tap the Share button <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 14V2M6 5.500L10 1.500l4 4M6.500 9H4.500a1.500 1.500 0 0 0-1.500 1.500v8A1.500 1.500 0 0 0 4.500 20h11a1.500 1.500 0 0 0 1.500-1.500v-8A1.500 1.500 0 0 0 15.500 9h-2"/></svg> in the Safari bar</span></li>
+      <li><b>2</b><span>Scroll the list and tap Add to Home Screen</span></li>
+      <li><b>3</b><span>Tap Add, top right. Lea is now on your Home Screen</span></li>
+    </ol>
+    <button class="ok" id="guideOk">Got it</button>
+  </div>
+</div>
 
 <script>
 // 8 January 2027, Paris time (UTC+1)
-const START = Date.UTC(2026,11,24,14,30,0);      // we said goodbye, 15.30 in Rome
+const START = Date.UTC(2026,11,25,16,40,0);      // we said goodbye, 17.40 in Rome on 25 December
 const TAKEOFF = Date.UTC(2027,0,8,8,5,0);
 const LANDING = Date.UTC(2027,0,8,10,20,0);
 const LEA = LANDING + 90*60*1000;                // 12.50 in Paris
@@ -475,6 +501,18 @@ $("note").addEventListener("click",()=>{
     document.body.appendChild(c); c.addEventListener("animationend",()=>c.remove()); ripSound(); }
   hideNote();
 });
+
+// save as app: only offered on an iPhone or iPad in Safari, and never once it already runs as an app
+(function(){
+  let top=false; try{ top = window.top===window; }catch(e){}
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  const asApp = navigator.standalone===true || matchMedia("(display-mode: standalone)").matches;
+  if(!(top && ios && !asApp)) return;
+  $("getapp").hidden=false;
+  $("getapp").addEventListener("click",()=>{ $("guide").hidden=false; });
+  $("guideOk").addEventListener("click",()=>{ $("guide").hidden=true; });
+  $("guide").addEventListener("click",e=>{ if(e.target===$("guide")) $("guide").hidden=true; });
+})();
 
 // doodles that pop up along the road
 const DOODLES = [

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#fffdf6">
 <meta name="apple-mobile-web-app-title" content="Lea Counter">
-<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, and tapping either character moves them to their next place. A small running game has you jump over pizzas, cats and mushrooms while a monster made of feet chases you. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
+<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, with silly things popping up around them. There is a small running game from Rome to Paris, jumping over pizza, cows and baguettes. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
 <style>@font-face{font-family:"Gochi Hand";font-style:normal;font-weight:400;font-display:swap;src:url(gochi-hand.woff2) format("woff2")}@font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url(patrick-hand.woff2) format("woff2")}</style>
 <style>
 /* one loud comic scene: the map is the stage, the count is what I am thinking, everything a little crooked on purpose */
@@ -59,15 +59,24 @@ button:focus-visible,.stop:focus-visible,.who:focus-visible{outline:3px solid va
 .tag rect{stroke:var(--ink);stroke-width:2.2}
 .tag text,.stop text{font-family:var(--hand);font-size:13.500px;fill:var(--ink);letter-spacing:.03em}
 .stop{cursor:pointer}.stop .hit{fill:transparent}.stop .dot{fill:var(--sun);stroke:var(--ink);stroke-width:2.2}.stop text{font-size:11px;pointer-events:none}
-.who{cursor:pointer;transition:transform .9s cubic-bezier(.5,-0.3,.4,1.3)}
-.who .hit{fill:transparent;stroke:none}
-.who.hop>g{animation:hop .3s ease-in-out 3}
 .guy path,.guy circle{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .guy .w{fill:#fff}.guy .k{fill:var(--sun)}.guy .e{stroke-width:3.2}.guy .t{stroke-width:1.5}
 .guy .hair{fill:var(--ink)}.guy .dress{fill:var(--pink)}
 .leg{transform-box:fill-box;transform-origin:50% 0;animation:step .42s ease-in-out infinite alternate}
 .leg.b{animation-direction:alternate-reverse}
 .wave{transform-box:fill-box;transform-origin:100% 100%;animation:wave .5s ease-in-out infinite alternate}
+.pp{position:absolute;z-index:3;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);animation:pp var(--life) ease-in-out forwards}
+.pp svg{width:100%;height:100%;overflow:visible}
+.pp svg *{stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.pp.flyr{left:-14%;animation:flyr var(--life) linear forwards}
+.pp.flyl{left:114%;animation:flyl var(--life) linear forwards}
+.pp.flyr svg,.pp.flyl svg{animation:bobb .7s ease-in-out infinite alternate}
+.pp.flyl svg{scale:-1 1}
+.pp.zap{animation:zap .45s ease-in forwards}
+@keyframes pp{0%{transform:scale(0) rotate(var(--rot))}12%{transform:scale(1.25) rotate(var(--rot))}20%,82%{transform:scale(1) rotate(var(--rot))}100%{transform:scale(0) rotate(var(--rot))}}
+@keyframes flyr{to{left:114%}}
+@keyframes flyl{to{left:-14%}}
+@keyframes zap{to{transform:scale(0) rotate(420deg)}}
 .bal{fill:#fff;stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round}
 .think circle{fill:#fff;stroke:var(--ink);stroke-width:2.6}
 .bn{font-family:var(--big);font-size:66px;fill:var(--ink)}
@@ -77,9 +86,6 @@ button:focus-visible,.stop:focus-visible,.who:focus-visible{outline:3px solid va
 .bob{animation:bobb 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
 .bob.b2{animation-duration:2.3s;animation-direction:alternate-reverse}
 @keyframes bobb{from{transform:translateY(-2.500px) rotate(-4deg)}to{transform:translateY(2.500px) rotate(4deg)}}
-.where{flex:none;align-self:stretch;display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:center;background:#fff;border:solid var(--ink);border-width:3px 2.5px 3.5px 3px;border-radius:10px 16px 9px 17px/16px 9px 17px 10px;padding:3px 10px 4px;font-size:15px;line-height:1;transform:rotate(-.8deg)}
-.where b{font-weight:400;color:#c5281a}
-.where small{grid-row:1/3;grid-column:2;font-size:12px;text-align:right;max-width:74px;line-height:.95}
 </style>
 <header class="top">
   <span class="name">Lea Counter</span>
@@ -111,16 +117,15 @@ button:focus-visible,.stop:focus-visible,.who:focus-visible{outline:3px solid va
     <text class="bh" id="hms" x="178" y="-24">&#160;</text>
     <text class="bl" id="line" x="108" y="-4">until I see Lea again</text>
     <text class="bl" id="pct" x="336" y="-4" text-anchor="end" style="fill:#141414">&#160;</text>
-    <g class="who guy" id="leag" tabindex="0" role="button" aria-label="Lea, tap to move her to her next place"><circle class="hit" r="22" cy="-14"/><g transform="translate(-15 -31)"><path d="M12 25v6M18 25v6"/><path class="hair" d="M8.300 9.500C7 4.500 9.500 1 15 1s8 3.500 6.700 8.500z"/>
+    <g class="who guy" id="leag"><g transform="translate(-15 -31)"><path d="M12 25v6M18 25v6"/><path class="hair" d="M8.300 9.500C7 4.500 9.500 1 15 1s8 3.500 6.700 8.500z"/>
 <path class="dress" d="M15 13L8 25.500h14z"/><path class="wave" d="M12 15.500L5 8"/><path d="M18 15.500l6 5"/>
 <circle class="w" cx="15" cy="8" r="6"/><path class="hair" d="M9.300 6.500C10 3.300 12 2 15 2s5 1.300 5.700 4.500C17 5 13 5 9.300 6.500z"/>
 <path class="t" d="M10.800 8.500a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15.200 8.500a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path class="e" d="M12.800 8.600v.1M17.200 8.600v.1"/><path class="t" d="M13.500 11.300c1 .8 2 .8 3 0"/></g></g>
-    <g class="who guy" id="meg" tabindex="0" role="button" aria-label="Me, tap to move me to my next place"><circle class="hit" r="22" cy="-14"/><g transform="translate(-20 -31)"><path class="leg" d="M20 22l-5 9"/><path class="leg b" d="M20 22l5 9"/><path d="M20 12v10M20 15l-8 5M20 15l9-4"/>
+    <g class="who guy" id="meg"><g transform="translate(-20 -31)"><path class="leg" d="M20 22l-5 9"/><path class="leg b" d="M20 22l5 9"/><path d="M20 12v10M20 15l-8 5M20 15l9-4"/>
 <circle class="w" cx="20" cy="7" r="6.500"/><path class="e" d="M18 6v.1M22.500 6v.1"/><path class="t" d="M18 9c1.300 1.200 2.800 1.200 4 0"/>
 <path class="k" d="M1 23.500l13-6 2 4.300-13 6z"/><path class="t" d="M4 22.300l2 4.300M7 21l2 4.300M10 19.600l2 4.300"/></g></g>
   </svg>
 </div></div>
-<div class="where"><span>me <b id="meWhere">&nbsp;</b></span><small>tap us to move us</small><span>Lea <b id="leaWhere">&nbsp;</b></span></div>
 
 <style>
 .play{transform:rotate(.9deg);flex:none;display:flex;align-items:center;gap:10px;background:var(--sun);border:3px solid var(--ink);border-radius:9px 12px 8px 13px/12px 8px 13px 9px;padding:3px 12px 4px;text-align:left}
@@ -156,8 +161,8 @@ body.tiny .out #outTitle{display:none}
 .note .it{display:block;font-family:var(--big);font-size:27px}
 </style>
 <button class="play" id="play">
-  <svg class="mon" viewBox="0 0 48 38" aria-hidden="true"><path d="M9 30v-6M19 31v-6M29 31v-6M38 30v-6"/><ellipse class="w" cx="6.500" cy="32.500" rx="5.500" ry="3"/><ellipse class="w" cx="16.500" cy="33.500" rx="5.500" ry="3"/><ellipse class="w" cx="26.500" cy="33.500" rx="5.500" ry="3"/><ellipse class="w" cx="35.500" cy="32.500" rx="5.500" ry="3"/><ellipse class="b" cx="24" cy="14" rx="21" ry="13"/><circle class="w" cx="26" cy="11" r="4.500"/><circle class="w" cx="37" cy="11" r="4.500"/><path class="e" d="M27.500 11v.1M38.500 11v.1"/><path d="M24 19l3 3 3-3 3 3 3-3"/></svg>
-  <b>Play: escape the foot monster</b><small id="best">&nbsp;</small>
+  <svg class="mon" viewBox="0 0 48 38" aria-hidden="true"><path class="b" d="M24 35C11 25 5 19 5 12 5 3 19 1 24 10c5-9 19-7 19 2 0 7-6 13-19 23z"/></svg>
+  <b>Play: run to Lea</b><small id="best">&nbsp;</small>
 </button>
 <section class="copy" aria-label="Copy the count">
   <div class="cells">
@@ -200,7 +205,7 @@ body.tiny .out #outTitle{display:none}
     <button class="btn ok" id="guideOk">got it</button>
   </div>
 </div>
-<div id="game" hidden role="dialog" aria-label="Escape the foot monster, a running game">
+<div id="game" hidden role="dialog" aria-label="Run to Lea, a running game">
   <canvas id="cv" width="680" height="1200" role="img" aria-label="Running game. Tap to jump, tap again in the air for a second jump"></canvas>
   <button class="btn" id="gameX">close ✕</button>
 </div>
@@ -451,22 +456,40 @@ $("note").addEventListener("click",()=>{ copyText(noteText); flyOff($("note")); 
 const STOPS = ["Stop 1, the sea, more or less. Wave at one fish. It will not wave back.","Stop 2, the Alps, roughly. Yodel once, quietly, into the window.","Stop 3, somewhere over cheese. Nobody knows which cheese."];
 document.querySelectorAll(".stop").forEach(g=>{ const k=+g.dataset.i, go=()=>showNote([["",STOPS[k]],["small","tap it to copy"]], STOPS[k]); g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); });
 
-// where we are: tap either of us to send us to the next place. It is remembered on this phone
-const ME = { at:[[281.9,202.6],[257.1,196.5],[102.1,53.8]], say:["Isernia, eating everything","Rome, packing a keyboard","Paris. Finally"] };
-const HER = { at:[[74.3,48.1],[52.0,248.0],[122.1,53.8]], say:["Normandy, probably near a cow","Tenerife, suspiciously warm","Paris, waiting"] };
-let meAt=+store.get("lea-me",0)%3, herAt=+store.get("lea-her",0)%3;
-function putUs(who){
-  const m=ME.at[meAt], h=HER.at[herAt];
-  $("meg").style.transform="translate("+m[0]+"px,"+m[1]+"px)"; $("leag").style.transform="translate("+h[0]+"px,"+h[1]+"px)";
-  $("meWhere").textContent=ME.say[meAt]; $("leaWhere").textContent=HER.say[herAt];
-  const bx=Math.max(122,Math.min(324,m[0]-14)), by=13, hx=m[0]+2, hy=m[1]-44;      // thought dots from the balloon down to my head
+// where we are today: me in Isernia, Lea in Normandy. The thought dots run from the balloon down to my head
+(function(){
+  const m=[[281.9,202.6],[257.1,196.5],[102.1,53.8]][0], h=[[74.3,48.1],[52.0,248.0],[122.1,53.8]][0];
+  $("meg").setAttribute("transform","translate("+m[0]+" "+m[1]+")"); $("leag").setAttribute("transform","translate("+h[0]+" "+h[1]+")");
+  const bx=Math.max(122,Math.min(324,m[0]-14)), by=13, hx=m[0]+2, hy=m[1]-44;
   [...$("think").children].forEach((c,k)=>{ const t=.12+k*.25; c.setAttribute("cx",(bx+(hx-bx)*t).toFixed(1)); c.setAttribute("cy",(by+(hy-by)*t).toFixed(1)); });
-  if(who){ const g=$(who); g.classList.remove("hop"); void g.getBoundingClientRect(); g.classList.add("hop"); blip(); }
-  if(who && meAt===2 && herAt===2) setTimeout(()=>showNote([["","Both in Paris. This is the good ending."],["small","tap it to copy"]],"Both in Paris. This is the good ending."),900);
+})();
+
+// silly things keep turning up on the map, from the left, from the right and out of the sea. Tap one and it spins away
+const POPS = [
+  '<path fill="#ffb347" d="M6 20c6-9 18-9 24 0-6 9-18 9-24 0zM30 20l8-7v14z"/><path d="M13 18v.1" style="stroke-width:3.6"/>',
+  '<path fill="#7fd0ff" d="M4 26c0-10 8-16 18-16 8 0 13 5 13 12l4-4v10l-4-3c-2 5-8 8-15 8-9 0-16-2-16-7z"/><path d="M12 22v.1" style="stroke-width:3.6"/><path fill="none" d="M20 8c0-4-4-5-6-3M20 8c0-4 4-5 6-3"/>',
+  '<path fill="#b9a6ff" d="M4 24c0-5 32-5 32 0s-32 5-32 0z"/><path fill="#d8fff0" d="M12 21c0-10 16-10 16 0"/><path d="M11 25v.1M20 26v.1M29 25v.1" style="stroke-width:3.4"/><path fill="none" d="M14 30l-3 6M26 30l3 6M20 31v6"/>',
+  '<path fill="#fff" d="M8 16h20c3 0 4 2 4 5v5H8z"/><path fill="none" d="M11 26v7M27 26v7M8 18l-4 3M32 17l4-3 1 5"/><path fill="#fff" d="M14 16c-2-8-10-9-12-6 3 0 6 2 8 6M24 16c2-8 10-9 12-6-3 0-6 2-8 6"/><path d="M34 20v.1" style="stroke-width:3.2"/>',
+  '<path fill="#ffd92e" d="M6 10c9-4 19-4 28 0L20 36z"/><path d="M15 15v.1M24 16v.1M20 24v.1" style="stroke-width:4.200;stroke:#ff5a48"/>',
+  '<path fill="#fff" d="M8 34V16L6 5l9 7h10l9-7-2 11v18z"/><path d="M15 21v.1M25 21v.1" style="stroke-width:3.6"/><path fill="none" d="M17 27l3 3 3-3"/>',
+  '<path fill="#ffb347" d="M5 26c1-12 9-19 15-19s14 7 15 19c-4-2-8-3-10 1-3-3-7-3-10 0-2-4-6-3-10-1z"/><path fill="none" d="M13 17l2 6M20 14v8M27 17l-2 6"/>',
+  '<path fill="#fff" d="M15 22h10v13H15z"/><path fill="#ff5a48" d="M4 22c0-20 32-20 32 0z"/><path d="M13 14v.1M24 11v.1M28 18v.1" style="stroke-width:4.500;stroke:#fff"/><path d="M18 28v.1M22 28v.1" style="stroke-width:2.800"/>',
+  '<path fill="#ff9ec4" d="M12 36c-6-1-7-8-5-14 2-7 3-12 9-13 7-1 9 5 9 11 0 4 6 5 6 10 0 5-6 7-19 6z"/><path fill="#ff9ec4" d="M9 6a2.500 2.500 0 1 0 .1 0M15 3a2.500 2.500 0 1 0 .1 0M21 3.500a2.500 2.500 0 1 0 .1 0M27 6a2.200 2.200 0 1 0 .1 0"/>',
+  '<path fill="#8fe3c0" d="M8 16h20v12c0 8-20 8-20 0z"/><path fill="none" d="M28 18c7-2 8 8 0 9M8 20L2 14M14 16c0-4 8-4 8 0M15 9c0-2 2-2 2-4M21 9c0-2 2-2 2-4"/>',
+  '<path fill="#ff5a48" d="M20 35C9 26 4 21 4 14 4 5 16 3 20 11c4-8 16-6 16 3 0 7-5 12-16 21z"/>',
+  '<path fill="#f2c078" d="M5 31c-3-3 0-8 5-13L24 6c5-4 9-4 11-1s1 7-4 11L17 30c-5 4-9 4-12 1z"/><path fill="none" d="M13 20l4 4M19 15l4 4M25 10l4 4"/>'
+];
+function popThing(){
+  const m=$("map"); if(calm || document.hidden || !$("game").hidden || m.querySelectorAll(".pp").length>3) return;
+  const b=document.createElement("button"), fly=Math.random()<.3, fromLeft=Math.random()<.5, sz=rnd(30,50);
+  b.className="pp"+(fly?(fromLeft?" flyr":" flyl"):""); b.setAttribute("aria-label","A silly thing. Tap to shoo it away");
+  b.style.cssText="--sz:"+sz.toFixed(0)+"px;--life:"+(fly?rnd(5,8):rnd(2.4,3.8)).toFixed(1)+"s;--rot:"+rnd(-18,18).toFixed(0)+"deg;top:"+rnd(22,94).toFixed(0)+"%;"+(fly?"":"left:"+rnd(2,96).toFixed(0)+"%");
+  b.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true">'+POPS[Math.floor(Math.random()*POPS.length)]+'</svg>';
+  b.addEventListener("animationend",e=>{ if(e.target===b) b.remove(); });
+  b.addEventListener("click",()=>{ if(!b.classList.contains("zap")){ b.style.left=b.offsetLeft+"px"; b.classList.add("zap"); blip(); } });
+  m.appendChild(b);
 }
-function moveWho(id){ if(id==="meg"){ meAt=(meAt+1)%3; store.set("lea-me",meAt); } else { herAt=(herAt+1)%3; store.set("lea-her",herAt); } putUs(id); }
-["meg","leag"].forEach(id=>{ const g=$(id); g.addEventListener("click",()=>moveWho(id)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); moveWho(id); } }); });
-putUs();
+setInterval(popThing, 1300); setTimeout(popThing, 500);
 
 // save as app: only offered on an iPhone or iPad in Safari, and never once it already runs as an app
 (function(){
@@ -480,100 +503,106 @@ putUs();
   $("guide").addEventListener("click",e=>{ if(e.target===$("guide")) $("guide").hidden=true; });
 })();
 
-// the game, full screen: you run toward Lea and the foot monster runs after you. Tap to jump, tap again in the air to jump once more.
-// Tripping lets the monster close in, croissants push it back. The land changes as you go, from Rome to the sea, the Alps, the cheese zone and Paris
+// the game, full screen: one run from Rome to Paris, where Lea is waiting. Tap to jump, tap again in the air to jump once more.
+// Each country has one thing in the way (pizza in Italy, cows in the Alps, baguettes in France). Tripping costs time, hearts make you sprint.
+// There is no losing: you always get to Lea, the score is how long it took
 (function(){
-  const cv=$("cv"), c=cv.getContext("2d"), W=340, PX=124, INK="#141414";
-  let LH=600, G=420, mode="ready", raf=0, last=0, t=0, score=0, best=+store.get("lea-run-best",0), speed=175, gap=96, py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, shake=0, pops=[], say=null, banner=null, zone=-1, feet=4;
-  const ZONES=[[0,"ROME","#ffcf8a","#e9b872"],[140,"THE SEA, MORE OR LESS","#5cc9f5","#3aa7dd"],[330,"THE ALPS, ROUGHLY","#d9f1ff","#ffffff"],[560,"THE CHEESE ZONE","#ffc4dd","#ffe28a"],[900,"PARIS, ALMOST","#b9a6ff","#a6ec74"]];
-  const MSAY=["FEET.","I JUST WANT A HUG","WAIT FOR ME","NICE KEYBOARD","TOES!","WHY ARE YOU RUNNING","PÌGU"], YSAY=["AAAAH","NOT THE FEET","LEA!!","SORRY, PIZZA","MIAO?","I HAVE A FLIGHT"], HIT=["OUCH","PIZZA!","MIAO","FUNGO!","BONK","SPLAT","TEA TIME"];
-  const RANKS=[[0,"SOGGY BAGUETTE"],[80,"SLEEPY SNAIL"],[200,"DECENT PIGEON"],[400,"TURBO CROISSANT"],[700,"KEYBOARD COMET"],[1100,"LEGEND OF THE FEET"]];
-  const showBest=()=>{ $("best").textContent = best ? "best "+best+" m" : "new"; }; showBest();
-  function reset(){ t=0; score=0; speed=175; gap=96; py=0; vy=0; jumps=0; spin=0; obs=[]; nextObs=.9; shake=0; pops=[]; say=null; banner=null; zone=-1; feet=4; }
-  function size(){ const w=cv.clientWidth||340, h=cv.clientHeight||600, d=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*d); cv.height=Math.round(h*d); LH=h*W/w; G=LH-Math.max(110,LH*.24); }
+  const cv=$("cv"), c=cv.getContext("2d"), W=340, PX=96, INK="#141414", TOTAL=1100, K=.1;
+  let LH=600, G=420, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-time",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, boost=0, pops=[], banner=null, zone=-1, trips=0;
+  const ZONES=[[0,"ITALY","#ffe0a8","#e9b872","MIND THE PIZZA"],[380,"THE ALPS","#d6efff","#ffffff","MIND THE COWS"],[720,"FRANCE","#d9ccff","#a6ec74","MIND THE BAGUETTES"]];
+  const showBest=()=>{ $("best").textContent = best ? "best "+best.toFixed(1)+" s" : "new"; }; showBest();
+  function reset(){ t=0; d=0; scroll=0; py=0; vy=0; jumps=0; spin=0; obs=[]; nextObs=1.1; stun=0; boost=0; pops=[]; banner=null; zone=-1; trips=0; }
+  function size(){ const w=cv.clientWidth||340, h=cv.clientHeight||600, r=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*r); cv.height=Math.round(h*r); LH=h*W/w; G=LH-Math.max(110,LH*.24); }
   const line=(a,b,x,y)=>{ c.beginPath(); c.moveTo(a,b); c.lineTo(x,y); c.stroke(); };
+  const dot=(x,y,r)=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); };
   function fat(txt,x,y,px,fill,align){ c.font=px+"px 'Gochi Hand', sans-serif"; c.textAlign=align||"left"; c.lineJoin="round"; c.lineWidth=Math.max(4,px*.22); c.strokeStyle=INK; c.strokeText(txt,x,y); c.fillStyle=fill||"#fff"; c.fillText(txt,x,y); c.lineWidth=3; }
-  function bubble(txt,x,y){ c.font="13px 'Patrick Hand', sans-serif"; const w=c.measureText(txt).width+16; x=Math.max(6,Math.min(W-w-6,x-w/2)); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=2.5;
-    c.beginPath(); if(c.roundRect) c.roundRect(x,y-22,w,22,9); else c.rect(x,y-22,w,22); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x+w/2-5,y-1); c.lineTo(x+w/2,y+8); c.lineTo(x+w/2+5,y-1); c.fill(); c.stroke();
-    c.fillStyle="#fff"; c.fillRect(x+w/2-4,y-3,8,3); c.fillStyle=INK; c.textAlign="left"; c.fillText(txt,x+8,y-6); c.lineWidth=3; }
+  function small(txt,x,y,px,align){ c.font=(px||15)+"px 'Patrick Hand', sans-serif"; c.fillStyle=INK; c.textAlign=align||"left"; c.fillText(txt,x,y); }
+  function heart(x,y,s){ c.beginPath(); c.moveTo(x,y+s*.9); c.bezierCurveTo(x-s*1.5,y-s*.2,x-s*.7,y-s*1.2,x,y-s*.35); c.bezierCurveTo(x+s*.7,y-s*1.2,x+s*1.5,y-s*.2,x,y+s*.9); c.closePath(); c.fillStyle="#ff5a48"; c.fill(); c.stroke(); }
   function guy(x,y,ph){
     const s=Math.sin(ph)*7, air=py>2; c.save(); c.translate(x,y-20); c.rotate(spin); c.translate(-x,-(y-20)); c.lineWidth=3; c.strokeStyle=INK;
     line(x,y-12,x-(air?7:s),y-(air?3:0)); line(x,y-12,x+(air?7:s),y-(air?3:0)); line(x,y-26,x,y-12); line(x,y-22,x+10,y-(air?34:28));
     c.save(); c.translate(x-9,y-17); c.rotate(-.42); c.fillStyle="#ffd92e"; c.fillRect(-10,-3,20,7); c.strokeRect(-10,-3,20,7); c.restore();
     c.beginPath(); c.arc(x,y-34,8,0,7); c.fillStyle="#fff"; c.fill(); c.stroke();
-    c.fillStyle=INK; c.beginPath(); c.arc(x+2,y-35,1.6,0,7); c.arc(x+6,y-35,1.6,0,7); c.fill();
-    c.beginPath(); c.arc(x+4,y-30.5,gap<60?2.6:1.8,0,gap<60?7:Math.PI); gap<60?c.fill():c.stroke(); c.restore();
+    c.fillStyle=INK; dot(x+2,y-35,1.6); dot(x+6,y-35,1.6);
+    c.beginPath(); c.arc(x+4,y-30.5,stun>0?2.6:1.8,0,stun>0?7:Math.PI); stun>0?c.fill():c.stroke(); c.restore();
   }
-  function monster(x,ph){
-    c.lineWidth=3; c.strokeStyle=INK; const n=feet, bw=20+n*3;
-    for(let k=0;k<n;k++){ const fx=x-bw+8+k*((bw*2-14)/(n-1)), up=Math.max(0,Math.sin(ph+k*1.6))*7; line(fx,G-16,fx,G-5-up);
-      c.beginPath(); c.ellipse(fx+3,G-3-up,6,3.2,0,0,7); c.fillStyle="#fff"; c.fill(); c.stroke(); c.fillStyle=INK; for(let d=0;d<3;d++){ c.beginPath(); c.arc(fx+5+d*1.7,G-5.5-up,.7,0,7); c.fill(); } }
-    c.beginPath(); c.ellipse(x,G-29+Math.sin(ph*2)*1.5,bw,18,0,0,7); c.fillStyle="#ff9ec4"; c.fill(); c.stroke();
-    for(const ex of [x+bw*.2,x+bw*.68]){ c.beginPath(); c.arc(ex,G-34,5.5,0,7); c.fillStyle="#fff"; c.fill(); c.stroke(); c.beginPath(); c.arc(ex+2,G-34+Math.sin(ph)*1.5,2,0,7); c.fillStyle=INK; c.fill(); }
-    c.beginPath(); c.moveTo(x+bw*.05,G-22); for(let k=0;k<6;k++) c.lineTo(x+bw*.05+3+k*3.5,G-22+(k%2?0:5)); c.stroke();
+  function lea(x,ph){
+    const y=G, w=Math.sin(ph)*5; c.lineWidth=3; c.strokeStyle=INK;
+    line(x-4,y-12,x-4,y); line(x+4,y-12,x+4,y);
+    c.beginPath(); c.moveTo(x,y-28); c.lineTo(x-10,y-11); c.lineTo(x+10,y-11); c.closePath(); c.fillStyle="#ff9ec4"; c.fill(); c.stroke();
+    line(x-3,y-24,x-13,y-34-w); line(x+3,y-24,x+12,y-18);
+    c.beginPath(); c.arc(x,y-36,8,0,7); c.fillStyle="#fff"; c.fill(); c.stroke();
+    c.beginPath(); c.arc(x,y-37,8.6,Math.PI*.98,Math.PI*2.02); c.lineTo(x+8.6,y-32); c.lineTo(x+5,y-39); c.lineTo(x-5,y-39); c.lineTo(x-8.6,y-32); c.closePath(); c.fillStyle=INK; c.fill();
+    c.lineWidth=1.6; c.fillStyle="#fff"; for(const ex of [x-6,x-.5]){ c.beginPath(); c.arc(ex,y-35,2.6,0,7); c.fill(); c.stroke(); } c.lineWidth=3;
+    c.beginPath(); c.arc(x-3,y-31,2,.2,Math.PI-.2); c.stroke();
   }
+  function tower(x){
+    const y=G; c.lineWidth=3; c.strokeStyle=INK; line(x,y-150,x,y-138);
+    c.beginPath(); c.moveTo(x,y-138); c.quadraticCurveTo(x-4,y-56,x-34,y); c.moveTo(x,y-138); c.quadraticCurveTo(x+4,y-56,x+34,y); c.stroke();
+    line(x-9,y-88,x+9,y-88); line(x-17,y-46,x+17,y-46); c.beginPath(); c.arc(x,y,16,Math.PI,0); c.stroke();
+  }
+  const OW=[22,34,34];
   function thing(o){
     const x=o.x, y=G-(o.y||0); c.lineWidth=3; c.strokeStyle=INK;
-    if(o.k===0){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+11,y-24); c.lineTo(x+22,y); c.closePath(); c.fillStyle="#ffd92e"; c.fill(); c.stroke(); c.fillStyle="#ff5a48"; for(const [a,b] of [[8,7],[13,13],[11,4]]){ c.beginPath(); c.arc(x+a,y-b,2,0,7); c.fill(); } }
-    else if(o.k===1){ c.beginPath(); c.moveTo(x+2,y); c.lineTo(x+2,y-16); c.lineTo(x+1,y-25); c.lineTo(x+8,y-19); c.lineTo(x+14,y-19); c.lineTo(x+21,y-25); c.lineTo(x+20,y); c.closePath(); c.fillStyle="#fff"; c.fill(); c.stroke(); c.fillStyle=INK; c.beginPath(); c.arc(x+8,y-12,1.6,0,7); c.arc(x+14,y-12,1.6,0,7); c.fill(); line(x+9,y-7,x+11,y-5); line(x+11,y-5,x+13,y-7); }
-    else if(o.k===2){ c.fillStyle="#fff"; c.fillRect(x+7,y-12,8,12); c.strokeRect(x+7,y-12,8,12); c.beginPath(); c.arc(x+11,y-12,11,Math.PI,0); c.closePath(); c.fillStyle="#ff5a48"; c.fill(); c.stroke(); c.fillStyle="#fff"; c.beginPath(); c.arc(x+7,y-17,2,0,7); c.arc(x+14,y-19,2,0,7); c.fill(); c.fillStyle=INK; c.beginPath(); c.arc(x+9,y-7,1.2,0,7); c.arc(x+13,y-7,1.2,0,7); c.fill(); }
-    else if(o.k===3){ c.save(); c.translate(x+11,y-11); c.rotate(-.9); c.beginPath(); c.ellipse(0,0,14,5,0,0,7); c.fillStyle="#f2c078"; c.fill(); c.stroke(); line(-6,-2,-4,2); line(0,-2,2,2); line(6,-2,8,2); c.restore(); }
-    else if(o.k===4){ const f=Math.sin(t*18+o.x)*7; c.fillStyle="#b9a6ff"; c.beginPath(); c.ellipse(x+11,y-8,8,6,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x+4,y-9); c.lineTo(x-8,y-14-f); c.lineTo(x-3,y-5); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x+18,y-9); c.lineTo(x+30,y-14-f); c.lineTo(x+25,y-5); c.closePath(); c.fill(); c.stroke(); c.fillStyle=INK; c.beginPath(); c.arc(x+8,y-9,1.4,0,7); c.arc(x+14,y-9,1.4,0,7); c.fill(); }
-    else { const b=Math.sin(t*5+o.x)*3; c.beginPath(); c.arc(x+11,y-11+b,10,.5,Math.PI+.4); c.closePath(); c.fillStyle="#ffb347"; c.fill(); c.stroke(); line(x+6,y-9+b,x+8,y-5+b); line(x+12,y-10+b,x+13,y-6+b); }
+    if(o.k===9){ heart(x+11,y-11+Math.sin(t*5+o.id)*3,9); }
+    else if(o.k===0){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+11,y-26); c.lineTo(x+22,y); c.closePath(); c.fillStyle="#ffd92e"; c.fill(); c.stroke(); c.fillStyle="#ff5a48"; dot(x+8,y-7,2.2); dot(x+13,y-13,2.2); dot(x+11,y-4,2.2); }
+    else if(o.k===1){ line(x+9,y-10,x+9,y); line(x+15,y-10,x+15,y); line(x+25,y-10,x+25,y); line(x+31,y-10,x+31,y);
+      c.fillStyle="#fff"; c.beginPath(); if(c.roundRect) c.roundRect(x+6,y-24,28,15,6); else c.rect(x+6,y-24,28,15); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+20,y-18,3.2); dot(x+28,y-14,2.4);
+      c.fillStyle="#fff"; c.beginPath(); c.ellipse(x+5,y-22,6,7,0,0,7); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+3,y-24,1.3); dot(x+7,y-24,1.3); c.fillStyle="#ff9ec4"; c.beginPath(); c.ellipse(x+5,y-18,3.4,2.2,0,0,7); c.fill(); c.lineWidth=1.6; c.stroke(); c.lineWidth=3; line(x+1,y-29,x-1,y-32); line(x+9,y-29,x+11,y-32); }
+    else { c.beginPath(); if(c.roundRect) c.roundRect(x,y-11,34,11,5.5); else c.rect(x,y-11,34,11); c.fillStyle="#f2c078"; c.fill(); c.stroke(); line(x+8,y-9,x+11,y-3); line(x+16,y-9,x+19,y-3); line(x+24,y-9,x+27,y-3); }
   }
   function prop(z,x){
     c.lineWidth=2.5; c.strokeStyle=INK; const y=G;
-    if(z===0){ c.fillStyle="#ffe6c4"; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-26); c.quadraticCurveTo(x+25,y-44,x+50,y-26); c.lineTo(x+50,y); c.closePath(); c.fill(); c.stroke(); for(let k=0;k<3;k++){ c.beginPath(); c.arc(x+11+k*14,y-8,4,Math.PI,0); c.lineTo(x+15+k*14,y); c.moveTo(x+7+k*14,y-8); c.lineTo(x+7+k*14,y); c.stroke(); } }
-    else if(z===1){ c.fillStyle="#fff"; c.beginPath(); c.moveTo(x,y-10); c.lineTo(x+40,y-10); c.lineTo(x+33,y); c.lineTo(x+7,y); c.closePath(); c.fill(); c.stroke(); line(x+20,y-10,x+20,y-42); c.beginPath(); c.moveTo(x+20,y-42); c.lineTo(x+38,y-16); c.lineTo(x+20,y-16); c.closePath(); c.fillStyle="#ff5a48"; c.fill(); c.stroke(); }
-    else if(z===2){ c.fillStyle="#cfd9e6"; c.beginPath(); c.moveTo(x-10,y); c.lineTo(x+25,y-70); c.lineTo(x+60,y); c.closePath(); c.fill(); c.stroke(); c.fillStyle="#fff"; c.beginPath(); c.moveTo(x+13,y-46); c.lineTo(x+25,y-70); c.lineTo(x+37,y-46); c.lineTo(x+30,y-52); c.lineTo(x+25,y-44); c.lineTo(x+19,y-52); c.closePath(); c.fill(); c.stroke(); }
-    else if(z===3){ c.fillStyle="#ffd92e"; c.beginPath(); c.moveTo(x,y); c.lineTo(x+44,y-30); c.lineTo(x+44,y); c.closePath(); c.fill(); c.stroke(); c.fillStyle="#f2a900"; for(const [a,b] of [[30,8],[38,18],[20,5]]){ c.beginPath(); c.arc(x+a,y-b,3,0,7); c.fill(); c.stroke(); } }
-    else { line(x+20,y-80,x+20,y-74); c.beginPath(); c.moveTo(x+20,y-74); c.quadraticCurveTo(x+18,y-30,x+2,y); c.moveTo(x+20,y-74); c.quadraticCurveTo(x+22,y-30,x+38,y); c.stroke(); line(x+12,y-40,x+28,y-40); line(x+7,y-20,x+33,y-20); }
+    if(z===0){ c.fillStyle="#fff3dc"; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-26); c.quadraticCurveTo(x+25,y-44,x+50,y-26); c.lineTo(x+50,y); c.closePath(); c.fill(); c.stroke(); for(let k=0;k<3;k++){ c.beginPath(); c.arc(x+11+k*14,y-8,4,Math.PI,0); c.lineTo(x+15+k*14,y); c.moveTo(x+7+k*14,y-8); c.lineTo(x+7+k*14,y); c.stroke(); } }
+    else if(z===1){ c.fillStyle="#b9c9dc"; c.beginPath(); c.moveTo(x-20,y); c.lineTo(x+25,y-84); c.lineTo(x+70,y); c.closePath(); c.fill(); c.stroke(); c.fillStyle="#fff"; c.beginPath(); c.moveTo(x+11,y-58); c.lineTo(x+25,y-84); c.lineTo(x+39,y-58); c.lineTo(x+31,y-64); c.lineTo(x+25,y-55); c.lineTo(x+18,y-64); c.closePath(); c.fill(); c.stroke(); }
+    else { line(x+25,y,x+25,y-26); c.fillStyle="#6fd36a"; c.beginPath(); c.arc(x+25,y-36,15,0,7); c.fill(); c.stroke(); }
   }
   function draw(){
     const k=cv.width/W; c.setTransform(k,0,0,k,0,0); c.lineCap="round"; c.lineJoin="round";
-    const z=Math.max(0,zone), Z=ZONES[z];
+    const z=Math.max(0,zone), Z=ZONES[z], left=Math.max(0,TOTAL-d), leaX=PX+30+left/K;
     c.fillStyle=Z[2]; c.fillRect(0,0,W,LH);
-    if(shake>0) c.translate(rnd(-4,4),rnd(-4,4));
-    const sx=52, sy=Math.max(118,G-250); c.fillStyle="#ffd92e"; c.strokeStyle=INK; c.lineWidth=3; c.beginPath(); c.arc(sx,sy,26,0,7); c.fill(); c.stroke();      // the sun watches, and worries
-    for(let a=0;a<8;a++){ const r=a*Math.PI/4+t*.3; line(sx+Math.cos(r)*33,sy+Math.sin(r)*33,sx+Math.cos(r)*41,sy+Math.sin(r)*41); }
-    c.fillStyle=INK; c.beginPath(); c.arc(sx-8,sy-4,2.4,0,7); c.arc(sx+9,sy-4,2.4,0,7); c.fill(); c.beginPath(); if(gap<60) c.arc(sx,sy+10,6,0,7); else c.arc(sx,sy+5,9,.2,Math.PI-.2); c.stroke();
-    c.fillStyle="#fff"; for(let n=0;n<3;n++){ const cx=((n*150+60-t*14)%(W+90)+W+90)%(W+90)-45, cy=sy-34+n*40; c.beginPath(); c.ellipse(cx,cy,24,10,0,0,7); c.fill(); c.stroke(); c.fillStyle=INK; c.beginPath(); c.arc(cx-5,cy-1,1.3,0,7); c.arc(cx+5,cy-1,1.3,0,7); c.fill(); c.fillStyle="#fff"; }
-    const off=(score*12*.45)%190; for(let x=-off-40;x<W+60;x+=190) prop(z,x+60);
+    c.strokeStyle=INK; c.lineWidth=2.5; c.fillStyle="#fff"; for(let n=0;n<3;n++){ const cx=((n*150+60-scroll*.12)%(W+90)+W+90)%(W+90)-45, cy=G-250+n*44; c.beginPath(); c.ellipse(cx,cy,26,9,0,0,7); c.fill(); c.stroke(); }
+    const off=(scroll*.45)%210; for(let x=-off-50;x<W+70;x+=210) if(x+60<leaX-70) prop(z,x+60);
+    if(leaX<W+80) tower(leaX+34);
     c.fillStyle=Z[3]; c.fillRect(-6,G,W+12,LH-G+6); c.lineWidth=3; c.strokeStyle=INK; line(-6,G,W+6,G);
-    const go=(score*12)%46; c.lineWidth=2; for(let x=-go;x<W+40;x+=46){ line(x,G+14,x+12,G+14); line(x+22,G+34,x+30,G+34); line(x+6,G+58,x+16,G+58); } c.lineWidth=3;
-    obs.forEach(thing); monster(PX-gap, t*14); guy(PX, G-py, t*16);
-    if(say){ bubble(say[0], say[2]?PX-gap:PX+6, G-(say[2]?60:58+py)); }
-    for(const p of pops){ c.globalAlpha=Math.max(0,1-p.a); fat(p.s,p.x,p.y-p.a*46,17,p.c,"center"); c.globalAlpha=1; }
-    c.setTransform(k,0,0,k,0,0);
+    const go=scroll%46; c.lineWidth=2; for(let x=-go;x<W+40;x+=46){ line(x,G+14,x+12,G+14); line(x+22,G+34,x+30,G+34); line(x+6,G+58,x+16,G+58); } c.lineWidth=3;
+    obs.forEach(thing); if(leaX<W+30) lea(leaX, t*9);
+    guy(PX, G-py, mode==="run" ? t*(boost>0?24:16) : 0);
+    if(mode==="win") heart(PX+15, G-66-Math.sin(t*4)*3, 11);
+    for(const p of pops){ c.globalAlpha=Math.max(0,1-p.a); fat(p.s,p.x,p.y-p.a*46,18,p.c,"center"); c.globalAlpha=1; }
     const top=14+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0);
-    fat(Math.floor(score)+" M",12,top+30,34,"#fff"); c.font="13px 'Patrick Hand', sans-serif"; c.fillStyle=INK; c.textAlign="left"; c.fillText("BEST "+best+" M",14,top+48); c.fillText("LEA IS THAT WAY →",14,top+64);
-    c.fillText("FEET ARE "+Math.max(0,Math.round((gap-30)/6.6))+" STEPS BEHIND",14,top+80);
-    if(banner){ c.globalAlpha=Math.min(1,banner[1]*2); fat(banner[0],W/2,Math.max(top+130,G-170),23,"#ffd92e","center"); c.globalAlpha=1; }
-    if(mode!=="run"){ const y=Math.max(top+170,G-210); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(30,y,280,mode==="over"?128:104,18); else c.rect(30,y,280,128); c.fill(); c.stroke();
-      if(mode==="over"){ let r=RANKS[0][1]; for(const [m,n] of RANKS) if(score>=m) r=n; fat("THE FEET GOT YOU",170,y+36,27,"#ff9ec4","center"); c.fillStyle=INK; c.textAlign="center"; c.font="17px 'Patrick Hand', sans-serif"; c.fillText(Math.floor(score)+" M. RANK: "+r,170,y+66); c.fillText("TAP TO RUN AGAIN",170,y+92); c.font="13px 'Patrick Hand', sans-serif"; c.fillText("THE MONSTER SAYS THANKS FOR THE HUG",170,y+114); }
-      else { fat("ESCAPE THE FEET",170,y+38,28,"#ffd92e","center"); c.fillStyle=INK; c.textAlign="center"; c.font="17px 'Patrick Hand', sans-serif"; c.fillText("TAP TO RUN. TAP TO JUMP.",170,y+66); c.fillText("TAP AGAIN IN THE AIR TO JUMP TWICE",170,y+88); } }
+    fat(Math.ceil(left)+" KM TO LEA",14,top+30,30,"#fff"); small(t.toFixed(1)+" s"+(best?"   BEST "+best.toFixed(1)+" s":""),16,top+50);
+    const bx=18, bw=W-36, by=top+70, m=bx+bw*Math.min(1,d/TOTAL);                       // the road so far: Italy, the Alps, France, Lea
+    ZONES.forEach((q,n)=>{ const a=bx+bw*q[0]/TOTAL, b=bx+bw*(n<2?ZONES[n+1][0]:TOTAL)/TOTAL; c.fillStyle=q[3]; c.fillRect(a,by-5,b-a,10); });
+    c.lineWidth=2.5; c.strokeStyle=INK; c.strokeRect(bx,by-5,bw,10); heart(bx+bw,by,7); c.fillStyle="#ffd92e"; c.beginPath(); c.arc(m,by,7,0,7); c.fill(); c.stroke();
+    if(banner){ c.globalAlpha=Math.min(1,banner[1]*2); fat(banner[0],W/2,Math.max(top+150,G-190),30,"#ffd92e","center"); small(banner[2],W/2,Math.max(top+150,G-190)+22,16,"center"); c.globalAlpha=1; }
+    if(mode!=="run"){ const y=Math.max(top+110,G-250); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(30,y,280,128,18); else c.rect(30,y,280,128); c.fill(); c.stroke();
+      if(mode==="win"){ const days=Math.max(0,Math.floor((LEA-Date.now())/864e5));
+        fat("YOU GOT TO LEA!",170,y+36,28,"#ff9ec4","center"); small(t.toFixed(1)+" SECONDS, "+(trips?trips+(trips===1?" TRIP":" TRIPS"):"NOT A SINGLE TRIP")+(best && t<=best?". NEW BEST":""),170,y+62,17,"center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" TO GO",170,y+84,17,"center"); small("TAP TO RUN AGAIN",170,y+110,15,"center"); }
+      else { fat("RUN TO LEA",170,y+38,30,"#ffd92e","center"); small("ROME TO PARIS, AS FAST AS YOU CAN",170,y+64,17,"center"); small("TAP TO JUMP, TAP TWICE TO JUMP HIGHER",170,y+86,15,"center"); small("HEARTS MAKE YOU SPRINT",170,y+110,15,"center"); } }
   }
   function pop(s,x,y,col){ pops.push({s:s,x:x,y:y,a:0,c:col||"#fff"}); }
   function frame(now){
     const dt=Math.min(.04,(now-last)/1000||0); last=now;
     if(mode==="run"){
-      t+=dt; speed=Math.min(370,175+t*5.5); score+=speed*dt/12; gap=Math.min(96,gap+dt*3); shake=Math.max(0,shake-dt);
+      t+=dt; stun=Math.max(0,stun-dt); boost=Math.max(0,boost-dt);
+      const v = stun>0 ? 70 : boost>0 ? 330 : 215+d*.05; scroll+=v*dt; d+=v*dt*K;
       vy-=1350*dt; py+=vy*dt; if(py<=0){ py=0; vy=0; jumps=0; spin=0; } else if(jumps===2) spin+=dt*13;
-      let zn=0; ZONES.forEach((Z,k)=>{ if(score>=Z[0]) zn=k; }); if(zn!==zone){ zone=zn; banner=[ZONES[zn][1],2.2]; feet=Math.min(8,4+zn); blip(); }
+      let zn=0; ZONES.forEach((Z,k)=>{ if(d>=Z[0]) zn=k; }); if(zn!==zone){ zone=zn; banner=[ZONES[zn][1],2.4,ZONES[zn][4]]; blip(); }
       if(banner){ banner[1]-=dt; if(banner[1]<=0) banner=null; }
-      if(say){ say[1]-=dt; if(say[1]<=0) say=null; } else if(Math.random()<dt*.28){ const m=Math.random()<.6; say=[(m?MSAY:YSAY)[Math.floor(Math.random()*(m?MSAY:YSAY).length)],1.7,m]; }
-      nextObs-=dt; if(nextObs<=0){ const r=Math.random(), k = r<.16 ? 5 : r<.3 ? 4 : Math.floor(Math.random()*4); obs.push({x:W+12,k:k,y:k===5?rnd(46,70):k===4?52:0,hit:false}); nextObs=rnd(.85,1.55)*(215/speed)+.34; }
-      for(const o of obs){ o.x-=speed*dt*(o.k===4?1.25:1); if(o.hit || o.x>PX+8 || o.x+22<PX-8) continue;
-        const lo=o.y||0, hi=lo+22, pTop=py+40;                       // my feet are at py, my head at py+40
-        if(py<hi-3 && pTop>lo+3){ o.hit=true;
-          if(o.k===5){ gap=Math.min(96,gap+20); score+=5; pop("CROISSANT POWER",PX+30,G-py-50,"#ffd92e"); blip(); setTimeout(blip,90); }
-          else { gap-=27; shake=.22; pop(HIT[Math.floor(Math.random()*HIT.length)],PX+20,G-py-50,"#ff5a48"); ripSound(); } } }
-      obs=obs.filter(o=>o.x>-40 && !(o.hit && o.k===5)); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
-      if(gap<=30){ mode="over"; if(Math.floor(score)>best){ best=Math.floor(score); store.set("lea-run-best",best); showBest(); } }
-    }
+      nextObs-=dt*(v/215); if(nextObs<=0 && TOTAL-d>55){ const h=Math.random()<.28; obs.push({x:W+12,k:h?9:zone,y:h?58:0,w:h?22:OW[zone],id:obs.length,hit:false}); nextObs=rnd(1,1.7); }
+      for(const o of obs){ o.x-=v*dt; if(o.hit || o.x>PX+8 || o.x+o.w<PX-8) continue;
+        const lo=o.y||0, hi=lo+(o.k===2?11:22);                       // my feet are at py, my head at py+40
+        if(py<hi-3 && py+40>lo+3){ o.hit=true;
+          if(o.k===9){ boost=1.6; pop("ZOOM",PX+30,G-py-50,"#ff9ec4"); blip(); setTimeout(blip,90); }
+          else { stun=.7; boost=0; trips++; pop(["PIZZA!","MOO","BAGUETTE!"][o.k],PX+24,G-py-50,"#ff5a48"); ripSound(); } } }
+      obs=obs.filter(o=>o.x>-50 && !(o.hit && o.k===9)); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
+      if(d>=TOTAL){ d=TOTAL; mode="win"; py=0; vy=0; spin=0; stun=0; t=Math.round(t*10)/10; blip(); setTimeout(blip,120); setTimeout(blip,240);
+        if(!best || t<best){ best=t; store.set("lea-run-time",best); showBest(); } }
+    } else if(mode==="win") { pops=[]; }
     draw(); if(!$("game").hidden) raf=requestAnimationFrame(frame);
   }
-  function tap(e){ if(e) e.preventDefault(); if(mode!=="run"){ reset(); mode="run"; } else if(jumps<2){ vy = jumps ? 400 : 465; jumps++; if(py<=0) py=.01; blip(); } }
+  function tap(e){ if(e) e.preventDefault(); if(mode!=="run"){ reset(); mode="run"; } else if(jumps<2 && stun<=0){ vy = jumps ? 400 : 465; jumps++; if(py<=0) py=.01; blip(); } }
   cv.addEventListener("pointerdown",tap);
   function open(){ $("game").hidden=false; mode="ready"; reset(); zone=0; size(); last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
   $("play").addEventListener("click",open); addEventListener("resize",()=>{ if(!$("game").hidden) size(); });

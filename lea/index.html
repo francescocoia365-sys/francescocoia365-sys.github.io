@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#fffdf6">
 <meta name="apple-mobile-web-app-title" content="Lea 3000">
-<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, with silly things popping up around them. There is a small running game from Rome to Paris where you jump and duck to carry presents to Lea, with its own silly music. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
+<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, with silly things popping up around them. There is a small running game from Rome to Paris where you jump to carry presents to Lea, with its own silly music. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
 <style>@font-face{font-family:"Gochi Hand";font-style:normal;font-weight:400;font-display:swap;src:url(gochi-hand.woff2) format("woff2")}@font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url(patrick-hand.woff2) format("woff2")}</style>
 <style>
 /* one loud comic scene: the map is the stage, the count is what I am thinking, everything a little crooked on purpose */
@@ -556,8 +556,8 @@ const GM=(function(){
   };
 })();
 
-// the game, full screen: carry presents from Rome to Paris, where Lea is waiting. Right half of the screen jumps (twice to go higher),
-// left half ducks. Every run hands you a few lives of some random kind. Things on the ground want jumping, bats want ducking.
+// the game, full screen: carry presents from Rome to Paris, where Lea is waiting. One control: tap to jump, tap again in the air to go higher.
+// Every run hands you a few lives of some random kind. Things on the ground want jumping, bats fly at head height and want you NOT to jump.
 // Presents are worth more the longer you go without tripping (combo x1 to x5), and only what you deliver to Lea counts.
 // Question-mark boxes do something stupid and things fly past for no reason at all
 (function(){
@@ -680,14 +680,13 @@ const GM=(function(){
     const show=Math.min(lives,7); for(let n=0;n<show;n++) icon(kind[2],28+n*25,by+27,22,Math.sin(t*3+n)*.12);        // the lives, whatever they are today
     small((lives>7?"+"+(lives-7)+"  ":"")+(lives===1?"LAST "+kind[1]:kind[0]),22+show*25,by+32,13);
     if(fx && fx!=="none"){ small(BOX.find(b=>b[0]===fx)[1]+" "+Math.ceil(fxT),W-18,top+50,15,"right"); }
-    if(mode==="run" || mode==="ready"){ const gy=G+(LH-G)*.62; c.globalAlpha=.5; c.setLineDash([6,8]); c.lineWidth=2; line(W/2,G+12,W/2,LH-8); c.setLineDash([]); fat("DUCK",W/4,gy,22,low()?"#ffd92e":"#fff","center"); fat("JUMP",W*3/4,gy,22,"#fff","center"); c.globalAlpha=1; }
     if(banner){ c.globalAlpha=Math.min(1,banner[1]*2); const y=Math.max(top+160,G-190); fat(banner[0],W/2,y,30,"#ffd92e","center"); small(banner[2],W/2,y+22,16,"center"); c.globalAlpha=1; }
     if(mode!=="run"){ const y=Math.max(top+116,G-270); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(20,y,300,154,18); else c.rect(20,y,300,154); c.fill(); c.stroke();
       if(mode==="win"){ const days=Math.max(0,Math.floor((LEA-Date.now())/864e5));
         fat(score+" POINTS"+(newBest?", NEW BEST":""),170,y+36,newBest?24:28,"#ff9ec4","center"); small(gifts+(gifts===1?" PRESENT":" PRESENTS")+" DELIVERED, "+(trips?trips+(trips===1?" TRIP":" TRIPS"):"NOT ONE TRIP"),170,y+62,16,"center");
         small("+"+bonus[0]+" FOR BEING QUICK, +"+bonus[1]+" FOR SPARE "+kind[0],170,y+82,kind[0].length>12?12.5:14,"center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" TO GO",170,y+106,17,"center"); small("TAP TO RUN AGAIN",170,y+134,15,"center"); }
       else if(mode==="over"){ fat("OUT OF "+kind[0],170,y+36,kind[0].length>12?20:26,"#ff5a48","center"); small("LEA WAS ONLY "+Math.ceil(left)+" KM AWAY",170,y+62,17,"center"); small("YOUR "+score+" POINTS FELL IN A DITCH",170,y+84,16,"center"); small(lostSay,170,y+106,16,"center"); small("TAP TO RUN AGAIN",170,y+134,15,"center"); }
-      else { fat("PRESENTS FOR LEA",170,y+36,27,"#ffd92e","center"); small("RIGHT SIDE JUMPS (TWICE = HIGHER), LEFT SIDE DUCKS",170,y+60,13,"center"); small("GRAB PRESENTS. NO TRIPPING = COMBO = MORE POINTS",170,y+80,13,"center"); small("ONLY WHAT REACHES LEA COUNTS",170,y+100,13,"center"); small("TODAY YOUR LIVES ARE "+lives+" "+kind[0]+". DON'T ASK",170,y+128,kind[0].length>12?13:15,"center"); } }
+      else { fat("PRESENTS FOR LEA",170,y+36,27,"#ffd92e","center"); small("TAP TO JUMP, TAP TWICE TO JUMP HIGHER. BATS: STAY DOWN",170,y+60,13,"center"); small("GRAB PRESENTS. NO TRIPPING = COMBO = MORE POINTS",170,y+80,13,"center"); small("ONLY WHAT REACHES LEA COUNTS",170,y+100,13,"center"); small("TODAY YOUR LIVES ARE "+lives+" "+kind[0]+". DON'T ASK",170,y+128,kind[0].length>12?13:15,"center"); } }
   }
   function pop(s,x,y,col){ pops.push({s:s,x:x,y:y,a:0,c:col||"#fff"}); }
   function setFx(b){ fx=b[0]; fxT=fx==="none"?0:5.5; banner=[b[1],2.4,b[2]]; if(fx==="feet"){ for(let n=0;n<26;n++) rain.push({x:rnd(0,W),y:rnd(-300,-10),v:rnd(120,220),r:rnd(-1,1)}); fx=""; }
@@ -702,17 +701,17 @@ const GM=(function(){
       if(banner){ banner[1]-=dt; if(banner[1]<=0) banner=null; }
       nextObs-=dt*(v/215); if(nextObs<=0 && TOTAL-d>60){ const r=Math.random(), X=W+12, add=o=>{ o.id=Math.random()*9; obs.push(o); };
         const ground=(x)=>{ if(Math.random()<.3){ const n=pick(WILD); add({x:x,k:n,y:0,w:n==="needle"?12:24,h:n==="needle"?36:24}); } else add({x:x,k:zone,y:0,w:[22,34,34][zone],h:zone===2?11:22}); };
-        const gift=(x,y)=>add({x:x,k:9,g:pick(GIFTS),y:y,w:22,h:22}), bat=x=>add({x:x,k:"bat",y:27,w:30,h:16});
+        const gift=(x,y)=>add({x:x,k:9,g:pick(GIFTS),y:y,w:22,h:22}), bat=x=>add({x:x,k:"bat",y:50,w:30,h:16});
         nextObs=rnd(1.05,1.6);
         if(r<.08) add({x:X,k:10,y:rnd(50,70),w:26,h:26});
         else if(r<.12) add({x:X,k:8,y:62,w:26,h:26});
         else if(r<.30) ground(X);
         else if(r<.46){ ground(X); gift(X+2,Math.random()<.5?62:104); }                       // a present right above the thing in the way
-        else if(r<.62){ bat(X); if(Math.random()<.7) gift(X+4,1); }                          // duck under the bat, the present is down there too
+        else if(r<.62){ bat(X); if(Math.random()<.7) gift(X+4,1); }                          // a bat: stay on the ground, the present is down there too
         else if(r<.74){ gift(X,44); gift(X+34,80); gift(X+68,44); }                           // an arc of presents
         else if(r<.86){ ground(X); gift(X+78,2); ground(X+150); nextObs+=.7; }                // two in a row with a present in the gap
-        else if(r<.94){ bat(X); ground(X+130); gift(X+132,64); nextObs+=.6; }                 // duck, then jump
-        else { gift(X,104); gift(X+30,104); gift(X+60,104); bat(X+26); }                      // presents up high above a bat: two jumps
+        else if(r<.94){ bat(X); ground(X+140); gift(X+142,64); nextObs+=.6; }                 // stay down, then jump
+        else { gift(X,104); gift(X+30,104); gift(X+60,104); ground(X+30); }                   // presents way up high: two jumps
       }
       nextFly-=dt; if(nextFly<=0){ nextFly=rnd(3,6); const n=pick(["ufo","ufo","cow","stomp"]), l=Math.random()<.5;
         fly.push(n==="stomp" ? {n:n,a:0} : {n:n,x:l?-40:W+40,v:(l?1:-1)*rnd(70,130),y:rnd(G-260,G-170),s:pick(SIGNS)}); }
@@ -743,9 +742,7 @@ const GM=(function(){
   const state=()=>({zone:Math.max(0,zone),fx:fx,mult:mult,stun:stun>0});
   function down(e){ e.preventDefault();
     if(mode!=="run"){ if(mode!=="ready" && endT<.7) return; if(mode!=="ready") reset(); mode="run"; GM.start(state); return; }
-    const r=cv.getBoundingClientRect();
-    if(e.clientX-r.left < r.width/2){ duck=true; duckId=e.pointerId; GM.duck(); }
-    else if(jumps<2 && stun<=0){ vy=(jumps ? 400 : 465)*(fx==="moon"?.72:1); if(py<=0) py=.01; GM.jump(jumps); jumps++; } }
+    if(jumps<2 && stun<=0){ vy=(jumps ? 400 : 465)*(fx==="moon"?.72:1); if(py<=0) py=.01; GM.jump(jumps); jumps++; } }
   function up(e){ if(e.pointerId===duckId){ duck=false; duckId=null; } }
   cv.addEventListener("pointerdown",down); cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
   const paintM=()=>{ $("gameM").textContent = GM.muted ? "♪ off" : "♪ on"; }; paintM();

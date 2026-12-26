@@ -524,7 +524,7 @@ const GM=(function(){
   // France: the head of the Marseillaise as [step, scale degree, length in steps] over a 64-step loop, then three bars where the band improvises on it
   const MARS=[[5,-3,1],[6,-3,1],[7,-3,1],[8,0,2],[10,0,2],[12,1,2],[14,1,2],[16,4,3],[19,2,1],[20,0,2],[22,0,1],[23,2,1],[24,0,2],[26,-2,2],[28,3,4],[32,1,2],[34,-1,2],[36,0,4]];
   // the Alps: a yodel that jumps between chest and head voice, one bar on the tonic chord and one on the dominant
-  const YODEL=[[0,4,9,4,7,4,9,7],[1,4,8,4,6,4,8,6]];
+  const LAND=[[4,2,4,7,4,2],[4,2,4,9,7,4],[4,3,4,6,4,3],[4,3,4,8,6,4],[7,null,9,7,null,4],[9,null,7,4,null,2],[3,null,4,6,null,8],[7,null,4,7,null,null]], LPROG=[0,0,4,4,0,0,4,0];
   let lastZ=-1;
   function init(){ if(a) return; a=new (window.AudioContext||window.webkitAudioContext)(); out=a.createGain(); out.gain.value=muted?0:.5; const cp=a.createDynamicsCompressor(); out.connect(cp); cp.connect(a.destination);
     nz=a.createBuffer(1,Math.floor(a.sampleRate*.3),a.sampleRate); const d=nz.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
@@ -537,27 +537,25 @@ const GM=(function(){
   function tune(){ let n=7+Math.floor(Math.random()*5); mel=[]; for(let k=0;k<16;k++){ if(k%4===0 || Math.random()<.6){ n=Math.max(4,Math.min(16,n+Math.floor(Math.random()*5)-2)); mel.push(n); } else mel.push(null); } }
   function play(st,t,e){
     const s=get(), z=s.zone, bar=Math.floor(st/8)%8, pos=st%8, PROG=PROGS[z], cd=PROG[bar], root=KEY[z]+(s.fx==="tiny"?12:s.fx==="giant"?-12:0), wob=s.fx==="moon"?5:0;
+    if(z===1){ const b=Math.floor(st/6)%8, p=st%6, cx=LPROG[b], n=LAND[b][p];                          // the Alps are in three: oom-pah-pah
+      if(p===0) tone("triangle",hzm(root-24+deg(cx)),t,.32,.5);
+      if(p===2||p===4){ for(const k of [0,2,4]) tone("sawtooth",hzm(root-12+deg(cx+k)),t,.13,.03,0,1500); noise(t,.03,.04,6000); }
+      if(n!==null){ const f=hzm(root+deg(n)), du=(LAND[b][p+1]===null?2:1)*e*1.08; tone("sawtooth",f,t,du,.07,0,2300,5.5); tone("sawtooth",f*1.01,t,du,.05,0,2300); tone("sawtooth",hzm(root+deg(n-2)),t,du,.045,0,2000); }
+      return; }
     if(st%16===0 && (!mel.length || Math.random()<.55)) tune();
     if(pos===0) tone("triangle",hzm(root-24+deg(cd)),t,.26,.5); if(pos===4) tone("triangle",hzm(root-24+deg(cd+4)-12),t,.26,.42);
     if(pos===2||pos===6) for(const n of [0,2,4]) tone("square",hzm(root+deg(cd+n)-12),t,.08,.045);
     if(pos%4===0) tone("sine",170,t,.09,.35,55); if(pos%2===1 || s.mult>=2) noise(t,.03,pos%2?.07:.035,6000); if(s.mult>=4 && pos===4) noise(t,.12,.1,1800);
     const m=mel[st%16], lead=m!==null && m!==undefined;
     if(z===0){ if(lead){ const f=hzm(root+deg(m+(cd===0?0:cd===3?1:-1))); tone("square",f,t,.07,.075); tone("square",f,t+e*.5,.06,.05); if(s.mult>=3) tone("sawtooth",hzm(root+deg(m+2)+12),t,.16,.05,0,-1300,7); } }
-    else if(z===1){                                                                                      // yo-de-lay-hee-hoo, with a cowbell
-      const n=YODEL[cd===4?1:0][pos], f=hzm(root+deg(n)), head=n>=7;
-      tone(head?"sine":"triangle",f*(head?1:.94),t,e*1.05,head?.2:.22,f,0,head?7:0); if(head && pos%2===0) tone("sine",f*2,t+e*.55,e*.5,.1);
-      if(pos===2||pos===6){ tone("square",810,t,.07,.07); tone("square",542,t,.07,.07); }
-      if(pos===0) tone("square",hzm(root-24+deg(cd)),t,.2,.12,0,400);
-      if(bar%4===3 && pos===6) tone("sine",f,t,e*1.9,.2,f*2);                                              // the whoop at the end of the line
-    }
     else { const loop=st%64;
       for(const [at,dg,len] of MARS) if(at===loop){ const f=hzm(root+deg(dg)), du=len*e*1.05; tone("sawtooth",f,t,du,.07,0,2000,5); tone("sawtooth",f*1.008,t,du,.06,0,2000); tone("square",f,t,Math.min(du,.3),.05,0,1400); if(s.mult>=3) tone("sawtooth",f*2,t,du*.8,.04,0,-1500,7); }
       if(loop<8 && loop>=4) noise(t,.05,.12,2500);                                                         // a little drum roll before the tune
       if(loop>=40 && lead){ const f=hzm(root+deg(m+(cd===0?0:cd===3?1:-1))); tone("sawtooth",f,t,.2,.05,0,1900,5); tone("sawtooth",f*1.008,t,.2,.05,0,1900); } }
     if(st%32===29 && Math.random()<.7){ const r=Math.random(); if(z===1 && r<.5) tone("sawtooth",150,t,.7,.14,105,480,0); else if(r<.6) tone("sine",420,t,.4,.16,1500); else { tone("sine",300,t,.5,.2,90,0,13); } }
   }
-  function tick(){ if(!a) return; while(next<a.currentTime+.15){ const s=get(); if(s.zone!==lastZ){ lastZ=s.zone; step=0; } let bpm=[128,152,132][s.zone]+(s.mult-1)*2; if(s.fx==="moon") bpm*=.7; if(s.fx==="tiny") bpm*=1.22; if(s.fx==="disco") bpm*=1.12; if(s.stun) bpm*=.6;
-      const e=60/bpm/2; play(step,next,e); next+= step%2 ? e*.82 : e*1.18; step++; } }
+  function tick(){ if(!a) return; while(next<a.currentTime+.15){ const s=get(); if(s.zone!==lastZ){ lastZ=s.zone; step=0; } let bpm=[128,176,132][s.zone]+(s.mult-1)*2; if(s.fx==="moon") bpm*=.7; if(s.fx==="tiny") bpm*=1.22; if(s.fx==="disco") bpm*=1.12; if(s.stun) bpm*=.6;
+      const e=60/bpm/2; play(step,next,e); next+= s.zone===1 ? e : step%2 ? e*.82 : e*1.18; step++; } }
   const now=()=>a.currentTime+.01, on=()=>a && a.state==="running";
   return {
     start(g){ try{ init(); a.resume(); get=g; step=0; mel=[]; lastZ=-1; next=a.currentTime+.08; clearInterval(tm); tm=setInterval(tick,50); }catch(e){} },
@@ -601,7 +599,7 @@ const GM=(function(){
     for(const [f,dd] of IC[n]){ const p=P2[dd]||(P2[dd]=new Path2D(dd)); if(f){ c.fillStyle=f; c.fill(p); } c.stroke(p); }
     c.fillStyle=INK; for(const [ex,ey] of (EYES[n]||[])){ c.beginPath(); c.arc(ex,ey,1.9,0,7); c.fill(); } c.restore(); c.lineWidth=3; }
   const LIVES=[["MOKA POTS","MOKA POT","moka"],["SOCKS","SOCK","sock"],["MUSHROOMS","MUSHROOM","mush"],["CUPS OF TEA","CUP OF TEA","tea"],["LITTLE FEET","LITTLE FOOT","foot"],["PIZZA SLICES","PIZZA SLICE","pizza"],["CATS","CAT","cat"],["NEEDLES","NEEDLE","needle"],["TINY KEYBOARDS","TINY KEYBOARD","key"]];
-  const ZONES=[[0,"ITALY","#ffe0a8","#e9b872","MIND THE CARBS"],[380,"THE ALPS","#d6efff","#ffffff","MIND THE COWS. AND THE TECHNO"],[720,"FRANCE","#d9ccff","#a6ec74","THEY WILL WANT YOU TO SPEAK FRENCH"]];
+  const ZONES=[[0,"ITALY","#ffe0a8","#e9b872","MIND THE CARBS"],[380,"THE ALPS","#d6efff","#ffffff","MIND THE COWS"],[720,"FRANCE","#d9ccff","#a6ec74","MIND THE BAGUETTES"]];
   // what gets in the way: name, the countries it lives in, width, height, how fast it comes at you on top of the scrolling, what it says when you
   // trip on it, and the game-over line if it is the one that finishes you. "air" things fly at head height: don't jump into them
   const OB=[
@@ -612,16 +610,15 @@ const GM=(function(){
     {n:"carbs",z:[0],w:44,h:28,vx:0,say:["CARBS!","PASTA, PIZZA, PANE"],end:"TOO MANY CARBS."},
     {n:"train",z:[0],w:56,h:26,vx:35,say:["WRONG TRAIN","CASERTA!"],end:"YOU TOOK THE TRAIN TO CASERTA."},
     {n:"cow",z:[1],w:34,h:22,vx:0,say:["MOO","SORRY, COW"],end:"A COW IS LAUGHING AT YOU."},
-    {n:"dj",z:[1],w:34,h:30,vx:0,say:["UNTZ UNTZ","TECHNO!"],end:"UNFORTUNATELY, THEY STARTED PLAYING TECHNO."},
-    {n:"dog",z:[1],w:30,h:20,vx:30,say:["WOOF","GOOD BOY?"],end:"THE DOG WANTED TO PLAY. FOR HOURS."},
-    {n:"alarm",z:[1,2],w:24,h:26,vx:0,say:["DRIIIN","NO MORE CUDDLES"],end:"THE ALARM INTERRUPTED THE CUDDLES."},
+    {n:"cow",z:[1],w:34,h:22,vx:0,say:["MOO","SORRY, COW"],end:"DEFEATED BY A COW."},
+    {n:"snowman",z:[1],w:22,h:34,vx:0,say:["BRRR","SNOWMAN!"],end:"A SNOWMAN STOPPED YOU. HE WASN'T EVEN MOVING."},
+    {n:"mush",z:[1],w:24,h:24,vx:0,say:["FUNGO!","PORCINO!"],end:"YOU TRIPPED ON A MUSHROOM."},
     {n:"baguette",z:[2],w:34,h:11,vx:0,say:["BAGUETTE!","PARDON"],end:"DEFEATED BY BREAD."},
-    {n:"french",z:[2],w:16,h:40,vx:-30,say:["EN FRANÇAIS!","JE NE... UH"],end:"THEY WANTED YOU TO SPEAK FRENCH."},
-    {n:"tourists",z:[2],w:34,h:40,vx:-40,say:["CHEESE!","EXCUSE ME"],end:"TOURISTS WERE BLOCKING THE ROAD."},
-    {n:"plane",z:[1,2],w:46,h:16,vx:80,air:52,say:["DELAYED","RESCHEDULED"],end:"YOUR FLIGHT HAS BEEN RESCHEDULED. AGAIN."},
+    {n:"baguette",z:[2],w:34,h:11,vx:0,say:["BAGUETTE!","PARDON"],end:"TOO MANY BAGUETTES."},
+    {n:"croissant",z:[2],w:28,h:18,vx:0,say:["CROISSANT!","OH LÀ LÀ"],end:"A CROISSANT GOT YOU."},
+    {n:"cheese",z:[2],w:30,h:22,vx:0,say:["FROMAGE!","SMELLY"],end:"THE CHEESE WAS STRONGER."},
     {n:"suitcase",z:[0,1,2],w:24,h:22,vx:0,say:["PACK AGAIN","MY SOCKS"],end:"YOU HAD TO PACK YOUR SUITCASE. AGAIN."},
-    {n:"deadline",z:[0,1,2],w:24,h:26,vx:0,say:["DEADLINE!","CUE 3M12"],end:"THE SOUNDTRACK WAS DUE YESTERDAY."},
-    {n:"needle",z:[0,1,2],w:12,h:36,vx:0,say:["ACUPUNCTURE!","MY CHI","VERY RELAXING"],end:"FIVE STARS. YOU FELL IN LOVE WITH THE ACUPUNCTURIST."}
+    {n:"needle",z:[0],w:12,h:36,vx:0,say:["ACUPUNCTURE!","MY CHI","VERY RELAXING"],end:"FIVE STARS. YOU FELL IN LOVE WITH THE ACUPUNCTURIST."}
   ];
   const ENDS=["YOUR CUTIE FELL ASLEEP.","YOU FORGOT TO FEED YOUR CUTIE.","YOU TRIED TO DANCE.","YOU STOPPED TO ADMIRE HER NOSE.","YOU GOT DISTRACTED BY HER TINY FEET."];
   // what you can pick up: the picture, its name, what it does
@@ -690,6 +687,9 @@ const GM=(function(){
     else if(n==="dog"){ cow(x-3,y+2,"#d9a066"); bubble("WOOF",x+4,y-34,7); }
     else if(n==="dj"){ box(x,y-16,34,16,3,"#141414"); c.fillStyle="#a6ec74"; c.font="7.500px 'Patrick Hand', sans-serif"; c.textAlign="center"; c.fillText(Math.floor(t*6)%2?"UNTZ":"untz",x+17,y-5); c.beginPath(); c.arc(x+17,y-23,6.5,0,7); c.fillStyle="#fff"; c.fill(); c.stroke(); c.beginPath(); c.arc(x+17,y-24,8,Math.PI,0); c.stroke(); c.fillStyle="#ff5a48"; dot(x+9,y-23,2.6); dot(x+25,y-23,2.6); }
     else if(n==="alarm"){ const sh=Math.sin(t*40)*1.2; c.beginPath(); c.arc(x+12+sh,y-13,11,0,7); c.fillStyle="#ffd92e"; c.fill(); c.stroke(); line(x+12+sh,y-13,x+12+sh,y-20); line(x+12+sh,y-13,x+17+sh,y-11); c.fillStyle="#ff5a48"; c.beginPath(); c.arc(x+4+sh,y-23,4,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(x+20+sh,y-23,4,0,7); c.fill(); c.stroke(); line(x+5,y-3,x+3,y); line(x+19,y-3,x+21,y); }
+    else if(n==="snowman"){ c.fillStyle="#fff"; c.beginPath(); c.arc(x+11,y-11,11,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(x+11,y-27,7.500,0,7); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+8,y-29,1.3); dot(x+13,y-29,1.3); dot(x+11,y-14,1.3); dot(x+11,y-8,1.3); c.fillStyle="#ffb347"; c.beginPath(); c.moveTo(x+9,y-26); c.lineTo(x+1,y-24); c.lineTo(x+9,y-23); c.closePath(); c.fill(); c.lineWidth=1.6; c.stroke(); c.lineWidth=3; }
+    else if(n==="croissant"){ c.beginPath(); c.arc(x+14,y-2,13,Math.PI*1.02,Math.PI*1.98); c.quadraticCurveTo(x+14,y-9,x+1,y-3); c.closePath(); c.fillStyle="#ffb347"; c.fill(); c.stroke(); line(x+9,y-13,x+10,y-7); line(x+14,y-15,x+14,y-8); line(x+19,y-13,x+18,y-7); }
+    else if(n==="cheese"){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+30,y-22); c.lineTo(x+30,y); c.closePath(); c.fillStyle="#ffd92e"; c.fill(); c.stroke(); c.fillStyle="#f2a900"; for(const [a,b] of [[22,6],[26,14],[14,4]]){ c.beginPath(); c.arc(x+a,y-b,2.4,0,7); c.fill(); c.lineWidth=1.6; c.stroke(); c.lineWidth=3; } }
     else if(n==="baguette"){ box(x,y-11,34,11,5.5,"#f2c078"); line(x+8,y-9,x+11,y-3); line(x+16,y-9,x+19,y-3); line(x+24,y-9,x+27,y-3); }
     else if(n==="french"){ person(x+8,y,t*4+o.id,"beret"); bubble("EN FRANÇAIS!",x+8,y-48,7); }
     else if(n==="tourists"){ person(x+8,y,t*4,"cap"); person(x+26,y,t*4+2,"cap"); box(x+12,y-22,10,7,2,"#cfd9e6"); }

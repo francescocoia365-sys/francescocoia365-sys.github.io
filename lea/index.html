@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#fffdf6">
 <meta name="apple-mobile-web-app-title" content="Lea 3000">
-<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, with silly things popping up around them. There is a small running game from Rome to Paris, jumping over pizza, cows and baguettes. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
+<meta name="claude:search" content="A one-screen iPhone countdown to arriving at Lea's in Paris, drawn as a comic strip with thick black outlines, flat colours and clear capital lettering. A speech balloon gives the days, hours, minutes and seconds left. A map panel shows where the two of them are, Isernia, Rome, Normandy, Tenerife and Paris, with silly things popping up around them. There is a small running game from Rome to Paris where you jump and duck to carry presents to Lea, with its own silly music. It also copies the count in seconds, minutes, hours, days or silly units, tells lame jokes, shows a silly Chinese and Italian word of the day, plays soft ambient music and has a guide for saving it to the iPhone Home Screen.">
 <style>@font-face{font-family:"Gochi Hand";font-style:normal;font-weight:400;font-display:swap;src:url(gochi-hand.woff2) format("woff2")}@font-face{font-family:"Patrick Hand";font-style:normal;font-weight:400;font-display:swap;src:url(patrick-hand.woff2) format("woff2")}</style>
 <style>
 /* one loud comic scene: the map is the stage, the count is what I am thinking, everything a little crooked on purpose */
@@ -192,6 +192,7 @@ body.tiny .out #outTitle{display:none}
 #game{position:fixed;inset:0;z-index:30;background:var(--sky)}
 #game[hidden]{display:none}
 #cv{display:block;width:100%;height:100%;touch-action:none}
+#gameM{position:absolute;right:calc(96px + env(safe-area-inset-right));top:calc(11px + env(safe-area-inset-top));z-index:2;font-size:17px;background:var(--lilac,#b9a6ff);transform:rotate(-3deg)}
 #gameX{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:2;font-size:17px;background:#fff;transform:rotate(3deg)}
 </style>
 <div class="over" id="guide" hidden>
@@ -208,6 +209,7 @@ body.tiny .out #outTitle{display:none}
 </div>
 <div id="game" hidden role="dialog" aria-label="Run to Lea, a running game">
   <canvas id="cv" width="680" height="1200" role="img" aria-label="Running game. Tap to jump, tap again in the air for a second jump"></canvas>
+  <button class="btn" id="gameM" aria-label="Game music on or off">♪ on</button>
   <button class="btn" id="gameX">close ✕</button>
 </div>
 
@@ -504,9 +506,60 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
   $("guide").addEventListener("click",e=>{ if(e.target===$("guide")) $("guide").hidden=true; });
 })();
 
-// the game, full screen: one run from Rome to Paris, where Lea is waiting. Tap to jump, tap again in the air to jump once more.
-// Every run hands you a few lives of some random kind (socks, moka pots, cats...). Each country has its own thing in the way, plus the odd
-// wild card. Question-mark boxes do something stupid, hearts make you sprint, and things fly past for no reason at all
+// the game has its own little band: an oom-pah bass, a silly lead that changes instrument with the country (mandolin in Italy, yodel in the
+// Alps, accordion in France), pops and ticks for drums, and the odd boing, moo or slide whistle. The combo adds players, the ? boxes bend it
+const GM=(function(){
+  let a=null, out=null, nz=null, tm=null, step=0, next=0, get=null, mel=[], muted=store.get("lea-run-mute","0")==="1";
+  const hzm=m=>440*Math.pow(2,(m-69)/12), MAJ=[0,2,4,5,7,9,11], deg=n=>MAJ[((n%7)+7)%7]+12*Math.floor(n/7);
+  const PROG=[0,0,3,3,4,4,0,4], KEY=[60,65,67];
+  function init(){ if(a) return; a=new (window.AudioContext||window.webkitAudioContext)(); out=a.createGain(); out.gain.value=muted?0:.5; const cp=a.createDynamicsCompressor(); out.connect(cp); cp.connect(a.destination);
+    nz=a.createBuffer(1,Math.floor(a.sampleRate*.3),a.sampleRate); const d=nz.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+  function tone(type,f,t,dur,g,to,lp,vib){ const o=a.createOscillator(), v=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    if(vib){ const l=a.createOscillator(), lg=a.createGain(); l.frequency.value=vib; lg.gain.value=f*.03; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t+dur+.05); }
+    v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+.008); v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    if(lp){ const fl=a.createBiquadFilter(); fl.type=lp<0?"bandpass":"lowpass"; fl.frequency.value=Math.abs(lp); fl.Q.value=lp<0?3:.7; o.connect(fl); fl.connect(v); } else o.connect(v);
+    v.connect(out); o.start(t); o.stop(t+dur+.05); }
+  function noise(t,dur,g,hp){ const s=a.createBufferSource(), f=a.createBiquadFilter(), v=a.createGain(); s.buffer=nz; f.type="highpass"; f.frequency.value=hp; v.gain.setValueAtTime(g,t); v.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(f); f.connect(v); v.connect(out); s.start(t); s.stop(t+dur+.02); }
+  function tune(){ let n=7+Math.floor(Math.random()*5); mel=[]; for(let k=0;k<16;k++){ if(k%4===0 || Math.random()<.6){ n=Math.max(4,Math.min(16,n+Math.floor(Math.random()*5)-2)); mel.push(n); } else mel.push(null); } }
+  function play(st,t,e){
+    const s=get(), z=s.zone, bar=Math.floor(st/8)%8, pos=st%8, cd=PROG[bar], root=KEY[z]+(s.fx==="tiny"?12:s.fx==="giant"?-12:0), wob=s.fx==="moon"?5:0;
+    if(st%16===0 && (!mel.length || Math.random()<.55)) tune();
+    if(pos===0) tone("triangle",hzm(root-24+deg(cd)),t,.26,.5); if(pos===4) tone("triangle",hzm(root-24+deg(cd+4)-12),t,.26,.42);
+    if(pos===2||pos===6) for(const n of [0,2,4]) tone("square",hzm(root+deg(cd+n)-12),t,.08,.045);
+    if(pos%4===0) tone("sine",170,t,.09,.35,55); if(pos%2===1 || s.mult>=2) noise(t,.03,pos%2?.07:.035,6000); if(s.mult>=4 && pos===4) noise(t,.12,.1,1800);
+    const m=mel[st%16]; if(m!==null && m!==undefined){ const f=hzm(root+deg(m+(cd===0?0:cd===3?1:-1)));
+      if(z===0){ tone("square",f,t,.07,.075); tone("square",f,t+e*.5,.06,.05); }
+      else if(z===1){ tone("triangle",f,t,.2,.2,0,0,wob); if(Math.random()<.3) tone("triangle",f*2,t+e*.5,.16,.14); }
+      else { tone("sawtooth",f,t,.24,.05,0,1900,wob||5); tone("sawtooth",f*1.008,t,.24,.05,0,1900); }
+      if(s.mult>=3) tone("sawtooth",hzm(root+deg(m+2)+12),t,.16,.06,0,-1300,7);                                        // a kazoo joins in
+      if(s.mult>=5) tone("square",f*2,t,.05,.035); }
+    if(st%32===29 && Math.random()<.7){ const r=Math.random(); if(z===1 && r<.5) tone("sawtooth",150,t,.7,.14,105,480,0); else if(r<.6) tone("sine",420,t,.4,.16,1500); else { tone("sine",300,t,.5,.2,90,0,13); } }
+  }
+  function tick(){ if(!a) return; while(next<a.currentTime+.15){ const s=get(); let bpm=128+s.zone*11+(s.mult-1)*3; if(s.fx==="moon") bpm*=.7; if(s.fx==="tiny") bpm*=1.22; if(s.fx==="disco") bpm*=1.12; if(s.stun) bpm*=.6;
+      const e=60/bpm/2; play(step,next,e); next+= step%2 ? e*.82 : e*1.18; step++; } }
+  const now=()=>a.currentTime+.01, on=()=>a && a.state==="running";
+  return {
+    start(g){ try{ init(); a.resume(); get=g; step=0; mel=[]; next=a.currentTime+.08; clearInterval(tm); tm=setInterval(tick,50); }catch(e){} },
+    stop(){ clearInterval(tm); tm=null; },
+    close(){ this.stop(); if(a) a.suspend(); },
+    mute(){ muted=!muted; store.set("lea-run-mute",muted?"1":"0"); if(out) out.gain.value=muted?0:.5; return muted; },
+    get muted(){ return muted; },
+    jump(n){ if(on()) tone("sine",n?520:330,now(),.13,.16,n?1040:660); },
+    duck(){ if(on()) tone("sine",300,now(),.1,.12,120); },
+    gift(m){ if(on()){ const f=hzm(84+deg(m-1)); tone("square",f,now(),.06,.06); tone("square",f*1.5,now()+.06,.09,.06); } },
+    combo(m){ if(on()) for(let k=0;k<3;k++) tone("triangle",hzm(72+deg(m+k*2)),now()+k*.06,.1,.14); },
+    hit(){ if(on()){ tone("sawtooth",220,now(),.3,.2,60,900); noise(now(),.15,.2,900); } },
+    box(){ if(on()){ tone("sine",400,now(),.25,.16,1600); tone("sine",1600,now()+.25,.25,.16,500); } },
+    smash(){ if(on()){ noise(now(),.2,.25,400); tone("square",110,now(),.15,.12,50); } },
+    win(){ if(on()) [0,2,4,7,4,7,9,11].forEach((n,k)=>tone("square",hzm(72+deg(n)),now()+k*.1,k===7?.6:.12,.08)); },
+    lose(){ if(on()) [58,57,56,55].forEach((m,k)=>tone("sawtooth",hzm(m),now()+k*.42,k===3?1.1:.4,.16,hzm(m-(k===3?3:.6)),700,k===3?6:0)); }
+  };
+})();
+
+// the game, full screen: carry presents from Rome to Paris, where Lea is waiting. Right half of the screen jumps (twice to go higher),
+// left half ducks. Every run hands you a few lives of some random kind. Things on the ground want jumping, bats want ducking.
+// Presents are worth more the longer you go without tripping (combo x1 to x5), and only what you deliver to Lea counts.
+// Question-mark boxes do something stupid and things fly past for no reason at all
 (function(){
   const cv=$("cv"), c=cv.getContext("2d"), W=340, PX=96, INK="#141414", TOTAL=1100, K=.1, GOD=location.hash==="#test";
   const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -527,19 +580,20 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
   function icon(n,x,y,s,rot){ c.save(); c.translate(x,y); if(rot) c.rotate(rot); c.scale(s/40,s/40); c.translate(-20,-20); c.lineWidth=Math.min(4.5,3*40/s); c.strokeStyle=INK;
     for(const [f,dd] of IC[n]){ const p=P2[dd]||(P2[dd]=new Path2D(dd)); if(f){ c.fillStyle=f; c.fill(p); } c.stroke(p); }
     c.fillStyle=INK; for(const [ex,ey] of (EYES[n]||[])){ c.beginPath(); c.arc(ex,ey,1.9,0,7); c.fill(); } c.restore(); c.lineWidth=3; }
-  const LIVES=[["MOKA POTS","MOKA POT","moka"],["SOCKS","SOCK","sock"],["MUSHROOMS","MUSHROOM","mush"],["CUPS OF TEA","CUP OF TEA","tea"],["LITTLE FEET","LITTLE FOOT","foot"],["PIZZA SLICES","PIZZA SLICE","pizza"],["CATS","CAT","cat"],["ACUPUNCTURE NEEDLES","NEEDLE","needle"],["TINY KEYBOARDS","TINY KEYBOARD","key"]];
+  const LIVES=[["MOKA POTS","MOKA POT","moka"],["SOCKS","SOCK","sock"],["MUSHROOMS","MUSHROOM","mush"],["CUPS OF TEA","CUP OF TEA","tea"],["LITTLE FEET","LITTLE FOOT","foot"],["PIZZA SLICES","PIZZA SLICE","pizza"],["CATS","CAT","cat"],["NEEDLES","NEEDLE","needle"],["TINY KEYBOARDS","TINY KEYBOARD","key"]];
   const ZONES=[[0,"ITALY","#ffe0a8","#e9b872","MIND THE PIZZA"],[380,"THE ALPS","#d6efff","#ffffff","MIND THE COWS"],[720,"FRANCE","#d9ccff","#a6ec74","MIND THE BAGUETTES"]];
   const WILD=["cat","mush","needle","tea","moka"];
   const OUCH={0:["PIZZA!","MARGHERITA!","TOO HOT"],1:["MOO","SORRY, COW","MILK!"],2:["BAGUETTE!","PARDON","OH LÀ LÀ"],cat:["MIAO","MEOW?","BAD CAT"],mush:["FUNGO!","PORCINO!","SPORES"],needle:["ACUPUNCTURE!","MY CHI","VERY RELAXING"],tea:["TEA TIME","TOO MUCH TEA","EARL GREY!"],moka:["ESPRESSO!","COFFEE BREAK","GURGLE"]};
   const SIGNS=["HI LEA","PÌGU","EAT MORE PIZZA","NAPOLI WAS NICE","YOGA AT 7","FEET.","I AM A BAT","MUSIC FOR AIRPORTS","WASH YOUR SOCKS","GO GO GO","MUSHROOMS ARE WATCHING","LEA SAYS HURRY"];
-  const LEASAYS=["YOU'RE LATE","DID YOU BRING PIZZA?","NICE KEYBOARD","WHY ARE YOU SWEATING","PÌGU!","FINALLY","YOU RAN? THERE WAS A PLANE","IS THAT A COW?"];
+  const TIERS=[[0,["YOU BROUGHT NOTHING. CLASSIC","EMPTY HANDS. BOLD MOVE","YOU RAN? THERE WAS A PLANE"]],[300,["IS THIS A SOCK? THANKS","A FEW THINGS. CUTE","DID YOU DROP THE REST?"]],[700,["OK, I'M IMPRESSED","YOU CARRIED ALL THIS?","NICE KEYBOARD, TOO"]],[1200,["BEST DELIVERY EVER","PÌGU OF THE YEAR","I'M KEEPING THE COW"]]];
+  const GIFTS=["pizza","tea","mush","sock","key","moka","foot","cat"];
   const LOST=["LEA IS STILL WAITING","A COW IS LAUGHING AT YOU","THE PIZZA WON THIS TIME","HAVE YOU TRIED JUMPING","THE BAT SAW EVERYTHING","TAKE THE PLANE NEXT TIME"];
   const BOX=[["moon","LOW GRAVITY","THE MOON IS VERY CLOSE TODAY"],["tiny","TINY MODE","YOU DRANK THE WRONG TEA"],["giant","GIANT MODE","TOO MUCH PIZZA. NOTHING CAN STOP YOU"],["disco","DISCO","NOBODY ASKED FOR THIS"],["none","IT WAS EMPTY","CLASSIC"],["feet","FOOT RAIN","FORECAST: TOES"],["life","FREE STUFF","SOMEBODY LEFT THIS HERE"]];
-  let LH=600, G=420, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-time",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, boost=0, pops=[], banner=null, zone=-1, trips=0,
-      kind=LIVES[0], lives=3, fx="", fxT=0, fly=[], nextFly=2, rain=[], gone=[], leaSay="", lostSay="", shake=0;
-  const showBest=()=>{ $("best").textContent = best ? "best "+best.toFixed(1)+" s" : "new"; }; showBest();
+  let LH=600, G=420, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-score",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, boost=0, pops=[], banner=null, zone=-1, trips=0,
+      kind=LIVES[0], lives=3, fx="", fxT=0, fly=[], nextFly=2, rain=[], gone=[], leaSay="", lostSay="", shake=0, duck=false, duckId=null, score=0, mult=1, streak=0, gifts=0, endT=0, bonus=[0,0], newBest=false;
+  const showBest=()=>{ $("best").textContent = best ? "best "+best : "new"; }; showBest();
   function reset(){ t=0; d=0; scroll=0; py=0; vy=0; jumps=0; spin=0; obs=[]; nextObs=1.1; stun=0; boost=0; pops=[]; banner=null; zone=-1; trips=0;
-    kind=pick(LIVES); lives=GOD?99:3+Math.floor(Math.random()*3); fx=""; fxT=0; fly=[]; nextFly=1.5; rain=[]; gone=[]; leaSay=pick(LEASAYS); lostSay=pick(LOST); shake=0; }
+    kind=pick(LIVES); lives=GOD?99:3+Math.floor(Math.random()*3); fx=""; fxT=0; fly=[]; nextFly=1.5; rain=[]; gone=[]; leaSay=""; lostSay=pick(LOST); shake=0; duck=false; duckId=null; score=0; mult=1; streak=0; gifts=0; bonus=[0,0]; newBest=false; }
   function size(){ const w=cv.clientWidth||340, h=cv.clientHeight||600, r=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*r); cv.height=Math.round(h*r); LH=h*W/w; G=LH-Math.max(110,LH*.24); }
   const line=(a,b,x,y)=>{ c.beginPath(); c.moveTo(a,b); c.lineTo(x,y); c.stroke(); };
   const dot=(x,y,r)=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); };
@@ -549,9 +603,9 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
     c.beginPath(); if(c.roundRect) c.roundRect(x,y-24,w,24,9); else c.rect(x,y-24,w,24); c.fill(); c.stroke(); c.beginPath(); c.moveTo(tx-5,y-1); c.lineTo(tx,y+8); c.lineTo(tx+5,y-1); c.fill(); c.stroke();
     c.fillRect(tx-4,y-3,8,3); c.fillStyle=INK; c.textAlign="left"; c.fillText(txt,x+8,y-7); c.lineWidth=3; }
   function heart(x,y,s){ c.beginPath(); c.moveTo(x,y+s*.9); c.bezierCurveTo(x-s*1.5,y-s*.2,x-s*.7,y-s*1.2,x,y-s*.35); c.bezierCurveTo(x+s*.7,y-s*1.2,x+s*1.5,y-s*.2,x,y+s*.9); c.closePath(); c.fillStyle="#ff5a48"; c.fill(); c.stroke(); }
-  const scl=()=> fx==="tiny" ? .55 : fx==="giant" ? 1.7 : 1;
+  const scl=()=> fx==="tiny" ? .55 : fx==="giant" ? 1.7 : 1, low=()=> duck && py<=2;
   function guy(x,y,ph){
-    const s=Math.sin(ph)*7, air=py>2, k=scl(); c.save(); c.translate(x,y); c.scale(k,k); c.translate(-x,-y); c.translate(x,y-20); c.rotate(spin); c.translate(-x,-(y-20)); c.lineWidth=3; c.strokeStyle=INK;
+    const s=Math.sin(ph)*7, air=py>2, k=scl(); c.save(); c.translate(x,y); c.scale(k,k); if(low()) c.scale(1.2,.5); c.translate(-x,-y); c.translate(x,y-20); c.rotate(spin); c.translate(-x,-(y-20)); c.lineWidth=3; c.strokeStyle=INK;
     line(x,y-12,x-(air?7:s),y-(air?3:0)); line(x,y-12,x+(air?7:s),y-(air?3:0)); line(x,y-26,x,y-12); line(x,y-22,x+10,y-(air?34:28));
     c.save(); c.translate(x-9,y-17); c.rotate(-.42); c.fillStyle="#ffd92e"; c.fillRect(-10,-3,20,7); c.strokeRect(-10,-3,20,7); c.restore();
     c.beginPath(); c.arc(x,y-34,8,0,7); c.fillStyle="#fff"; c.fill(); c.stroke();
@@ -578,12 +632,13 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
     c.fillStyle="#fff"; c.beginPath(); c.ellipse(x+5,y-22,6,7,0,0,7); c.fill(); c.stroke(); c.fillStyle=INK; dot(x+3,y-24,1.3); dot(x+7,y-24,1.3); c.fillStyle="#ff9ec4"; c.beginPath(); c.ellipse(x+5,y-18,3.4,2.2,0,0,7); c.fill(); c.lineWidth=1.6; c.stroke(); c.lineWidth=3; line(x+1,y-29,x-1,y-32); line(x+9,y-29,x+11,y-32); }
   function thing(o){
     const x=o.x, y=G-(o.y||0), bob=Math.sin(t*5+o.id)*3; c.lineWidth=3; c.strokeStyle=INK;
-    if(o.k===9) heart(x+11,y-11+bob,9);
+    if(o.k===9) icon(o.g,x+11,y-11+bob*.6,22,Math.sin(t*4+o.id)*.2);
     else if(o.k===8){ c.beginPath(); c.arc(x+13,y-13+bob,15,0,7); c.fillStyle="#fff"; c.fill(); c.stroke(); icon(kind[2],x+13,y-13+bob,20); }
     else if(o.k===10) icon("box",x+13,y-13+bob,28,Math.sin(t*3+o.id)*.15);
     else if(o.k===0){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+11,y-26); c.lineTo(x+22,y); c.closePath(); c.fillStyle="#ffd92e"; c.fill(); c.stroke(); c.fillStyle="#ff5a48"; dot(x+8,y-7,2.2); dot(x+13,y-13,2.2); dot(x+11,y-4,2.2); }
     else if(o.k===1) cow(x,y);
     else if(o.k===2){ c.beginPath(); if(c.roundRect) c.roundRect(x,y-11,34,11,5.5); else c.rect(x,y-11,34,11); c.fillStyle="#f2c078"; c.fill(); c.stroke(); line(x+8,y-9,x+11,y-3); line(x+16,y-9,x+19,y-3); line(x+24,y-9,x+27,y-3); }
+    else if(o.k==="bat") icon("bat",x+o.w/2,y-o.h/2+bob,o.h+18,Math.sin(t*16)*.2);
     else icon(o.k,x+o.w/2,y-o.h/2,o.h+4);
   }
   function prop(z,x){
@@ -612,68 +667,92 @@ setInterval(popThing, 1300); setTimeout(popThing, 500);
     c.fillStyle=Z[3]; c.fillRect(-6,G,W+12,LH-G+6); c.lineWidth=3; c.strokeStyle=INK; line(-6,G,W+6,G);
     const go=scroll%46; c.lineWidth=2; for(let x=-go;x<W+40;x+=46){ line(x,G+14,x+12,G+14); line(x+22,G+34,x+30,G+34); line(x+6,G+58,x+16,G+58); } c.lineWidth=3;
     obs.forEach(thing); for(const r of rain) icon("foot",r.x,r.y,16,r.r); for(const g of gone) icon(kind[2],g.x,g.y,20,g.r);
-    if(leaX<W+30){ lea(leaX, t*9); if(mode==="win" || leaX<W-40) bubble(leaSay, leaX+6, G-58); }
+    if(leaX<W+30){ lea(leaX, t*9); if(mode==="win" && leaSay) bubble(leaSay, leaX+6, G-58); }
     guy(PX, G-py, mode==="run" ? t*(boost>0?24:16) : 0);
     if(mode==="win") heart(PX+15, G-100-Math.sin(t*4)*3, 11);
     for(const p of pops){ c.globalAlpha=Math.max(0,1-p.a); fat(p.s,p.x,p.y-p.a*46,18,p.c,"center"); c.globalAlpha=1; }
     c.setTransform(k,0,0,k,0,0);
     const top=14+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0);
-    fat(Math.ceil(left)+" KM TO LEA",14,top+30,30,"#fff"); small(t.toFixed(1)+" s"+(best?"   BEST "+best.toFixed(1)+" s":""),16,top+50);
+    fat(Math.ceil(left)+" KM TO LEA",14,top+29,24,"#fff"); small("FOR LEA: "+score+" PTS    COMBO x"+mult+(best?"    BEST "+best:""),16,top+50);
     const bx=18, bw=W-36, by=top+68, m=bx+bw*Math.min(1,d/TOTAL);                       // the road so far: Italy, the Alps, France, Lea
     ZONES.forEach((q,n)=>{ const a=bx+bw*q[0]/TOTAL, b=bx+bw*(n<2?ZONES[n+1][0]:TOTAL)/TOTAL; c.fillStyle=q[3]; c.fillRect(a,by-5,b-a,10); });
     c.lineWidth=2.5; c.strokeStyle=INK; c.strokeRect(bx,by-5,bw,10); heart(bx+bw,by,7); c.fillStyle="#ffd92e"; c.beginPath(); c.arc(m,by,7,0,7); c.fill(); c.stroke();
     const show=Math.min(lives,7); for(let n=0;n<show;n++) icon(kind[2],28+n*25,by+27,22,Math.sin(t*3+n)*.12);        // the lives, whatever they are today
     small((lives>7?"+"+(lives-7)+"  ":"")+(lives===1?"LAST "+kind[1]:kind[0]),22+show*25,by+32,13);
     if(fx && fx!=="none"){ small(BOX.find(b=>b[0]===fx)[1]+" "+Math.ceil(fxT),W-18,top+50,15,"right"); }
+    if(mode==="run" || mode==="ready"){ const gy=G+(LH-G)*.62; c.globalAlpha=.5; c.setLineDash([6,8]); c.lineWidth=2; line(W/2,G+12,W/2,LH-8); c.setLineDash([]); fat("DUCK",W/4,gy,22,low()?"#ffd92e":"#fff","center"); fat("JUMP",W*3/4,gy,22,"#fff","center"); c.globalAlpha=1; }
     if(banner){ c.globalAlpha=Math.min(1,banner[1]*2); const y=Math.max(top+160,G-190); fat(banner[0],W/2,y,30,"#ffd92e","center"); small(banner[2],W/2,y+22,16,"center"); c.globalAlpha=1; }
-    if(mode!=="run"){ const y=Math.max(top+116,G-250); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(24,y,292,132,18); else c.rect(24,y,292,132); c.fill(); c.stroke();
+    if(mode!=="run"){ const y=Math.max(top+116,G-270); c.fillStyle="#fff"; c.strokeStyle=INK; c.lineWidth=3.5; c.beginPath(); if(c.roundRect) c.roundRect(20,y,300,154,18); else c.rect(20,y,300,154); c.fill(); c.stroke();
       if(mode==="win"){ const days=Math.max(0,Math.floor((LEA-Date.now())/864e5));
-        fat("YOU GOT TO LEA!",170,y+36,28,"#ff9ec4","center"); small(t.toFixed(1)+" SECONDS, "+(trips?trips+(trips===1?" TRIP":" TRIPS"):"NOT A SINGLE TRIP")+(best && t<=best?". NEW BEST":""),170,y+62,17,"center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" TO GO",170,y+84,17,"center"); small("TAP TO RUN AGAIN",170,y+112,15,"center"); }
-      else if(mode==="over"){ fat("OUT OF "+kind[0],170,y+36,kind[0].length>12?20:26,"#ff5a48","center"); small("LEA WAS ONLY "+Math.ceil(left)+" KM AWAY",170,y+62,17,"center"); small(lostSay,170,y+84,17,"center"); small("TAP TO RUN AGAIN",170,y+112,15,"center"); }
-      else { fat("RUN TO LEA",170,y+38,30,"#ffd92e","center"); small("TAP TO JUMP, TAP TWICE TO JUMP HIGHER",170,y+62,15,"center"); small("TODAY YOUR LIVES ARE "+lives+" "+kind[0],170,y+86,17,"center"); small("DON'T ASK WHY. OPEN THE ? BOXES",170,y+110,15,"center"); } }
+        fat(score+" POINTS"+(newBest?", NEW BEST":""),170,y+36,newBest?24:28,"#ff9ec4","center"); small(gifts+(gifts===1?" PRESENT":" PRESENTS")+" DELIVERED, "+(trips?trips+(trips===1?" TRIP":" TRIPS"):"NOT ONE TRIP"),170,y+62,16,"center");
+        small("+"+bonus[0]+" FOR BEING QUICK, +"+bonus[1]+" FOR SPARE "+kind[0],170,y+82,kind[0].length>12?12.5:14,"center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" TO GO",170,y+106,17,"center"); small("TAP TO RUN AGAIN",170,y+134,15,"center"); }
+      else if(mode==="over"){ fat("OUT OF "+kind[0],170,y+36,kind[0].length>12?20:26,"#ff5a48","center"); small("LEA WAS ONLY "+Math.ceil(left)+" KM AWAY",170,y+62,17,"center"); small("YOUR "+score+" POINTS FELL IN A DITCH",170,y+84,16,"center"); small(lostSay,170,y+106,16,"center"); small("TAP TO RUN AGAIN",170,y+134,15,"center"); }
+      else { fat("PRESENTS FOR LEA",170,y+36,27,"#ffd92e","center"); small("RIGHT SIDE JUMPS (TWICE = HIGHER), LEFT SIDE DUCKS",170,y+60,13,"center"); small("GRAB PRESENTS. NO TRIPPING = COMBO = MORE POINTS",170,y+80,13,"center"); small("ONLY WHAT REACHES LEA COUNTS",170,y+100,13,"center"); small("TODAY YOUR LIVES ARE "+lives+" "+kind[0]+". DON'T ASK",170,y+128,kind[0].length>12?13:15,"center"); } }
   }
   function pop(s,x,y,col){ pops.push({s:s,x:x,y:y,a:0,c:col||"#fff"}); }
   function setFx(b){ fx=b[0]; fxT=fx==="none"?0:5.5; banner=[b[1],2.4,b[2]]; if(fx==="feet"){ for(let n=0;n<26;n++) rain.push({x:rnd(0,W),y:rnd(-300,-10),v:rnd(120,220),r:rnd(-1,1)}); fx=""; }
     if(fx==="life"){ lives++; fx=""; pop("+1 "+kind[1],PX+34,G-py-56,"#a6ec74"); } if(fx==="none") fx=""; }
   function frame(now){
-    const dt=Math.min(.04,(now-last)/1000||0); last=now;
+    const dt=Math.min(.04,(now-last)/1000||0); last=now; endT+=dt;
     if(mode==="run"){
-      t+=dt; stun=Math.max(0,stun-dt); boost=Math.max(0,boost-dt); shake=Math.max(0,shake-dt); if(fx){ fxT-=dt; if(fxT<=0) fx=""; }
-      const v = stun>0 ? 70 : boost>0 ? 330 : 215+d*.05, sc=scl(); scroll+=v*dt; d+=v*dt*K;
-      vy-=(fx==="moon"?520:1350)*dt; py+=vy*dt; if(py<=0){ py=0; vy=0; jumps=0; spin=0; } else if(jumps===2) spin+=dt*13;
-      let zn=0; ZONES.forEach((Z,k)=>{ if(d>=Z[0]) zn=k; }); if(zn!==zone){ zone=zn; banner=[ZONES[zn][1],2.4,ZONES[zn][4]]; blip(); }
+      t+=dt; stun=Math.max(0,stun-dt); shake=Math.max(0,shake-dt); if(fx){ fxT-=dt; if(fxT<=0) fx=""; }
+      const v = stun>0 ? 70 : 205+d*.07+mult*5, sc=scl(); scroll+=v*dt; d+=v*dt*K;
+      vy-=(fx==="moon"?520:1350)*(duck&&py>0?2.6:1)*dt; py+=vy*dt; if(py<=0){ py=0; vy=0; jumps=0; spin=0; } else if(jumps===2) spin+=dt*13;
+      let zn=0; ZONES.forEach((Z,k)=>{ if(d>=Z[0]) zn=k; }); if(zn!==zone){ zone=zn; banner=[ZONES[zn][1],2.4,ZONES[zn][4]]; }
       if(banner){ banner[1]-=dt; if(banner[1]<=0) banner=null; }
-      nextObs-=dt*(v/215); if(nextObs<=0 && TOTAL-d>55){ const r=Math.random(); let o;
-        if(r<.16) o={k:9,y:58,w:22,h:22}; else if(r<.27) o={k:10,y:rnd(50,70),w:26,h:26}; else if(r<.33) o={k:8,y:62,w:26,h:26};
-        else if(r<.56){ const n=pick(WILD); o={k:n,y:0,w:n==="needle"?12:24,h:n==="needle"?36:24}; }
-        else o={k:zone,y:0,w:[22,34,34][zone],h:zone===2?11:22};
-        o.x=W+12; o.id=Math.random()*9; obs.push(o); nextObs=rnd(.95,1.6); }
-      nextFly-=dt; if(nextFly<=0){ nextFly=rnd(3,6); const n=pick(["bat","bat","ufo","cow","stomp"]), l=Math.random()<.5;
-        fly.push(n==="stomp" ? {n:n,a:0} : {n:n,x:l?-40:W+40,v:(l?1:-1)*rnd(70,130),y:rnd(G-250,G-120),s:n==="bat"||Math.random()<.4?pick(SIGNS):""}); }
-      for(const f of fly){ if(f.n==="stomp"){ const b=f.a; f.a+=dt*.9; if(b<.5 && f.a>=.5){ shake=.25; ripSound(); } } else f.x+=f.v*dt; }
+      nextObs-=dt*(v/215); if(nextObs<=0 && TOTAL-d>60){ const r=Math.random(), X=W+12, add=o=>{ o.id=Math.random()*9; obs.push(o); };
+        const ground=(x)=>{ if(Math.random()<.3){ const n=pick(WILD); add({x:x,k:n,y:0,w:n==="needle"?12:24,h:n==="needle"?36:24}); } else add({x:x,k:zone,y:0,w:[22,34,34][zone],h:zone===2?11:22}); };
+        const gift=(x,y)=>add({x:x,k:9,g:pick(GIFTS),y:y,w:22,h:22}), bat=x=>add({x:x,k:"bat",y:27,w:30,h:16});
+        nextObs=rnd(1.05,1.6);
+        if(r<.08) add({x:X,k:10,y:rnd(50,70),w:26,h:26});
+        else if(r<.12) add({x:X,k:8,y:62,w:26,h:26});
+        else if(r<.30) ground(X);
+        else if(r<.46){ ground(X); gift(X+2,Math.random()<.5?62:104); }                       // a present right above the thing in the way
+        else if(r<.62){ bat(X); if(Math.random()<.7) gift(X+4,1); }                          // duck under the bat, the present is down there too
+        else if(r<.74){ gift(X,44); gift(X+34,80); gift(X+68,44); }                           // an arc of presents
+        else if(r<.86){ ground(X); gift(X+78,2); ground(X+150); nextObs+=.7; }                // two in a row with a present in the gap
+        else if(r<.94){ bat(X); ground(X+130); gift(X+132,64); nextObs+=.6; }                 // duck, then jump
+        else { gift(X,104); gift(X+30,104); gift(X+60,104); bat(X+26); }                      // presents up high above a bat: two jumps
+      }
+      nextFly-=dt; if(nextFly<=0){ nextFly=rnd(3,6); const n=pick(["ufo","ufo","cow","stomp"]), l=Math.random()<.5;
+        fly.push(n==="stomp" ? {n:n,a:0} : {n:n,x:l?-40:W+40,v:(l?1:-1)*rnd(70,130),y:rnd(G-260,G-170),s:pick(SIGNS)}); }
+      for(const f of fly){ if(f.n==="stomp"){ const b=f.a; f.a+=dt*.9; if(b<.5 && f.a>=.5){ shake=.25; GM.smash(); } } else f.x+=f.v*dt; }
       fly=fly.filter(f=>f.n==="stomp" ? f.a<1 : f.x>-220 && f.x<W+220);
       for(const r of rain){ r.y+=r.v*dt; r.r+=dt*3; } rain=rain.filter(r=>r.y<LH+20);
       for(const g of gone){ g.x+=g.vx*dt; g.y+=g.vy*dt; g.vy+=900*dt; g.r+=dt*9; } gone=gone.filter(g=>g.y<LH+30);
-      for(const o of obs){ o.x-=v*dt; if(o.hit || o.x>PX+8*sc || o.x+o.w<PX-8*sc) continue;
-        const lo=o.y||0, hi=lo+o.h;                                   // my feet are at py, my head at py+40 (times my size today)
-        if(py<hi-3 && py+40*sc>lo+3){ o.hit=true;
-          if(o.k===9){ boost=1.6; pop("ZOOM",PX+30,G-py-50,"#ff9ec4"); blip(); setTimeout(blip,90); }
-          else if(o.k===8){ lives++; pop("+1 "+kind[1],PX+34,G-py-56,"#a6ec74"); blip(); setTimeout(blip,90); }
-          else if(o.k===10){ setFx(pick(BOX)); blip(); setTimeout(blip,70); setTimeout(blip,140); }
-          else if(fx==="giant"){ o.smash=true; gone.push({x:o.x,y:G-20,vx:260,vy:-420,r:0}); pop("SMASH",PX+30,G-70,"#ffd92e"); ripSound(); }
-          else { stun=.55; boost=0; trips++; lives--; shake=.18; gone.push({x:PX,y:G-py-40,vx:-90,vy:-380,r:0}); pop(pick(OUCH[o.k]),PX+26,G-py-52,"#ff5a48"); pop("-1 "+kind[1],PX-10,G-py-80,"#fff"); ripSound(); } } }
-      obs=obs.filter(o=>o.x>-50 && !(o.hit && (o.k===9||o.k===8||o.k===10||o.smash))); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
-      if(lives<=0){ mode="over"; fx=""; }
-      else if(d>=TOTAL){ d=TOTAL; mode="win"; py=0; vy=0; spin=0; stun=0; fx=""; t=Math.round(t*10)/10; blip(); setTimeout(blip,120); setTimeout(blip,240);
-        if(!GOD && (!best || t<best)){ best=t; store.set("lea-run-time",best); showBest(); } }
+      const tall=(low()?19:40)*sc;                                    // my feet are at py, my head at py+tall
+      for(const o of obs){ o.x-=v*dt*(o.k==="bat"?1.15:1); if(o.hit) continue;
+        const thingInWay=o.k!==9 && o.k!==8 && o.k!==10;
+        if(o.x+o.w<PX-8*sc){ if(thingInWay && !o.done){ o.done=true; streak++; if(streak%3===0 && mult<5){ mult++; pop("COMBO x"+mult,PX+40,G-110,"#ffd92e"); GM.combo(mult); } } continue; }
+        if(o.x>PX+8*sc) continue;
+        const lo=o.y||0, hi=lo+o.h;
+        if(py<hi-3 && py+tall>lo+3){ o.hit=true;
+          if(o.k===9){ gifts++; score+=10*mult; pop("+"+10*mult,PX+26,G-py-50,"#ff9ec4"); GM.gift(mult); }
+          else if(o.k===8){ lives++; pop("+1 "+kind[1],PX+34,G-py-56,"#a6ec74"); GM.box(); }
+          else if(o.k===10){ setFx(pick(BOX)); GM.box(); }
+          else if(fx==="giant"){ o.smash=true; score+=5*mult; gone.push({x:o.x,y:G-20,vx:260,vy:-420,r:0}); pop("SMASH +"+5*mult,PX+30,G-70,"#ffd92e"); GM.smash(); }
+          else { stun=.55; trips++; lives--; shake=.18; streak=0; if(mult>1) pop("COMBO GONE",PX+40,G-112,"#fff"); mult=1; gone.push({x:PX,y:G-py-40,vx:-90,vy:-380,r:0}); pop(pick(OUCH[o.k]||["BAT!","EEK","I AM A BAT"]),PX+26,G-py-52,"#ff5a48"); pop("-1 "+kind[1],PX-10,G-py-80,"#fff"); GM.hit(); } } }
+      obs=obs.filter(o=>o.x>-60 && !(o.hit && (o.k===9||o.k===8||o.k===10||o.smash))); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
+      if(lives<=0){ mode="over"; fx=""; endT=0; duck=false; GM.stop(); GM.lose(); }
+      else if(d>=TOTAL){ d=TOTAL; mode="win"; endT=0; py=0; vy=0; spin=0; stun=0; fx=""; duck=false; t=Math.round(t*10)/10; GM.stop(); GM.win();
+        bonus=[Math.max(0,Math.round((70-t)*8)), Math.min(lives,9)*40]; score+=bonus[0]+bonus[1]; for(const [m,ls] of TIERS) if(score>=m) leaSay=pick(ls);
+        if(!GOD && score>best){ best=score; newBest=true; store.set("lea-run-score",best); showBest(); } }
     } else { pops=[]; shake=0; }
     draw(); if(!$("game").hidden) raf=requestAnimationFrame(frame);
   }
-  function tap(e){ if(e) e.preventDefault(); if(mode!=="run"){ if(mode!=="ready") reset(); mode="run"; } else if(jumps<2 && stun<=0){ vy = (jumps ? 400 : 465)*(fx==="moon"?.72:1); jumps++; if(py<=0) py=.01; blip(); } }
-  cv.addEventListener("pointerdown",tap);
-  function open(){ $("game").hidden=false; mode="ready"; reset(); zone=0; size(); last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+  const state=()=>({zone:Math.max(0,zone),fx:fx,mult:mult,stun:stun>0});
+  function down(e){ e.preventDefault();
+    if(mode!=="run"){ if(mode!=="ready" && endT<.7) return; if(mode!=="ready") reset(); mode="run"; GM.start(state); return; }
+    const r=cv.getBoundingClientRect();
+    if(e.clientX-r.left < r.width/2){ duck=true; duckId=e.pointerId; GM.duck(); }
+    else if(jumps<2 && stun<=0){ vy=(jumps ? 400 : 465)*(fx==="moon"?.72:1); if(py<=0) py=.01; GM.jump(jumps); jumps++; } }
+  function up(e){ if(e.pointerId===duckId){ duck=false; duckId=null; } }
+  cv.addEventListener("pointerdown",down); cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
+  const paintM=()=>{ $("gameM").textContent = GM.muted ? "♪ off" : "♪ on"; }; paintM();
+  $("gameM").addEventListener("click",()=>{ GM.mute(); paintM(); });
+  function open(){ $("game").hidden=false; mode="ready"; reset(); zone=0; size(); try{ if(timer && ac) ac.suspend(); }catch(e){} GM.start(state); last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
   $("play").addEventListener("click",open); addEventListener("resize",()=>{ if(!$("game").hidden) size(); });
-  $("gameX").addEventListener("click",()=>{ $("game").hidden=true; cancelAnimationFrame(raf); });
+  $("gameX").addEventListener("click",()=>{ $("game").hidden=true; cancelAnimationFrame(raf); GM.close(); try{ if(timer && ac) ac.resume(); }catch(e){} });
 })();
 
 function fit(){

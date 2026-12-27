@@ -126,9 +126,26 @@ button:focus-visible,.stop:focus-visible,.who:focus-visible{outline:3px solid va
 <circle class="w" cx="20" cy="7" r="6.500"/><path class="e" d="M18 6v.1M22.500 6v.1"/><path class="t" d="M18 9c1.300 1.200 2.800 1.200 4 0"/>
 <path class="k" d="M1 23.500l13-6 2 4.300-13 6z"/><path class="t" d="M4 22.300l2 4.300M7 21l2 4.300M10 19.600l2 4.300"/></g></g>
   </svg>
+<button class="mile" id="mile" hidden></button>
+<button class="onmap" id="gift" hidden></button>
+<button class="onmap" id="mail" aria-label="Write a note and send it as a link"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M4 11h32v20H4z"/><path fill="none" d="M4 11l16 12 16-12"/><path fill="#ff5a48" d="M27 4a4 4 0 0 1 7 0c2 3-3 6-3.500 7C30 10 25 7 27 4z"/></svg></button>
+<button class="slipnote" id="slip" hidden></button>
 </div></div>
 
 <style>
+.onmap{position:absolute;z-index:4;width:44px;height:44px;margin:-22px 0 0 -22px;animation:wob 2.4s ease-in-out infinite alternate}
+.onmap svg{width:100%;height:100%;overflow:visible}.onmap svg *{stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.onmap[hidden],.mile[hidden],.slipnote[hidden]{display:none}
+#gift{left:41%;top:85%}#gift.open{animation:none;width:36px;height:36px;opacity:.9}
+#mail{left:91%;top:57%;width:38px;height:38px;animation-delay:-1.2s}
+@keyframes wob{from{transform:rotate(-7deg) scale(1)}to{transform:rotate(7deg) scale(1.08)}}
+.mile{position:absolute;z-index:4;left:53%;top:89%;transform:rotate(-5deg);background:var(--pink);border:3px solid var(--ink);border-radius:8px 12px 7px 13px/12px 7px 13px 8px;font-family:var(--big);font-size:19px;line-height:1;padding:3px 10px 5px;max-width:46%;text-align:left}
+.cf{position:absolute;z-index:5;top:-4%;width:8px;height:12px;border:1.5px solid var(--ink);pointer-events:none;animation:cf 2.4s linear forwards}
+@keyframes cf{to{transform:translate(var(--dx),620px) rotate(var(--rot));opacity:.9}}
+.slipnote{position:absolute;z-index:6;left:8%;right:8%;top:38%;transform:rotate(-2deg);background:#fffbe0;border:3px solid var(--ink);border-radius:6px 10px 7px 11px/10px 6px 11px 7px;padding:8px 12px 9px;display:flex;flex-direction:column;gap:3px;text-align:left;font-size:20px;line-height:1.05;box-shadow:4px 5px 0 var(--ink)}
+.slipnote small{font-size:13px;opacity:.75}
+.wx circle{stroke:var(--ink);stroke-width:2.200}.wx path{stroke:var(--ink);stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}.wx path:not([fill]){fill:none}
+.wx text{font-family:var(--hand);font-size:8.500px;fill:var(--ink);stroke:none}
 .play{transform:rotate(.9deg);flex:none;display:flex;align-items:center;gap:10px;background:var(--sun);border:3px solid var(--ink);border-radius:9px 12px 8px 13px/12px 8px 13px 9px;padding:3px 12px 4px;text-align:left}
 .play:active{transform:translate(1px,2px)}
 .play svg{flex:none;width:40px;height:31px;overflow:visible}
@@ -171,7 +188,7 @@ body.tiny .out #outTitle{display:none}
     <button class="cell" data-u="minutes"><span class="tiny">minutes</span><span class="val">&nbsp;</span></button>
     <button class="cell" data-u="hours"><span class="tiny">hours</span><span class="val">&nbsp;</span></button>
     <button class="cell" data-u="days"><span class="tiny">days</span><span class="val">&nbsp;</span></button>
-    <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what"><span id="sillyName">silly units</span> until Lea</span></button>
+    <button class="cell wide" data-u="silly"><span class="val">&nbsp;</span><span class="what"><span id="sillyName">silly units</span> <span id="uw">until Lea</span></span></button>
   </div>
   <div class="out" aria-live="polite"><span id="outTitle">tap a number to copy it</span><output id="outText"></output><button class="getapp" id="getapp" hidden>save as app</button></div>
 </section>
@@ -194,7 +211,8 @@ body.tiny .out #outTitle{display:none}
 #cv{display:block;width:100%;height:100%;touch-action:none}
 #gameM{position:absolute;right:calc(96px + env(safe-area-inset-right));top:calc(11px + env(safe-area-inset-top));z-index:2;font-size:17px;background:var(--lilac,#b9a6ff);transform:rotate(-3deg)}
 #five{position:absolute;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%) rotate(-2deg);z-index:2;font-family:var(--big);font-size:27px;padding:10px 22px 12px;background:var(--pink,#ff9ec4);white-space:nowrap}
-#five[hidden],#gameX[hidden],#endRow[hidden]{display:none}
+#five[hidden],#gameX[hidden],#endRow[hidden],#nightB[hidden]{display:none}
+#nightB{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%) rotate(-2deg);z-index:2;font-size:19px;background:#2b3a8c;color:#fff;white-space:nowrap}
 #endRow{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;gap:8px;padding:0 10px}
 #endRow .btn{font-size:17px;background:#fff;white-space:nowrap}
 #endRow #share{background:var(--sun)}
@@ -218,6 +236,7 @@ body.tiny .out #outTitle{display:none}
   <canvas id="cv" width="680" height="1200" role="img" aria-label="Running game. Tap to jump, tap again in the air for a second jump"></canvas>
   <button class="btn" id="gameM" aria-label="Game music on or off">♪ on</button>
   <button class="btn" id="gameX">close ✕</button>
+  <button class="btn" id="nightB" hidden aria-pressed="false">night run: off</button>
   <button class="btn" id="five" hidden>Five more minutes</button>
   <div id="endRow" hidden><button class="btn" id="share">Send this to someone</button><button class="btn" id="again">Again</button><button class="btn" id="leave">Exit</button></div>
 </div>
@@ -232,7 +251,8 @@ var ac=null;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const num = (n,dec=0) => n.toLocaleString("en-GB",{minimumFractionDigits:dec,maximumFractionDigits:dec});
-const left = () => Math.max(0, LEA - Date.now())/1000;
+const left = () => Math.abs(LEA - Date.now())/1000;      // until we meet; after that, how long since
+const met = () => Date.now()>=LEA;
 const rnd = (a,b) => a+Math.random()*(b-a);
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} } };
 
@@ -281,9 +301,13 @@ function tick(){
   $("dl").textContent = dd===1 ? "day" : "days";
   $("hms").textContent = Math.floor(r%86400/3600)+" h "+two(Math.floor(r%3600/60))+" min "+two(r%60)+" s";
   const p = Math.min(1, Math.max(0,(now-START)/(LEA-START)));
-  $("pct").textContent = num(p*100,1)+"% done";
+  $("pct").textContent = now>=LEA ? "counting up now" : num(p*100,1)+"% done";
+  // the line under the count. On the day itself it follows the trip, step by step
+  const dayStart=Date.UTC(2027,0,7,23), mins=n=>Math.max(1,Math.ceil(n/60000));
   let line="until I see Lea again";
-  if(now>=LEA) line="I am with Lea. Phone down."; else if(now>=LANDING) line="landed. only the ride to Lea is left"; else if(now>=TAKEOFF) line="in the air to Paris";
+  if(now>=LEA) line="with Lea. Phone down"; else if(now>=LANDING) line="Orly! "+mins(LEA-now)+" min to Lea"; else if(now>=TAKEOFF) line="in the air. "+Math.round((now-TAKEOFF)/(LANDING-TAKEOFF)*100)+"% of the flight";
+  else if(now>=TAKEOFF-40*60000) line="boarding. Seat belt, deep breath"; else if(now>=dayStart+6*3600000) line="Fiumicino. Gate, coffee, panic"; else if(now>=dayStart) line="it is today. Sleep, if you can";
+  $("uw").textContent = now>=LEA ? "with Lea" : "until Lea";
   $("line").textContent = line;
   document.querySelectorAll(".cell").forEach(b=>{ b.querySelector(".val").textContent = value(b.dataset.u)[0]; });
   $("sillyName").textContent = SILLY[iSilly][1];
@@ -318,7 +342,7 @@ function flyOff(el){
 document.querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{
   if(b.classList.contains("torn")) return;
   const [n,name] = value(b.dataset.u);
-  copyText(left()<=0 ? "Zero. I am with Lea" : n+" "+name+" until Lea");
+  copyText(n+" "+name+(met()?" with Lea":" until Lea"));
   flyOff(b);
   if(!calm){ b.classList.add("torn"); setTimeout(()=>{ b.classList.remove("torn"); b.classList.add("regrow"); setTimeout(()=>b.classList.remove("regrow"),350); }, 600); }
   if(b.dataset.u==="silly") setTimeout(()=>{ nextSilly(); tick(); sillyAt=Date.now(); }, 600);
@@ -468,14 +492,6 @@ $("note").addEventListener("click",()=>{ copyText(noteText); flyOff($("note")); 
 const STOPS = ["Stop 1, the sea, more or less. Wave at one fish. It will not wave back.","Stop 2, the Alps, roughly. Yodel once, quietly, into the window.","Stop 3, somewhere over cheese. Nobody knows which cheese."];
 document.querySelectorAll(".stop").forEach(g=>{ const k=+g.dataset.i, go=()=>showNote([["",STOPS[k]],["small","tap it to copy"]], STOPS[k]); g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); });
 
-// where we are today: me in Isernia, Lea in Normandy. The thought dots run from the balloon down to my head
-(function(){
-  const m=[[281.9,202.6],[257.1,196.5],[102.1,53.8]][0], h=[[74.3,48.1],[52.0,248.0],[122.1,53.8]][0];
-  $("meg").setAttribute("transform","translate("+m[0]+" "+m[1]+")"); $("leag").setAttribute("transform","translate("+h[0]+" "+h[1]+")");
-  const bx=Math.max(122,Math.min(324,m[0]-14)), by=13, hx=m[0]+2, hy=m[1]-44;
-  [...$("think").children].forEach((c,k)=>{ const t=.12+k*.25; c.setAttribute("cx",(bx+(hx-bx)*t).toFixed(1)); c.setAttribute("cy",(by+(hy-by)*t).toFixed(1)); });
-})();
-
 // silly things keep turning up on the map, from the left, from the right and out of the sea. Tap one and it spins away
 const POPS = [
   '<path fill="#ffb347" d="M6 20c6-9 18-9 24 0-6 9-18 9-24 0zM30 20l8-7v14z"/><path d="M13 18v.1" style="stroke-width:3.6"/>',
@@ -502,6 +518,101 @@ function popThing(){
   m.appendChild(b);
 }
 setInterval(popThing, 1300); setTimeout(popThing, 500);
+
+// where we are, by the calendar (Rome time). Me: Isernia, then Rome from 27 December, then the flight, then Paris.
+// Lea: Normandy, Paris on the 29th, Tenerife from the 30th, back in Paris on 4 January. During the flight I ride along the dashed route
+const MEP=[[281.9,202.6],[257.1,196.5],[102.1,53.8]], LEP=[[74.3,48.1],[52.0,248.0],[122.1,53.8]], rome=(mo,d,h)=>Date.UTC(mo===11?2026:2027,mo,d,h-1);
+const PLAN_ME=[[rome(11,27,12),1]], PLAN_LEA=[[rome(11,29,12),2],[rome(11,30,12),1],[rome(0,4,12),2]];
+const PLACES_ME=[["Isernia",41.6,14.23],["Rome",41.9,12.5],["Paris",48.86,2.35]], PLACES_LEA=[["Normandy",49.15,-0.3],["Tenerife",28.3,-16.5],["Paris",48.86,2.35]];
+const whereIdx=(plan,now)=>{ let k=0; for(const [at,i] of plan) if(now>=at) k=i; return k; };
+let meAt=0, leaAt=0;
+function placeUs(){
+  const now=Date.now(); let m; meAt=now>=LANDING?2:whereIdx(PLAN_ME,now); leaAt=whereIdx(PLAN_LEA,now);
+  if(now>=TAKEOFF && now<LANDING){ const t=(now-TAKEOFF)/(LANDING-TAKEOFF), a=MEP[1], b=[MEP[2][0]+10,MEP[2][1]], f=[a[0]-128,a[1]-150]; m=[(1-t)*(1-t)*a[0]+2*t*(1-t)*f[0]+t*t*b[0], (1-t)*(1-t)*a[1]+2*t*(1-t)*f[1]+t*t*b[1]-10]; }
+  else m=MEP[meAt];
+  const h=LEP[leaAt], key=m[0].toFixed(1)+","+m[1].toFixed(1)+","+leaAt; if(placeUs.k===key) return; placeUs.k=key;
+  $("meg").setAttribute("transform","translate("+m[0].toFixed(1)+" "+m[1].toFixed(1)+")"); $("leag").setAttribute("transform","translate("+h[0]+" "+h[1]+")");
+  const bx=Math.max(122,Math.min(324,m[0]-14)), by=13, hx=m[0]+2, hy=m[1]-44;
+  [...$("think").children].forEach((c,k)=>{ const t=.12+k*.25; c.setAttribute("cx",(bx+(hx-bx)*t).toFixed(1)); c.setAttribute("cy",(by+(hy-by)*t).toFixed(1)); });
+  placeWx();
+}
+
+// the weather where each of us is, as a small badge beside our heads. Asked from Open-Meteo, kept for when there is no signal
+const SVGNS="http://www.w3.org/2000/svg";
+const WXD={ sun:'<circle cx="0" cy="0" r="5" fill="#ffd92e"/><path d="M0-8v-2M0 8v2M-8 0h-2M8 0h2M-5.700-5.700l-1.400-1.400M5.700-5.700l1.400-1.400M-5.700 5.700l-1.400 1.400M5.700 5.700l1.400 1.400"/>',
+  cloud:'<path fill="#fff" d="M-7 4c-4 0-4-6 0-6 0-5 7-6 9-2 5-1 6 6 2 8z"/>',
+  rain:'<path fill="#fff" d="M-7 1c-4 0-4-6 0-6 0-5 7-6 9-2 5-1 6 6 2 8z"/><path style="stroke:#2f9fe0" d="M-5 4l-1.500 4M0 4l-1.500 4M5 4l-1.500 4"/>',
+  snow:'<path fill="#fff" d="M-7 1c-4 0-4-6 0-6 0-5 7-6 9-2 5-1 6 6 2 8z"/><path style="stroke-width:2.600" d="M-5 6v.1M0 8v.1M5 6v.1"/>',
+  storm:'<path fill="#cfd9e6" d="M-7 1c-4 0-4-6 0-6 0-5 7-6 9-2 5-1 6 6 2 8z"/><path fill="#ffd92e" d="M1 2l-4 5h3l-1 4 4-6H0z"/>' };
+const wxKind=c=> c<=1?"sun": c<=48?"cloud": (c>=71&&c<=77)||c===85||c===86?"snow": c>=95?"storm":"rain";
+let wx=null; try{ wx=JSON.parse(store.get("lea-wx","null")); }catch(e){}
+function placeWx(){
+  [["wxMe",PLACES_ME[meAt],MEP[meAt],20,-30],["wxLea",PLACES_LEA[leaAt],LEP[leaAt],-22,-34]].forEach(([id,pl,p,dx,dy])=>{
+    let g=$(id); if(!g){ g=document.createElementNS(SVGNS,"g"); g.id=id; g.setAttribute("class","wx"); $("meg").parentNode.appendChild(g); }
+    const w=wx && wx[pl[0]]; const flying=id==="wxMe" && Date.now()>=TAKEOFF && Date.now()<LANDING;
+    if(!w || flying || Date.now()>=LEA || (id==="wxMe" && meAt===2 && leaAt===2) || Date.now()-w.at>6*3600e3){ g.innerHTML=""; return; }
+    g.setAttribute("transform","translate("+(p[0]+dx)+" "+(p[1]+dy)+")");
+    g.innerHTML='<title>'+pl[0]+': '+w.t+' degrees</title><circle r="12.500" fill="#fff"/><g transform="translate(0 -2.500) scale(.8)">'+WXD[w.k]+'</g><text y="10" text-anchor="middle">'+w.t+'°</text>';
+  });
+}
+function loadWx(){
+  const need=[PLACES_ME[meAt],PLACES_LEA[leaAt]].filter(p=>!(wx && wx[p[0]] && Date.now()-wx[p[0]].at<45*60e3)); if(!need.length || !navigator.onLine) return;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+need.map(p=>p[1]).join(",")+"&longitude="+need.map(p=>p[2]).join(",")+"&current=temperature_2m,weather_code")
+    .then(r=>r.ok?r.json():Promise.reject()).then(j=>{ const a=Array.isArray(j)?j:[j]; wx=wx||{};
+      a.forEach((o,k)=>{ const cur=o && o.current; if(cur && typeof cur.temperature_2m==="number") wx[need[k][0]]={at:Date.now(),t:Math.round(cur.temperature_2m),k:wxKind(+cur.weather_code)}; });
+      store.set("lea-wx",JSON.stringify(wx)); placeWx(); }).catch(()=>{});
+}
+placeUs(); loadWx(); setInterval(()=>{ placeUs(); loadWx(); }, 60000);
+
+// milestones: for a day after the count drops under one of these, a ribbon on the map and a shower of confetti
+const MILES=[[10*86400,"under 10 days!"],[7*86400,"one week left!"],[100*3600,"under 100 hours!"],[3*86400,"three days!"],[86400,"less than a day!"],[3600,"one hour. breathe"]];
+let mileShown="";
+function confetti(){
+  if(calm) return; const m=$("map"), cols=["#ffd92e","#ff9ec4","#b9a6ff","#a6ec74","#ff5a48","#fff"];
+  for(let k=0;k<46;k++){ const c=document.createElement("i"); c.className="cf"; c.style.cssText="left:"+rnd(0,100).toFixed(1)+"%;background:"+cols[k%cols.length]+";--dx:"+rnd(-40,40).toFixed(0)+"px;--rot:"+rnd(200,900).toFixed(0)+"deg;animation-duration:"+rnd(1.6,3.2).toFixed(2)+"s;animation-delay:"+rnd(0,.7).toFixed(2)+"s"; c.addEventListener("animationend",()=>c.remove()); m.appendChild(c); }
+}
+function milestone(){
+  const now=Date.now(); let on="";
+  if(now<LEA) for(const [s,txt] of MILES){ const cross=LEA-s*1000; if(now>=cross && now<Math.min(LEA,cross+86400e3)) on=txt; }
+  else if(now<LEA+86400e3) on="together!";
+  const el=$("mile"); if(on!==mileShown){ mileShown=on; el.hidden=!on; if(on){ ink(el,on); confetti(); blip(); setTimeout(blip,120); } }
+}
+$("mile").addEventListener("click",confetti);
+
+// one surprise a day until the day we meet: a present on the map, to open once a day
+const DAY0=new Date(2026,11,27).getTime();
+const GIFTS=[[0,"A fish swam all night to tell you: one day less."],[1,"This whale is carrying your patience. It is heavy."],[2,"The UFO checked. Lea is still on this planet."],[3,"A cow learned to fly. It is still slower than your plane."],
+  [4,"Emergency pizza. Open in case of missing her."],[5,"The cat says it does not care. The cat is lying."],[6,"A jellyfish. No reason. Happy waiting."],[7,"One mushroom, grown overnight, just for today."],
+  [8,"A tiny foot. One step closer."],[9,"Tea. Sit down. The counter works without you."],[11,"A practice baguette. Paris is coming."],[2,"The UFO is back. It wants to see how this ends."],[10,"Today. Go."]];
+const dayIdx=()=>{ const d=new Date(); return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()-DAY0)/86400000); };
+const GIFTBOX='<path fill="#ff9ec4" d="M5 16h30v20H5z"/><path fill="#ffd92e" d="M3 10h34v7H3zM17 10h6v26h-6z"/><path fill="none" d="M20 10c-3-8-13-6-8-1 2 2 5 1 8 1zM20 10c3-8 13-6 8-1-2 2-5 1-8 1z"/>';
+function paintGift(){
+  const i=dayIdx(), b=$("gift"); if(i<0 || i>=GIFTS.length){ b.hidden=true; return; }
+  const open=store.get("lea-gift","")===String(i); b.hidden=false; b.classList.toggle("open",open);
+  b.setAttribute("aria-label", open ? "Today's surprise, opened. Tap to read it again" : "Today's surprise. Tap to open it");
+  b.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true">'+(open?POPS[GIFTS[i][0]]:GIFTBOX)+'</svg>';
+}
+$("gift").addEventListener("click",()=>{ const i=dayIdx(); if(i<0 || i>=GIFTS.length) return; const first=store.get("lea-gift","")!==String(i);
+  store.set("lea-gift",i); paintGift(); if(first) confetti(); const left2=GIFTS.length-1-i;
+  showNote([["small","surprise of the day"],["",GIFTS[i][1]],["small",left2?left2+(left2===1?" more surprise":" more surprises")+" to come":"that was the last one"]], GIFTS[i][1]); });
+
+// notes and times travel in a link, since this app has no server: I write, I send the link, the other phone opens it
+const SITE="https://francescocoia365-sys.github.io/lea/";
+(function(){
+  let h=""; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(e){}
+  const m=/^note=([\s\S]{1,200})$/.exec(h), b=/^beat=(\d{1,3}(?:\.\d)?)$/.exec(h);
+  if(m) store.set("lea-note-in",m[1].slice(0,140)); if(b) store.set("lea-run-rival",b[1]);
+  if(m||b){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+})();
+function paintMail(){ const t=store.get("lea-note-in",""), s=$("slip"); s.hidden=!t; if(t){ s.textContent=""; const a=document.createElement("small"); a.textContent="a note for you"; const p=document.createElement("span"); p.textContent=t; const z=document.createElement("small"); z.textContent="tap to put it away"; s.append(a,p,z); } }
+$("slip").addEventListener("click",()=>{ flyOff($("slip")); try{ localStorage.removeItem("lea-note-in"); }catch(e){} paintMail(); });
+$("mail").addEventListener("click",()=>{
+  let t=null; try{ t=prompt("Write a note. It travels as a link and lands on the other map (140 letters)",""); }catch(e){}
+  if(t===null){ return; } t=String(t).trim().slice(0,140); if(!t) return;
+  const url=SITE+"#note="+encodeURIComponent(t);
+  if(navigator.share) navigator.share({text:"I left you a note on the map",url:url}).catch(()=>{}); else { copyText(url); ink($("outTitle"),"link copied. send it"); }
+});
+paintGift(); paintMail(); milestone(); setInterval(()=>{ milestone(); paintGift(); }, 20000);
 
 // save as app: only offered on an iPhone or iPad in Safari, and never once it already runs as an app
 (function(){
@@ -637,10 +748,10 @@ const GM=(function(){
   const SIGNS=["中国老太太","清洁阿姨","WE WANT TO GO TO ICELAND","YOGA AT 7","CERAMICS WORKSHOP THIS WAY","YOU ARE TOO SLOW","BORING","I'M YELLING"];
   const LEASAYS=["YOU'RE LATE","DID YOU BRING SOUP?","NICE HAT","WHY ARE YOU SWEATING","FINALLY","YOU RAN? THERE WAS A PLANE"];
   let LH=600, GS=420, G=280, mode="ready", raf=0, last=0, t=0, d=0, scroll=0, best=+store.get("lea-run-km",0), bestT=+store.get("lea-run-time",0), py=0, vy=0, jumps=0, spin=0, obs=[], nextObs=1, stun=0, pops=[], banner=null, zone=-1, trips=0,
-      kind=LIVES[0], lives=3, lives0=3, fly=[], nextFly=2, gone=[], leaSay="", lostSay="", shake=0, mult=1, endT=0, newBest=false, inv=0, shield=false, slow=0, fast=0, fxName="", lastOb=null, eggs={}, hug=0, hearts=[], n108=0, frozen=0, bump=0;
+      kind=LIVES[0], lives=3, lives0=3, fly=[], nextFly=2, gone=[], leaSay="", lostSay="", shake=0, mult=1, endT=0, newBest=false, inv=0, shield=false, slow=0, fast=0, fxName="", lastOb=null, eggs={}, hug=0, hearts=[], n108=0, frozen=0, bump=0, night=false, rival=0, bestN=+store.get("lea-run-night-time",0);
   const showBest=()=>{ $("best").textContent = bestT ? "best "+bestT.toFixed(1)+" s" : best ? "best "+best+" km" : "new"; }; showBest();
   function reset(){ t=0; d=0; scroll=0; py=0; vy=0; jumps=0; spin=0; obs=[]; nextObs=1.3; stun=0; pops=[]; banner=null; zone=-1; trips=0; mult=1; newBest=false;
-    kind=pick(LIVES); lives=lives0=GOD?99:3+Math.floor(Math.random()*3); fly=[]; nextFly=1.5; gone=[]; leaSay=pick(LEASAYS); lostSay=""; shake=0; inv=0; shield=false; slow=0; fast=0; fxName=""; lastOb=null; eggs={}; hug=0; hearts=[]; n108=0; frozen=0; bump=0;
+    rival=+store.get("lea-run-rival",0)||0; kind=pick(LIVES); lives=lives0=GOD?99:night?3:3+Math.floor(Math.random()*3); fly=[]; nextFly=1.5; gone=[]; leaSay=pick(LEASAYS); lostSay=""; shake=0; inv=0; shield=false; slow=0; fast=0; fxName=""; lastOb=null; eggs={}; hug=0; hearts=[]; n108=0; frozen=0; bump=0;
     $("five").hidden=true; $("endRow").hidden=true; }
   function size(){ const w=cv.clientWidth||340, h=cv.clientHeight||600, r=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*r); cv.height=Math.round(h*r); LH=h*HW/w; GS=LH-Math.max(110,LH*.24); G=GS/ZM; }
   const line=(a,b,x,y)=>{ c.beginPath(); c.moveTo(a,b); c.lineTo(x,y); c.stroke(); };
@@ -753,7 +864,7 @@ const GM=(function(){
     if(shake>0) c.translate(rnd(-4,4),rnd(-4,4));
     c.strokeStyle=INK; c.lineWidth=2.5; c.fillStyle="#fff"; for(let n=0;n<3;n++){ const cx=((n*110+60-scroll*.12)%(W+90)+W+90)%(W+90)-45, cy=G-175+n*30; c.beginPath(); c.ellipse(cx,cy,26,9,0,0,7); c.fill(); c.stroke(); }
     fly.forEach(flyer);
-    if(z===0){ const sx=W-46, sy=G-150; c.fillStyle="#ffd92e"; c.beginPath(); c.arc(sx,sy,15,0,7); c.fill(); c.stroke(); for(let a=0;a<8;a++){ const r=a*Math.PI/4+t*.3; line(sx+Math.cos(r)*20,sy+Math.sin(r)*20,sx+Math.cos(r)*25,sy+Math.sin(r)*25); } }
+    if(z===0 && !night){ const sx=W-46, sy=G-150; c.fillStyle="#ffd92e"; c.beginPath(); c.arc(sx,sy,15,0,7); c.fill(); c.stroke(); for(let a=0;a<8;a++){ const r=a*Math.PI/4+t*.3; line(sx+Math.cos(r)*20,sy+Math.sin(r)*20,sx+Math.cos(r)*25,sy+Math.sin(r)*25); } }
     if(d<150){ c.globalAlpha=Math.min(1,(150-d)/40); c.fillStyle="#3aa7dd"; c.fillRect(-6,G-16,W+12,16); line(-6,G-16,W+6,G-16); c.lineWidth=1.8; for(let x=-((scroll*.2)%30);x<W+30;x+=30){ c.beginPath(); c.arc(x,G-9,4,Math.PI*1.1,Math.PI*1.9); c.stroke(); } c.globalAlpha=1; c.lineWidth=2.5; }      // the sea at Naples
     const off=(scroll*.45)%SP, n0=Math.floor(scroll*.45/SP); for(let i=-1;i<4;i++){ const x=i*SP-off+30; if(x<leaX-70) prop(n0+i,x); }
     if(leaX<W+80) tower(leaX+34);
@@ -765,6 +876,7 @@ const GM=(function(){
     else { if(mode!=="over") suitcase(PX-27,G-py+2-Math.abs(Math.sin(t*16))*2,.15,.55); guy(PX, G-py, mode==="run" ? t*(fast>0?26:16) : 0); }
     for(const p of pops){ c.globalAlpha=Math.max(0,1-p.a); fat(p.s,p.x,p.y-p.a*40,15,p.c,"center"); c.globalAlpha=1; }
     c.setTransform(k,0,0,k,0,0);
+    if(night){ c.fillStyle="rgba(10,16,80,.4)"; c.fillRect(0,0,HW,LH); c.fillStyle="#fff"; for(let n=0;n<26;n++) dot((n*97+13)%HW,(n*53+31)%Math.max(60,GS-150),n%3?1.2:2); c.fillStyle="#fff7c2"; c.strokeStyle=INK; c.lineWidth=2.5; c.beginPath(); c.arc(HW-46,GS-250,16,0,7); c.fill(); c.stroke(); }
     const top=14+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0);
     fat(win?"DISTANCE REMAINING: 0 KM":Math.ceil(left)+" KM TO LEA",14,top+54,win?23:30,"#fff");
     const bx=18, bw=HW-36, by=top+76, m=bx+bw*Math.min(1,d/TOTAL);                       // the road so far: Italy, the Alps, France, Lea
@@ -777,11 +889,12 @@ const GM=(function(){
     if(win){ const y=top+104; c.lineWidth=3.5; box(20,y,300,150,18,"#fff");
       fat("CUTIE SUCCESSFULLY REACHED.",170,y+34,20,"#ff9ec4","center"); small("YOU CAN STOP RUNNING NOW.",170,y+60,19,"center");
       small(hug ? "HUG SO FAR: "+hug+" MINUTES. NOT ENOUGH" : "IT TOOK "+t.toFixed(1)+" SECONDS"+(newBest?". NEW BEST":""),170,y+86,16,"center");
-      small("ACHIEVEMENT UNLOCKED",170,y+114,13,"center"); small("MET THE PARENTS BEFORE LEARNING FRENCH",170,y+132,13.5,"center"); }
+      if(rival){ small(t<rival ? "YOU BEAT THE "+rival.toFixed(1)+" s YOU WERE SENT" : "THE "+rival.toFixed(1)+" s YOU WERE SENT STILL WINS",170,y+114,14,"center"); small(night?"AND THIS WAS THE NIGHT RUN":"SEND YOURS BACK",170,y+132,13.5,"center"); }
+      else { small(night?"NIGHT RUN DONE. ACHIEVEMENT UNLOCKED":"ACHIEVEMENT UNLOCKED",170,y+114,13,"center"); small("MET THE PARENTS BEFORE LEARNING FRENCH",170,y+132,13.5,"center"); } }
     else if(mode!=="run"){ const y=Math.max(top+150,GS-330); c.lineWidth=3.5; box(20,y,300,150,18,"#fff");
       if(mode==="over"){ fat("OUT OF "+kind[0],170,y+38,kind[0].length>12?23:30,"#ff5a48","center"); const two=lostSay.length>30, cut=two?lostSay.lastIndexOf(" ",30):0;
         small(two?lostSay.slice(0,cut):lostSay,170,y+66,18,"center"); if(two) small(lostSay.slice(cut+1),170,y+86,18,"center"); small("YOU MADE IT "+Math.floor(d)+" KM"+(newBest?". NEW BEST":""),170,y+118,17,"center"); }
-      else { fat("RUN TO LEA",170,y+42,36,"#ffd92e","center"); small("TAP TO JUMP",170,y+72,22,"center"); small("TAP TWICE TO JUMP HIGHER",170,y+96,18,"center"); small("YOUR LIVES TODAY: "+lives+" "+kind[0],170,y+128,kind[0].length>12?15:17,"center"); } }
+      else { fat("RUN TO LEA",170,y+42,36,"#ffd92e","center"); small("TAP TO JUMP",170,y+72,22,"center"); small(night ? "NIGHT RUN: FASTER, 3 LIVES" : rival ? "TIME TO BEAT: "+rival.toFixed(1)+" s" : "TAP TWICE TO JUMP HIGHER",170,y+96,18,"center"); small("YOUR LIVES TODAY: "+lives+" "+kind[0],170,y+128,kind[0].length>12?15:17,"center"); } }
   }
   function pop(s,x,y,col){ pops.push({s:s,x:x,y:y,a:0,c:col||"#fff"}); }
   function say(a,b,sec){ banner=[a,sec||2.6,b||""]; }
@@ -794,7 +907,7 @@ const GM=(function(){
     if(mode==="run" && frozen>0){ frozen-=dt; if(frozen<=0){ frozen=0; banner=null; } }
     else if(mode==="run"){
       t+=dt; stun=Math.max(0,stun-dt); shake=Math.max(0,shake-dt); bump=Math.max(0,bump-dt*2.2); inv=Math.max(0,inv-dt); slow=Math.max(0,slow-dt); fast=Math.max(0,fast-dt);
-      const v = stun>0 ? 50 : (150+d*.065)*(slow>0?.55:fast>0?1.6:1); scroll+=v*dt; d+=v*dt*K;
+      const v = stun>0 ? 50 : (150+d*.065)*(slow>0?.55:fast>0?1.6:1)*(night?1.25:1); scroll+=v*dt; d+=v*dt*K;
       vy-=1350*dt; py+=vy*dt; if(py<=0){ py=0; vy=0; jumps=0; spin=0; } else if(jumps===2) spin+=dt*13;
       let zn=0; ZONES.forEach((Z,k)=>{ if(d>=Z[0]) zn=k; }); if(zn!==zone){ zone=zn; if(zn) say(ZONES[zn][1],ZONES[zn][4]); }
       if(banner){ banner[1]-=dt; if(banner[1]<=0) banner=null; }
@@ -822,32 +935,34 @@ const GM=(function(){
       obs=obs.filter(o=>o.x>-70 && !(o.hit && (o.k==="pu" || o.smash))); pops.forEach(p=>p.a+=dt*1.3); pops=pops.filter(p=>p.a<1);
       if(lives<=0){ mode="over"; endT=0; $("endRow").hidden=false; lostSay = lastOb && Math.random()<.65 ? lastOb.end : pick(ENDS); GM.stop(); GM.lose(); if(!GOD && Math.floor(d)>best){ best=Math.floor(d); newBest=!bestT; store.set("lea-run-km",best); showBest(); } }
       else if(d>=TOTAL){ d=TOTAL; mode="win"; endT=0; py=0; vy=0; spin=0; stun=0; inv=0; shield=false; obs=[]; fly=[]; t=Math.round(t*10)/10; GM.stop(); GM.win(); $("five").hidden=false; $("endRow").hidden=false;
-        if(!GOD && (!bestT || t<bestT)){ bestT=t; newBest=true; store.set("lea-run-time",bestT); showBest(); } }
+        if(GOD){} else if(night){ if(!bestN || t<bestN){ bestN=t; newBest=true; store.set("lea-run-night-time",bestN); } } else if(!bestT || t<bestT){ bestT=t; newBest=true; store.set("lea-run-time",bestT); showBest(); } }
     } else if(mode==="win"){ t+=dt; pops=[]; shake=0; for(const h of hearts){ h.y-=h.v*dt; h.x+=Math.sin(t*3+h.s)*10*dt; } hearts=hearts.filter(h=>h.y>-20); if(Math.random()<dt*1.2) hearts.push({x:PX+24+rnd(-14,14),y:G-50,v:rnd(18,34),s:rnd(4,7)}); }
     else { pops=[]; shake=0; }
     draw(); if(!$("game").hidden) raf=requestAnimationFrame(frame);
   }
   const state=()=>({freeze:frozen>0,zone:Math.max(0,zone),fx:slow>0?"moon":fast>0?"tiny":"",mult:mult,stun:stun>0});
-  function quit(){ $("game").hidden=true; $("five").hidden=true; $("endRow").hidden=true; cancelAnimationFrame(raf); GM.close(); try{ if(timer && ac) ac.resume(); }catch(e){} }
+  function quit(){ $("game").hidden=true; $("nightB").hidden=true; $("five").hidden=true; $("endRow").hidden=true; cancelAnimationFrame(raf); GM.close(); try{ if(timer && ac) ac.resume(); }catch(e){} }
   function down(e){ e.preventDefault();
     if(mode==="win") return;
-    if(mode!=="run"){ if(mode!=="ready") return; mode="run"; GM.start(state); return; }
+    if(mode!=="run"){ if(mode!=="ready") return; mode="run"; $("nightB").hidden=true; GM.start(state); return; }
     if(frozen>0) return;
     if(jumps<2 && stun<=0){ vy=(jumps ? 400 : 465); if(py<=0) py=.01; GM.jump(jumps); jumps++; bump=1; } }
   cv.addEventListener("pointerdown",down);
   $("five").addEventListener("click",()=>{ hug+=5; GM.gift(1+hug/5%5); for(let n=0;n<6;n++) hearts.push({x:PX+24+rnd(-22,22),y:G-40-rnd(0,20),v:rnd(22,50),s:rnd(4,9)}); });
   const paintM=()=>{ $("gameM").textContent = GM.muted ? "♪ off" : "♪ on"; }; paintM();
   $("gameM").addEventListener("click",()=>{ GM.mute(); paintM(); });
-  function open(){ $("game").hidden=false; mode="ready"; reset(); zone=0; size(); try{ if(timer && ac) ac.suspend(); }catch(e){} GM.start(state); last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+  const paintN=()=>{ $("nightB").textContent = night ? "night run: on" : "night run: off"; $("nightB").setAttribute("aria-pressed",night); };
+  $("nightB").addEventListener("click",()=>{ night=!night; paintN(); reset(); });
+  function open(){ $("game").hidden=false; mode="ready"; $("nightB").hidden=!(bestT>0 || GOD); paintN(); reset(); zone=0; size(); try{ if(timer && ac) ac.suspend(); }catch(e){} GM.start(state); last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
   $("play").addEventListener("click",open); addEventListener("resize",()=>{ if(!$("game").hidden) size(); });
   $("gameX").addEventListener("click",quit); $("leave").addEventListener("click",quit);
-  $("again").addEventListener("click",()=>{ reset(); mode="run"; GM.start(state); });
+  $("again").addEventListener("click",()=>{ reset(); mode="run"; $("nightB").hidden=true; GM.start(state); });
   // a picture of how it went, with the name of the game on it, handed to the share sheet (WhatsApp and friends) or saved if there is no share sheet
   $("share").addEventListener("click",()=>{
     draw(); const k=cv.width/HW; c.setTransform(k,0,0,k,0,0); c.lineWidth=3; c.strokeStyle=INK; c.fillStyle="#ffd92e"; c.fillRect(-4,LH-96,HW+8,100); line(-4,LH-96,HW+4,LH-96);
     const days=Math.max(0,Math.floor((LEA-Date.now())/864e5));
     fat("SUPER LEA TURBO",HW/2,LH-66,24,"#fff","center"); fat("COUNTDOWN DELUXE 3000",HW/2,LH-41,19,"#fff","center"); small("IN REAL LIFE: "+days+(days===1?" DAY":" DAYS")+" UNTIL I SEE YOU",HW/2,LH-14,17,"center");
-    const text = mode==="win" ? "I ran from Naples to Paris in "+t.toFixed(1)+" seconds"+(hug?" and hugged you for "+hug+" minutes":"")+". In real life: "+days+" days to go." : "I ran out of "+kind[0].toLowerCase()+" "+Math.ceil(TOTAL-d)+" km from you. "+lostSay+" In real life: "+days+" days to go.";
+    const text = mode==="win" ? "I ran from Naples to Paris in "+t.toFixed(1)+" seconds"+(hug?" and hugged you for "+hug+" minutes":"")+". In real life: "+days+" days to go. Beat my time: "+SITE+"#beat="+t.toFixed(1) : "I ran out of "+kind[0].toLowerCase()+" "+Math.ceil(TOTAL-d)+" km from you. "+lostSay+" In real life: "+days+" days to go.";
     const b=$("share"), old=b.textContent, done=m=>{ b.textContent=m; setTimeout(()=>{ b.textContent=old; },1800); };
     cv.toBlob(blob=>{ if(!blob) return done("no picture, sorry");
       const f=new File([blob],"super-lea-turbo.png",{type:"image/png"});

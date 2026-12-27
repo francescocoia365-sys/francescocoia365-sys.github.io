@@ -868,8 +868,11 @@ const GM=(function(){
     if(d<150){ c.globalAlpha=Math.min(1,(150-d)/40); c.fillStyle="#3aa7dd"; c.fillRect(-6,G-16,W+12,16); line(-6,G-16,W+6,G-16); c.lineWidth=1.8; for(let x=-((scroll*.2)%30);x<W+30;x+=30){ c.beginPath(); c.arc(x,G-9,4,Math.PI*1.1,Math.PI*1.9); c.stroke(); } c.globalAlpha=1; c.lineWidth=2.5; }      // the sea at Naples
     const off=(scroll*.45)%SP, n0=Math.floor(scroll*.45/SP); for(let i=-1;i<4;i++){ const x=i*SP-off+30; if(x<leaX-70) prop(n0+i,x); }
     if(leaX<W+80) tower(leaX+34);
+    c.globalAlpha=.5; c.fillStyle=Z[2]; c.fillRect(-6,-6,W+12,G+6); c.globalAlpha=1;            // a veil of sky over the scenery, so what you must jump stands out
     c.fillStyle=Z[3]; c.fillRect(-6,G,W+12,LH/ZM-G+6); c.lineWidth=3; c.strokeStyle=INK; line(-6,G,W+6,G);
     const go=scroll%46; c.lineWidth=2; for(let x=-go;x<W+40;x+=46){ line(x,G+14,x+12,G+14); line(x+22,G+34,x+30,G+34); line(x+6,G+58,x+16,G+58); } c.lineWidth=3;
+    c.fillStyle="rgba(20,20,20,.22)"; for(const o of obs){ if(o.k==="pu" || o.hit && o.smash) continue; c.beginPath(); c.ellipse(o.x+o.w/2,G+4,o.w*.62,4,0,0,7); c.fill(); }      // shadows on the ground: under each thing, and under me
+    if(!win){ const sh=Math.max(.45,1-py/140); c.beginPath(); c.ellipse(PX,G+4,13*sh,4*sh,0,0,7); c.fill(); }
     obs.forEach(thing); for(const g of gone){ if(g.o){ c.save(); c.translate(g.x,g.y); c.rotate(g.r); c.translate(-g.x,-g.y); const ox=g.o.x, oy=g.o.y; g.o.x=g.x-g.o.w/2; g.o.y=G-g.y-g.o.h/2; thing(g.o); g.o.x=ox; g.o.y=oy; c.restore(); } else icon(kind[2],g.x,g.y,20,g.r); }
     if(leaX<W+30){ lea(leaX, t*9, win); if(win) bubble(leaSay, leaX+4, G-52); }
     if(win){ suitcase(PX-34,G,-1.2); guy(leaX-15, G, 0); for(const h of hearts) heart(h.x,h.y,h.s); }

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Routine skincare</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Routine skincare è una guida in italiano per la cura del viso di sera e di mattina, fatta come una piccola app a quattro schermate che scorrono di lato. Chiede se si fa la doccia e la barba, mette i prodotti in fila su una mensola nell'ordine d'uso e li guida uno per volta con un timer. Ha un piano di quindici giorni per l'acido azelaico, la scheda di ogni prodotto con il suo ruolo e una guida su temperature dell'acqua e rasatura. Aspetto da strumento, grigio chiaro o scuro con un solo accento arancione.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skincare">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EEEEEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<style>
+/* Uno strumento da banco appoggiato sul lavandino. Quattro porte che scorrono di lato, niente pagina lunga.
+   La firma è la mensola: una linea nera con i contenitori in fila nell'ordine d'uso. L'arancione compare una volta per schermata. */
+:root{--bg:#EEEEEB;--key:#FFFFFF;--ink:#111111;--ink2:#5C5C58;--ink3:#8E8E89;--line:#D6D6D1;--accent:#FF4F17;--on-accent:#111111;
+--font:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--key:#232323;--ink:#F2F2EE;--ink2:#A6A6A1;--ink3:#73736F;--line:#343432;--accent:#FF5A24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151515;--key:#232323;--ink:#F2F2EE;--ink2:#A6A6A1;--ink3:#73736F;--line:#343432;--accent:#FF5A24;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--font);-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+h1,h2,h3,p{margin:0;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.s13{font-size:13px;line-height:1.35}.c2{color:var(--ink2)}.c3{color:var(--ink3)}.num{font-variant-numeric:tabular-nums}
+.t34{font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
+.t28{font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.t20{font-size:20px;line-height:1.3}
+.draw{display:block;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="c-pump" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="12" width="4" height="9" fill="var(--k)"/><path d="M11 8h27a2 2 0 0 1 2 2v3H24v-2H11z" fill="var(--k)"/><rect x="23" y="20" width="14" height="7" rx="1.5" fill="var(--k)"/><rect x="13" y="27" width="34" height="52" rx="6" fill="var(--c)"/><rect x="18" y="40" width="24" height="24" rx="2" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-airless" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"><rect x="21" y="8" width="18" height="20" rx="3" fill="var(--k)"/><rect x="20" y="28" width="20" height="51" rx="3" fill="var(--c)"/><rect x="20.8" y="46" width="18.4" height="14" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-tube" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8h32l-4 58H18z" fill="var(--c)"/><path d="M14.4 13h31.2"/><rect x="18" y="66" width="24" height="13" rx="2" fill="var(--k)"/><rect x="21" y="28" width="18" height="20" rx="1.5" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-tube-s" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M19 26h22l-3 41H22z" fill="var(--c)"/><path d="M19.3 30h21.4"/><rect x="22" y="67" width="16" height="12" rx="2" fill="var(--k)"/><rect x="24" y="40" width="12" height="14" rx="1.5" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-clear" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="23" y="6" width="14" height="12" rx="2" fill="var(--k)"/><path d="M22 18h16l7 9v46a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6V27z" fill="var(--c)"/><path d="M15.8 32h28.4" stroke-dasharray="2 3"/><rect x="20" y="42" width="20" height="22" rx="2" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-shampoo" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="19" y="6" width="22" height="13" rx="2" fill="var(--k)"/><rect x="18" y="19" width="24" height="60" rx="4" fill="var(--c)"/><rect x="18.8" y="36" width="22.4" height="22" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-can" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="26" y="6" width="8" height="7" rx="1.5" fill="var(--k)"/><path d="M18 27q0-14 12-14t12 14z" fill="var(--k)"/><rect x="18" y="27" width="24" height="52" rx="3" fill="var(--c)"/><rect x="18.8" y="42" width="22.4" height="16" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-lip" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M25 36l2-15 8-5 0 20z" fill="var(--k)"/><path d="M22 36h16l-2 34H24z" fill="var(--c)"/><rect x="24" y="70" width="12" height="9" rx="2" fill="var(--k)"/><rect x="25.5" y="44" width="9" height="12" rx="1" fill="var(--l)" stroke="none"/></g></symbol>
+    <symbol id="c-stick" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41V23l12-8v26z" fill="var(--c)"/><rect x="22" y="41" width="16" height="38" rx="2" fill="var(--k)"/><path d="M22 49h16"/></g></symbol>
+    <symbol id="c-razor" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22 39h16l-1 34a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" fill="var(--c)"/><rect x="26" y="31" width="8" height="8" fill="var(--k)"/><circle cx="20" cy="25" r="7.5" fill="var(--k)"/><circle cx="40" cy="25" r="7.5" fill="var(--k)"/><circle cx="30" cy="13" r="7.5" fill="var(--k)"/><circle cx="20" cy="25" r="2.5"/><circle cx="40" cy="25" r="2.5"/><circle cx="30" cy="13" r="2.5"/><circle cx="30" cy="53" r="3"/></g></symbol>
+    <symbol id="c-towel" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="41" width="40" height="38" rx="3" fill="var(--c)"/><path d="M10 51h40M10 55h40M10 69h40"/></g></symbol>
+    <symbol id="c-water" viewBox="0 0 60 80"><g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30C30 30 16 50 16 61a14 14 0 0 0 28 0C44 50 30 30 30 30z" fill="var(--c)"/><path d="M23 61a7 7 0 0 0 5 7"/></g></symbol>
+  </defs>
+</svg>
+
+<style>
+.app{height:100%;max-width:520px;margin:0 auto;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-top:env(safe-area-inset-top)}
+.doors{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.doors::-webkit-scrollbar,.door::-webkit-scrollbar,.shelf::-webkit-scrollbar{display:none}
+.door{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;scrollbar-width:none;overscroll-behavior-y:contain;padding:20px 20px 16px;display:flex;flex-direction:column;gap:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:0 12px env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:14px 0 14px;font-size:13px;font-weight:600;color:var(--ink3);position:relative}
+.tabs button[aria-current="page"]{color:var(--ink)}
+.tabs button[aria-current="page"]::before{content:"";position:absolute;left:28%;right:28%;top:-1px;height:2px;background:var(--ink)}
+.keys{display:flex;gap:4px}
+.key{min-height:40px;min-width:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--key);color:var(--ink2);box-shadow:0 1px 0 var(--line)}
+.key[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:none}
+.key:disabled{opacity:.35}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rows>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows>div>:first-child{font-size:13px;line-height:1.35;color:var(--ink2);padding-top:2px}
+.shelf{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -20px;padding:0 20px;flex:none}
+.it{flex:0 0 84px;border:0;background:none;padding:0 0 4px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.it .stand{height:88px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--ink)}
+.it .draw{width:54px;height:72px}
+.it .n{font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;margin-top:8px}
+.it .nm{font-size:13px;line-height:1.25;color:var(--ink2);margin-top:2px;padding:0 3px}
+.it .tg{font-size:13px;line-height:1.25;color:var(--ink3)}
+.it.opt .draw{opacity:.4}
+.it[aria-pressed="true"] .stand{border-bottom-color:var(--accent);border-bottom-width:4px}
+.it[aria-pressed="true"] .nm{color:var(--ink)}
+.shelf .rest{flex:1 0 20px;height:88px;border-bottom:2px solid var(--ink)}
+</style>
+
+<div class="app">
+<div class="doors" id="doors">
+
+<style>
+.q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);min-height:53px}
+.qs .q:last-of-type{border-bottom:1px solid var(--line)}
+.hint{padding-top:8px;min-height:44px}
+.hint.warn::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px}
+.grow{flex:1;min-height:0}
+.cta{flex:none;height:56px;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:20px;font-weight:600}
+.cta span{font-size:16px;font-weight:400}
+.cta:active{filter:brightness(.92)}
+</style>
+<section class="door" id="d-oggi" aria-labelledby="t-oggi">
+  <div class="head">
+    <p class="s13 c2" id="when"></p>
+    <div class="keys" role="group" aria-label="Momento della giornata">
+      <button type="button" class="key" id="mode-sera" aria-pressed="true">Sera</button>
+      <button type="button" class="key" id="mode-mattina" aria-pressed="false">Mattina</button>
+    </div>
+  </div>
+  <div>
+    <h1 class="t34" id="t-oggi">Stasera</h1>
+    <p class="c2" id="status" style="margin-top:4px"></p>
+  </div>
+  <div class="qs">
+    <div class="q"><span id="q-shower">Doccia</span><div class="keys" role="group" aria-labelledby="q-shower"><button type="button" class="key" data-shower="no">No</button><button type="button" class="key" data-shower="si">Sì</button></div></div>
+    <div class="q"><span id="q-shave">Barba</span><div class="keys" role="group" aria-labelledby="q-shave"><button type="button" class="key" data-shave="no">No</button><button type="button" class="key" data-shave="gel">Gel</button><button type="button" class="key" data-shave="dry">A secco</button></div></div>
+    <div class="q" id="row-makeup"><span id="q-makeup">Correttore</span><div class="keys" role="group" aria-labelledby="q-makeup"><button type="button" class="key" data-makeup="no">No</button><button type="button" class="key" data-makeup="si">Sì</button></div></div>
+    <div class="q" id="row-scrub"><span id="q-scrub">Scrub</span><div class="keys" role="group" aria-labelledby="q-scrub"><button type="button" class="key" data-scrub="no">No</button><button type="button" class="key" data-scrub="si">Sì</button></div></div>
+    <p class="s13 c2 hint" id="hint"></p>
+  </div>
+  <div class="grow"></div>
+  <div>
+    <div class="head" style="margin-bottom:4px"><p class="s13 c2" id="shelf-title">In ordine d'uso</p><p class="s13 c2 num" id="seq-sum"></p></div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+  <button type="button" class="cta" id="go">Inizia<span class="num" id="go-sub"></span></button>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.c{height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);font-variant-numeric:tabular-nums}
+.c.test{border:1.5px dashed var(--ink);color:var(--ink)}
+.c.si{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.c.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.c.past{opacity:.4}
+.dayctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dayctl output{min-width:2ch;text-align:center;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section class="door" id="d-piano" aria-labelledby="t-piano">
+  <div>
+    <h2 class="t34" id="t-piano">Piano</h2>
+    <p class="c2" style="margin-top:4px">Due settimane per abituare la pelle, poi la routine completa.</p>
+  </div>
+  <div class="cal" id="cal"></div>
+  <p class="s13 c2">Bordo sottile, solo le basi. Tratteggio, prova sulla mandibola. Pieno, sera con acido azelaico. Dal giorno 16 in poi, ogni sera.</p>
+  <div class="rows">
+    <div><span>Da subito</span><p>Detergente, crema, labbra e solare ogni giorno. Siero e gel occhi se ti va.</p></div>
+    <div><span>Giorno 3</span><p>Prova dell'acido azelaico, un puntino sulla mandibola.</p></div>
+    <div><span>Giorni 5, 7 e 9</span><p>Acido azelaico a sere alterne.</p></div>
+    <div><span>Dal giorno 10</span><p>Acido azelaico ogni sera, per almeno 8 o 12 settimane.</p></div>
+    <div><span>Mercoledì 30</span><p>Arrivano Eucerin 50+, Sensitive Riche, Cicaplast Baume e gel Biotherm.</p></div>
+    <div><span>Dal giorno 15</span><p>Rientrano lo scrub, una sera ogni una o due settimane, e il detergente al salice, due o tre mattine a settimana.</p></div>
+  </div>
+  <div class="dayctl">
+    <span>Oggi è il giorno</span>
+    <button type="button" class="key" id="day-minus" aria-label="Un giorno indietro">−</button>
+    <output id="day-out">1</output>
+    <button type="button" class="key" id="day-plus" aria-label="Un giorno avanti">+</button>
+    <button type="button" class="key" id="day-reset">Riparti da oggi</button>
+  </div>
+</section>
+
+<section class="door" id="d-prodotti" aria-labelledby="t-prodotti">
+  <div>
+    <h2 class="t34" id="t-prodotti">Prodotti</h2>
+    <p class="c2" id="prod-sub" style="margin-top:4px"></p>
+  </div>
+  <div class="shelf" id="pshelf"></div>
+  <div class="keys"><button type="button" class="key" id="p-prev">Precedente</button><button type="button" class="key" id="p-nextp">Successivo</button></div>
+  <div>
+    <h3 class="t28" id="pd-name"></h3>
+    <p class="c2" id="pd-box" style="margin-top:4px"></p>
+  </div>
+  <div class="rows">
+    <div><span>Stato</span><p id="pd-state"></p></div>
+    <div><span>Quando</span><p id="pd-when"></p></div>
+    <div><span>Perché</span><p id="pd-why"></p></div>
+    <div><span>Voto per la tua pelle</span><p class="num" id="pd-vote"></p></div>
+  </div>
+  <div class="q" style="border-bottom:1px solid var(--line)"><span id="q-arr">Pacchi di mercoledì arrivati</span><div class="keys" role="group" aria-labelledby="q-arr"><button type="button" class="key" data-arr="no">No</button><button type="button" class="key" data-arr="si">Sì</button></div></div>
+</section>
+
+<style>
+.g h3{font-size:20px;line-height:1.3;font-weight:600;margin-bottom:8px}
+.g ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+.g .rows>div{grid-template-columns:88px minmax(0,1fr)}
+</style>
+<section class="door g" id="d-guida" aria-labelledby="t-guida">
+  <h2 class="t34" id="t-guida">Guida</h2>
+  <div>
+    <h3>Acqua</h3>
+    <div class="rows">
+      <div><span>Doccia</span><p>Calda, mai bollente. Da 5 a 10 minuti.</p></div>
+      <div><span>Viso</span><p>Tiepida. Sul polso non la senti né calda né fredda.</p></div>
+      <div><span>Dopo la barba</span><p>Fresca, non gelata.</p></div>
+    </div>
+  </div>
+  <div>
+    <h3>Barba</h3>
+    <div class="rows">
+      <div><span>Con il gel</span><p>Dopo l'acqua tiepida, meglio a fine doccia. Poco gel sul viso bagnato, cerchi piccoli, pressione leggera.</p></div>
+      <div><span>A secco</span><p>Prima di bagnarti. Se ti sei già lavato, aspetta 5 minuti.</p></div>
+      <div><span>Quando</span><p>Nelle sere dell'acido azelaico conviene al mattino, perché sulla pelle appena rasata pizzica di più.</p></div>
+    </div>
+  </div>
+  <div>
+    <h3>Mattina e sera</h3>
+    <div class="rows">
+      <div><span>Sera</span><p>Si toglie il solare, si lava, si mettono i trattamenti e la crema più ricca.</p></div>
+      <div><span>Mattina</span><p>Acqua tiepida, crema leggera, protezione solare. Il correttore per ultimo.</p></div>
+    </div>
+  </div>
+  <div>
+    <h3>Correttore</h3>
+    <div class="rows">
+      <div><span>Ordine</span><p>Solare, qualche minuto di attesa, stick pesca, un minuto di posa, poi il correttore siero. Sempre picchiettando con la spugnetta umida, mai strisciando.</p></div>
+      <div><span>Stick pesca</span><p>Solo sulla zona della barba, in strato sottilissimo. Deve spegnere il grigio, non colorare. Se alla fine vedi arancione, è troppo scuro oppure ne hai messo troppo.</p></div>
+      <div><span>Correttore siero</span><p>Deve avere il colore della mandibola alla luce del giorno. Se quando lo sfumi sparisce, è giusto. Per la barba non va preso più chiaro della pelle.</p></div>
+      <div><span>Finitura</span><p>Niente cipria sulle zone secche. Da vicino un velo si vede sempre, a distanza di conversazione no.</p></div>
+    </div>
+  </div>
+  <div>
+    <h3>Regole fisse</h3>
+    <ol>
+      <li>Si tampona, non si strofina.</li>
+      <li>Un prodotto nuovo alla volta, così capisci chi dà fastidio.</li>
+      <li>Acido azelaico su pelle asciutta e integra, lontano da occhi e bocca.</li>
+      <li>Se pizzica troppo, mettilo dopo la crema.</li>
+      <li>Se brucia forte o la pelle resta rossa, sciacqua, sospendi e senti un dermatologo.</li>
+      <li>Di giorno sempre la protezione solare.</li>
+    </ol>
+  </div>
+  <p class="s13 c2">Ordine, tempi e temperature vengono dall'American Academy of Dermatology (<a href="https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-shave">rasatura</a>, <a href="https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief">pelle secca</a>, <a href="https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home">esfoliazione</a>) e dalle guide Philips per il rasoio (<a href="https://www.philips.co.uk/c-e/mens-grooming-blog/shaving-tips/how-to-shave-wet">con il gel</a>, <a href="https://www.philips.com/c-w/malegrooming/products/face-shave/how-to-shave-dry.html">a secco</a>). Non sostituisce un dermatologo.</p>
+</section>
+
+</div>
+<nav class="tabs" aria-label="Sezioni">
+  <button type="button" data-tab="0" aria-current="page">Oggi</button>
+  <button type="button" data-tab="1">Piano</button>
+  <button type="button" data-tab="2">Prodotti</button>
+  <button type="button" data-tab="3">Guida</button>
+</nav>
+</div>
+
+<style>
+.player{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;justify-content:center}
+.pwrap{width:100%;max-width:520px;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom))}
+.segs{display:flex;gap:4px;margin-top:12px}
+.segs i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.segs i.done{background:var(--ink)}
+.segs i.now{background:var(--accent)}
+.txt{border:0;background:none;padding:8px 0 8px 12px;color:var(--ink2)}
+.stage{overflow-y:auto;scrollbar-width:none;padding-top:8px;display:flex;flex-direction:column;gap:12px}
+.stage::-webkit-scrollbar{display:none}
+.pstand{position:relative;height:156px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:4px solid var(--ink);margin:0 -20px;padding:0 20px;flex:none}
+.pstand .draw{width:108px;height:144px}
+.pfill{position:absolute;left:0;bottom:-4px;height:4px;width:0;background:var(--accent)}
+.digits{font-size:104px;line-height:.82;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding-bottom:6px}
+.digits.idle{color:var(--ink3)}
+.under{display:flex;justify-content:space-between;gap:12px}
+.pctl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;padding-top:12px}
+.pctl .key{min-height:56px;font-size:16px;color:var(--ink)}
+.pctl .key.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none;font-weight:600}
+.popts{display:flex;gap:4px;padding-top:8px}
+.popts .key{min-height:36px;font-size:13px;color:var(--ink3);box-shadow:none;background:none}
+.popts .key[aria-pressed="true"]{background:none;color:var(--ink);border-color:var(--ink)}
+body.playing .app{visibility:hidden}
+</style>
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-labelledby="p-prod">
+ <div class="pwrap">
+  <div>
+    <div class="head"><p class="s13 c2 num" id="p-count"></p><button type="button" class="txt s13" id="p-close">Chiudi</button></div>
+    <div class="segs" id="p-segs" aria-hidden="true"></div>
+  </div>
+  <div class="stage" id="p-step">
+    <button type="button" class="pstand" id="p-stand" style="border-top:0;border-left:0;border-right:0;background:none;text-align:left" aria-label="Fai partire subito il timer">
+      <span id="p-draw"></span><span class="digits" id="p-num"></span><span class="pfill" id="p-fill"></span>
+    </button>
+    <div class="under s13 c2"><span id="p-act"></span><span id="p-lab"></span></div>
+    <div><h2 class="t28" id="p-prod"></h2><p class="s13 c2" id="p-box" style="margin-top:4px"></p></div>
+    <p class="t20" id="p-todo"></p>
+    <p class="c2" id="p-why"></p>
+  </div>
+  <div class="stage" id="p-fin" hidden>
+    <h2 class="t34" style="margin-top:40px">Fatto.</h2>
+    <p class="t20" id="p-fin-say"></p>
+  </div>
+  <div>
+    <div class="pctl" id="p-ctl">
+      <button type="button" class="key" id="p-back">Indietro</button>
+      <button type="button" class="key" id="p-pause">Pausa</button>
+      <button type="button" class="key" id="p-next">Salta</button>
+    </div>
+    <div class="popts" id="p-opts">
+      <button type="button" class="key" id="sw-auto" aria-pressed="true">Avanti da solo</button>
+      <button type="button" class="key" id="sw-sound" aria-pressed="true">Suono</button>
+    </div>
+    <div class="pctl" id="p-fin-ctl" hidden style="grid-template-columns:1fr"><button type="button" class="key hot" id="p-fin-close">Chiudi</button></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const KEY = 'skincare-fumetti-v1';             // stessa chiave dalla prima versione, così quello che è salvato resta
+const START = new Date(2026, 11, 28);          // giorno 1, la prima sera
+const DAY = 864e5;
+const $ = id => document.getElementById(id);
+const all = sel => document.querySelectorAll(sel);
+
+/* ---------- prodotti ---------- */
+const P = {
+  lava:   {n:'CeraVe Detergente Idratante', s:'CeraVe Detergente', box:'Flacone bianco con dosatore verde, 236 ml', shape:'pump', c:'#FFFFFF', k:'#3BA66B', l:'#CFE8DA', st:'uso', v:'10',
+           when:'Ogni sera. Al mattino solo prima della barba con il gel.', why:'Lava senza seccare, senza profumo, con ceramidi.'},
+  cop:    {n:'CeraVe Moisturising Cream', s:'CeraVe Cream', box:'Tubo bianco con angolo blu, tappo bianco', shape:'tube', c:'#FFFFFF', k:'#FFFFFF', l:'#2D74C4', st:'uso', v:'9,5',
+           when:'Crema notte fino a mercoledì. Poi resta per il collo e per le sere di pelle molto secca.', why:'Per pelle da secca a molto secca, senza profumo.'},
+  aze:    {n:'The Ordinary Azelaic Acid Suspension 10%', s:'Azelaic Acid 10%', box:'Tubetto grigio con etichetta bianca, 30 ml', shape:'tube-s', c:'#C5CACE', k:'#FFFFFF', l:'#FFFFFF', st:'uso', v:'9',
+           when:'Prova il giorno 3, sere alterne dal 5, ogni sera dal 10.', why:'È l\'unico attivo che lavora su rossori e macchie. Per questo detta i tempi di tutto il resto.'},
+  flu:    {n:'La Roche-Posay Toleriane Dermallergo Fluido', s:'Dermallergo Fluido', box:'Flaconcino bianco con dosatore e cappuccio, 40 ml', shape:'airless', c:'#FFFFFF', k:'#FFFFFF', l:'#2D74C4', st:'uso', v:'9',
+           when:'Ogni mattina, prima del solare.', why:'Crema leggera per pelle sensibile.'},
+  mic:    {n:'La Roche-Posay Toleriane, acqua micellare', s:'Acqua micellare', box:'Flacone trasparente alto con tappo bianco, 400 ml', shape:'clear', c:'#E3F1F8', k:'#FFFFFF', l:'#2D74C4', st:'uso', v:'8,5',
+           when:'La sera, solo se hai messo solare o correttore.', why:'Scioglie solare e trucco prima del detergente.'},
+  lab:    {n:'La Roche-Posay Cicaplast Labbra', s:'Cicaplast Labbra', box:'Tubetto bianco piccolissimo con punta obliqua, 7,5 ml', shape:'lip', c:'#FFFFFF', k:'#FFFFFF', l:'#2D74C4', st:'uso', v:'8',
+           when:'Mattina e sera, ultimo passo.', why:'Ripara le labbra secche.'},
+  serum:  {n:'ManCave Hyaluronic Face Serum', s:'Siero ManCave', box:'Tubetto grigio scuro con base chiara, 50 ml', shape:'tube-s', c:'#4A4F4A', k:'#F2F2F2', l:'#6A706A', st:'uso', v:'6,5',
+           when:'La sera sulla pelle ancora umida, prima dell\'acido azelaico o della crema. Facoltativo.', why:'Dà idratazione in più. Contiene profumo, quindi se pizzica si toglie.'},
+  occhi:  {n:'ManCave gel occhi alla caffeina', s:'Gel occhi', box:'Tubetto nero piccolo con punta', shape:'lip', c:'#2B2D31', k:'#E8E8E8', l:'#5A5D63', st:'uso', v:'5,5',
+           when:'Al mattino sul contorno occhi, prima della crema. Facoltativo.', why:'Sgonfia un po\'. È un extra, non cambia la pelle.'},
+  spf20:  {n:'ManCave SPF 20 Moisturiser', s:'ManCave SPF 20', box:'Tubo nero con tappo bianco, scritta Daily Protection, 100 ml', shape:'tube', c:'#2B2D31', k:'#FFFFFF', l:'#5A5D63', st:'uso', v:'6',
+           when:'Solare del mattino fino a mercoledì. Poi di scorta e in viaggio.', why:'Protezione 20 è bassa per chi usa l\'acido azelaico.'},
+  shampoo:{n:'Matrix High Amplify, shampoo', s:'Shampoo Matrix', box:'Flacone turchese con tappo nero, 300 ml', shape:'shampoo', c:'#22B8B2', k:'#1B1D20', l:'#7FDAD5', st:'capelli',
+           when:'In doccia, per primo.', why:'Dà corpo ai capelli fini.'},
+  spf50:  {n:'Eucerin Sensitive Protect SPF 50+', s:'Eucerin SPF 50+', box:'Tubetto bianco e arancione, 50 ml', shape:'tube-s', c:'#FFFFFF', k:'#F5A623', l:'#F5A623', st:'arrivo', v:'9,5',
+           when:'Ogni mattina, ultimo passo prima del correttore.', why:'Protezione 50+ per pelle sensibile.'},
+  pium:   {n:'La Roche-Posay Toleriane Sensitive Riche', s:'Sensitive Riche', box:'Tubetto bianco con etichetta blu, 40 ml', shape:'tube-s', c:'#FFFFFF', k:'#FFFFFF', l:'#2D74C4', st:'arrivo', v:'9',
+           when:'Crema notte, ogni sera.', why:'Ricca, con niacinamide.'},
+  cer:    {n:'La Roche-Posay Cicaplast Baume B5+', s:'Cicaplast Baume', box:'Tubetto bianco con scritta blu, 40 ml', shape:'tube-s', c:'#FFFFFF', k:'#2D74C4', l:'#BFD8F0', st:'arrivo', v:'9',
+           when:'Dopo la barba e dove la pelle è arrossata.', why:'Balsamo riparatore, va messo solo dove serve.'},
+  gel:    {n:'Biotherm Homme gel da barba', s:'Gel Biotherm', box:'Bomboletta blu scuro con tappo nero', shape:'can', c:'#1F3A6B', k:'#141C2E', l:'#2E4F8C', st:'arrivo', v:'7',
+           when:'Per la barba, dopo l\'acqua tiepida.', why:'Fa scorrere il rasoio. È profumato, quindi se pizzica si torna a secco.'},
+  truc:   {n:'NYX Pro Fix Stick e NYX Bare With Me', s:'Correttori NYX', box:'Stick color pesca e flaconcino con tappo lilla, più le spugnette arancioni', shape:'stick', c:'#E7A07E', k:'#C7825F', st:'trucco',
+           when:'Al mattino, qualche minuto dopo il solare.', why:'Il pesca copre l\'ombra della barba, il siero colorato uniforma.'},
+  will:   {n:'ManCave Willowbark Face Wash', s:'Detergente al salice', box:'Tubo verde oliva con base chiara, 125 ml', shape:'tube', c:'#6F7F64', k:'#F2F2F2', l:'#8C9A82', st:'poi', v:'5',
+           when:'Dal giorno 15, a fine doccia del mattino, due o tre volte a settimana.', why:'Pulisce più a fondo del CeraVe. Su pelle secca basta ogni tanto.'},
+  scrub:  {n:'ManCave Charcoal Face Scrub', s:'Scrub al carbone', box:'Tubo nero, scritta Charcoal, 100 ml', shape:'tube', c:'#2B2D31', k:'#F2F2F2', l:'#5A5D63', st:'poi', v:'3',
+           when:'Dal giorno 15, una sera ogni una o due settimane, al posto dell\'acido azelaico. Mai nel giorno della barba.', why:'Esfoliante a grani. Sulla pelle secca e sensibile va usato di rado.'},
+  garn:   {n:'Garnier PureActive, gel detergente', s:'Garnier PureActive', box:'Flacone azzurro con dosatore bianco', shape:'pump', c:'#39B5D8', k:'#FFFFFF', l:'#8FD6EA', st:'no', v:'4',
+           when:'Non sul viso. In doccia per petto e schiena, se ti servono.', why:'Con acido salicilico, pensato per pelle grassa. Sul tuo viso tira e arrossa.'},
+  niv:    {n:'Nivea Derma Skin Clear, detergente', s:'Nivea Skin Clear', box:'Flacone verde acqua con dosatore trasparente', shape:'pump', c:'#7CC9B4', k:'#E9ECEB', l:'#B4E0D4', st:'no', v:'4',
+           when:'Non sul viso. In doccia per petto e schiena, se ti servono.', why:'Stessa famiglia del Garnier. Sommato all\'acido azelaico è troppo.'},
+  razor:  {n:'Rasoio elettrico Philips', s:'Rasoio', box:'Testine pulite, batteria carica', shape:'razor', c:'#C9CED3', k:'#8D979F'},
+  towel:  {n:'Asciugamano pulito', s:'Asciugamano', box:'Solo per il viso, se puoi', shape:'towel', c:'#F6F6F3'},
+  water:  {n:'Acqua', s:'Acqua', box:'', shape:'water', c:'#9FD4EA', bare:1}
+};
+const SHELF = ['lava','cop','aze','flu','mic','lab','serum','occhi','spf20','shampoo','spf50','pium','cer','gel','truc','will','scrub','garn','niv'];
+function draw(id){
+  const p = P[id];
+  return `<svg class="draw" viewBox="0 0 60 80" style="--c:${p.c};--k:${p.k||p.c};--l:${p.l||'transparent'}" aria-hidden="true"><use href="#c-${p.shape}"/></svg>`;
+}
+
+/* ---------- stato ---------- */
+let state = {mode:null, shift:0, arrived:null, makeup:false, autoNext:true, sound:true, done:{}, ans:{k:'', shower:null, shave:null, scrub:null}, sel:'lava'};
+function load(extra){
+  try{ Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+  if (extra && typeof extra === 'object') Object.assign(state, extra);
+  if (!state.done || typeof state.done !== 'object') state.done = {};
+  if (!state.ans || typeof state.ans !== 'object') state.ans = {k:'', shower:null, shave:null, scrub:null};
+  if (!SHELF.includes(state.sel)) state.sel = 'lava';
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* La giornata finisce alle 4 di notte, così la sera dopo mezzanotte conta ancora come ieri. */
+function routineDate(){ const d = new Date(Date.now() - 4*3600e3); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function rawDay(){ return Math.round((routineDate() - START) / DAY) + 1; }
+function dayNum(){ return Math.max(1, rawDay() + state.shift); }
+function azelaic(d){ if (d === 3) return 'test'; if (d < 5) return 'no'; if (d < 10) return d % 2 ? 'si' : 'no'; return 'si'; }
+function arrived(){ if (state.arrived !== null) return state.arrived; return rawDay() >= (state.mode === 'mattina' ? 4 : 3); }
+function doneKey(){ const d = routineDate(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}-${state.mode}`; }
+/* Le risposte valgono per una sola routine. Il giorno dopo le domande tornano vuote. */
+function ans(){ if (state.ans.k !== doneKey()) state.ans = {k: doneKey(), shower: null, shave: null, scrub: null}; return state.ans; }
+
+/* ---------- la sequenza ---------- */
+function plan(){
+  const d = dayNum(), az = azelaic(d), arr = arrived(), sera = state.mode === 'sera', a = ans();
+  const shower = a.shower === true, shave = a.shave || 'no', shaved = shave !== 'no', L = [];
+  const scrub = sera && d >= 15 && a.scrub === true && !shaved;
+  const add = o => L.push(o);
+
+  if (shave === 'dry') add({act:'Fai la barba a secco', p:'razor', est:300,
+    todo:'Prima di bagnarti. Pelle asciutta, cerchi piccoli e pressione leggera.',
+    why:'A secco il rasoio scorre bene solo sulla pelle asciutta. Se ti sei già lavato il viso, aspetta 5 minuti.'});
+
+  if (sera) add({act:'Togli solare e correttore', p:'mic', secs:30, tag:'se serve', cond:'Solo se oggi avevi solare o correttore.',
+    todo:'Imbevi un dischetto di cotone e passalo su tutto il viso senza strofinare.'});
+
+  if (shower) add({act:'Fai la doccia e lava i capelli', p:'shampoo', est:480,
+    todo:'Acqua calda ma non bollente, meno di 10 minuti. Parti dai capelli. Una noce di shampoo, massaggia la cute con i polpastrelli e sciacqua bene.',
+    why:'I capelli per primi, così i residui di shampoo non restano sul viso.'});
+
+  if (sera || shave === 'gel') add({act:'Lava il viso', p:'lava', secs:60,
+    todo:(shower ? 'A fine doccia, oppure al lavandino subito dopo. Abbassa l\'acqua a tiepida. ' : 'Bagna il viso con acqua tiepida. ') + 'Una noce di prodotto, massaggia con i polpastrelli e sciacqua.',
+    why: shave === 'gel' ? 'Pelle pulita e tiepida prima del rasoio.' : 'Lava senza seccare.'});
+  else if (shower && d >= 15) add({act:'Lava il viso', p:'will', secs:40, tag:'ogni tanto', cond:'Due o tre mattine a settimana. Le altre basta l\'acqua.',
+    todo:'A fine doccia, acqua tiepida. Una nocciola, massaggia e sciacqua.'});
+  else add({act: shower ? 'Sciacqua il viso per ultimo' : 'Sciacqua il viso', p:'water', short:'Acqua tiepida', secs:20,
+    todo:(shower ? 'A fine doccia abbassa l\'acqua a tiepida e sciacqua il viso.' : 'Acqua tiepida e mani pulite.') + ' La mattina il detergente non serve.'});
+
+  if (scrub) add({act:'Esfolia', p:'scrub', secs:30,
+    todo:'Pochissimo prodotto sul viso bagnato, cerchi leggeri senza premere, poi sciacqua con acqua tiepida.',
+    why:'Stasera prende il posto dell\'acido azelaico.'});
+
+  if (shave === 'gel'){
+    add({act:'Fai la barba con il gel', p:'gel', est:300,
+      todo:'Viso ancora bagnato. Una noce di gel, poi il rasoio con cerchi piccoli e pressione leggera. Sciacqua spesso le testine sotto il rubinetto.',
+      why:'Dopo l\'acqua tiepida il pelo è più morbido e la pelle si irrita meno.'});
+    add({act:'Sciacqua con acqua fresca', p:'water', short:'Acqua fresca', secs:20, todo:'Togli tutto il gel. Fresca, non gelata.', why:'L\'acqua fresca dopo la rasatura calma la pelle.'});
+  }
+
+  add({act:'Asciuga tamponando', p:'towel', secs:20, todo:'Appoggia e stacca, senza strofinare. Lascia la pelle appena umida.'});
+
+  if (sera){
+    add({act:'Idrata in profondità', p:'serum', secs:20, tag:'facoltativo', cond:'Facoltativo. Se pizzica, saltalo.',
+      todo:'Una nocciola sulla pelle ancora umida, su viso e collo.'});
+    const cream = {act:'Idrata', p: arr ? 'pium' : 'cop', secs:30,
+      todo:'Una nocciola su viso e collo, entro un paio di minuti da quando ti sei asciugato.',
+      why:'Sulla pelle ancora un po\' umida la crema trattiene più acqua.'};
+    const full = {act:'Applica l\'acido azelaico', p:'aze', secs:90,
+      todo:'Aspetta che la pelle sia asciutta. Una quantità grande come un pisello su tutto il viso, lontano da occhi e bocca.',
+      why:'Lavora su rossori e macchie. Un leggero pizzicore all\'inizio è normale.'};
+    if (az === 'test') add({act:'Prova l\'acido azelaico', p:'aze', secs:30,
+      todo:'Solo un puntino su un lato della mandibola, su pelle asciutta' + (shaved ? ' e non arrossata dal rasoio' : '') + '. Sul resto del viso niente.',
+      why:'Domani controlli la zona. Se è tranquilla, dal giorno 5 lo usi a sere alterne.'});
+    if (az === 'si' && !shaved && !scrub) add(full);
+    add(cream);
+    if (az === 'si' && shaved) add(Object.assign({}, full, {
+      todo:'Stasera dopo la crema. Una quantità grande come un pisello su tutto il viso, lontano da occhi e bocca.',
+      why:'Sulla pelle appena rasata pizzica di più. La crema sotto fa da cuscinetto.'}));
+    if (arr) add({act:'Ripara le zone irritate', p:'cer', secs:15, tag:'se serve', cond:'Solo dove la pelle è arrossata.',
+      todo:'Uno strato sottile dove passa il rasoio o dove senti tirare.'});
+    add({act:'Proteggi le labbra', p:'lab', secs:10, todo:'Una passata sulle labbra.'});
+  } else {
+    add({act:'Sgonfia il contorno occhi', p:'occhi', secs:15, tag:'facoltativo', cond:'Facoltativo.',
+      todo:'Un chicco di riso per occhio, picchiettato con l\'anulare.'});
+    add({act:'Idrata', p:'flu', secs:20, todo:'Una o due erogazioni su viso e collo.', why:'Crema leggera, sta bene sotto il solare.'});
+    if (arr && shaved) add({act:'Ripara le zone irritate', p:'cer', secs:15, tag:'se serve', cond:'Solo dove la pelle è arrossata.', todo:'Un velo sottile solo dove il rasoio ha lasciato rossore.'});
+    add(arr
+      ? {act:'Proteggi dal sole', p:'spf50', secs:30, todo:'Due dita di crema per viso e collo.', why:'Con l\'acido azelaico la protezione solare di giorno è indispensabile.'}
+      : {act:'Proteggi dal sole', p:'spf20', secs:30, todo:'Due dita di crema per viso e collo.', why:'Protezione 20 è bassa. Va bene come ponte finché arriva la Eucerin 50+.'});
+    add({act:'Proteggi le labbra', p:'lab', secs:10, todo:'Una passata sulle labbra.'});
+    if (state.makeup) add({act:'Correggi', p:'truc', est:180,
+      todo:'Aspetta qualche minuto dopo il solare. Pesca in strato sottilissimo solo dove vedi l\'ombra della barba, picchietta con la spugnetta umida, poi pochissimo correttore sopra.'});
+  }
+  let t = 0;
+  L.forEach(s => { t += s.secs ? s.secs + 5 : s.est; });
+  L.total = t;
+  return L;
+}
+const mins = s => Math.max(1, Math.round(s / 60));
+
+/* ---------- porte ---------- */
+let door = 0;
+function goDoor(i, smooth){
+  door = Math.max(0, Math.min(3, i));
+  const el = $('doors');
+  el.scrollTo({left: door * el.clientWidth, behavior: smooth ? 'smooth' : 'auto'});
+  markTab();
+}
+function markTab(){ all('.tabs button').forEach((b, i) => { if (i === door) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
+
+/* ---------- Oggi ---------- */
+function press(sel, test){ all(sel).forEach(b => b.setAttribute('aria-pressed', !!test(b))); }
+function renderOggi(){
+  const d = dayNum(), az = azelaic(d), sera = state.mode === 'sera', a = ans(), arr = arrived();
+  press('#mode-sera', () => sera); press('#mode-mattina', () => !sera);
+  let w = routineDate().toLocaleDateString('it-IT', {weekday:'short', day:'numeric', month:'short'}).replace(/\./g, '');
+  $('when').textContent = `${w}, giorno ${d}` + (d <= 15 ? ' di 15' : '');
+  $('t-oggi').textContent = sera ? 'Stasera' : 'Stamattina';
+  let s;
+  if (!sera) s = 'Crema leggera e protezione solare.';
+  else if (az === 'test') s = 'Sera di prova per l\'acido azelaico.';
+  else if (az === 'si') s = d < 10 ? 'Sera con acido azelaico.' : 'Acido azelaico, come ogni sera.';
+  else s = d < 5 ? 'Solo le basi, la pelle si abitua.' : 'Sera di riposo, solo le basi.';
+  if (state.done[doneKey()]) s = 'Già fatta. ' + s;
+  $('status').textContent = s;
+
+  press('[data-shower]', b => a.shower !== null && (b.dataset.shower === 'si') === a.shower);
+  press('[data-shave]', b => a.shave === b.dataset.shave);
+  press('[data-makeup]', b => (b.dataset.makeup === 'si') === !!state.makeup);
+  press('[data-scrub]', b => a.scrub !== null && (b.dataset.scrub === 'si') === a.scrub);
+  $('row-makeup').hidden = sera;
+  $('row-scrub').hidden = !(sera && d >= 15);
+
+  let t = '', warn = false;
+  if (sera && az === 'si' && a.shave && a.shave !== 'no'){ t = 'Stasera c\'è l\'acido azelaico, che sulla pelle appena rasata pizzica di più. Se puoi, barba domattina.'; warn = true; }
+  else if (sera && d >= 15 && a.scrub && a.shave && a.shave !== 'no'){ t = 'Scrub e barba nella stessa sera sono troppo. Lo scrub salta.'; warn = true; }
+  else if (a.shave === 'gel' && !arr) t = 'Il gel Biotherm arriva mercoledì. Fino ad allora conviene a secco.';
+  else if (a.shave === 'gel') t = 'Con il gel la barba viene dopo l\'acqua tiepida.';
+  else if (a.shave === 'dry') t = 'A secco la barba viene per prima, prima di bagnarti.';
+  else if (a.shower === null || a.shave === null) t = 'Rispondi e la mensola qui sotto si mette nell\'ordine giusto.';
+  const h = $('hint'); h.textContent = t; h.classList.toggle('warn', warn);
+
+  const L = plan();
+  $('shelf').innerHTML = L.map((x, i) => `<button type="button" class="it${x.tag ? ' opt' : ''}" data-step="${i}" aria-label="Passo ${i + 1}, ${x.act}, ${P[x.p].n}">`
+    + `<span class="stand">${draw(x.p)}</span><span class="n">${i + 1}</span><span class="nm">${x.short || P[x.p].s}</span>${x.tag ? `<span class="tg">${x.tag}</span>` : ''}</button>`).join('') + '<span class="rest"></span>';
+  all('#shelf .it').forEach(b => b.onclick = () => openPlayer(+b.dataset.step));
+  $('seq-sum').textContent = `${L.length} passi, ${mins(L.total)} min`;
+  $('go-sub').textContent = `${mins(L.total)} min`;
+}
+
+/* ---------- Piano ---------- */
+function renderPiano(){
+  const today = dayNum(); let h = '';
+  for (let i = 1; i <= 15; i++){
+    const k = azelaic(i);
+    h += `<div class="c ${k === 'no' ? '' : k}${i === today ? ' today' : ''}${i < today ? ' past' : ''}"${i === today ? ' aria-current="date"' : ''}>${i}</div>`;
+  }
+  $('cal').innerHTML = h;
+  $('day-out').textContent = today;
+  $('day-minus').disabled = today <= 1;
+}
+
+/* ---------- Prodotti ---------- */
+function stateLabel(p){
+  const arr = arrived(), d = dayNum();
+  if (p.st === 'uso') return 'In uso';
+  if (p.st === 'arrivo') return arr ? 'In uso' : 'In arrivo mercoledì';
+  if (p.st === 'poi') return d >= 15 ? 'In uso, con misura' : `Dal giorno 15, tra ${15 - d} giorni`;
+  if (p.st === 'no') return 'Non per il viso';
+  return p.st === 'capelli' ? 'Capelli' : 'Trucco';
+}
+function renderProdotti(scroll){
+  const inUse = SHELF.filter(id => ['uso','capelli','trucco'].includes(P[id].st) || (P[id].st === 'arrivo' && arrived()) || (P[id].st === 'poi' && dayNum() >= 15)).length;
+  $('prod-sub').textContent = `${SHELF.length} prodotti, ${inUse} già in uso. Ognuno ha il suo posto.`;
+  $('pshelf').innerHTML = SHELF.map(id => `<button type="button" class="it${P[id].st === 'no' ? ' opt' : ''}" data-id="${id}" aria-pressed="${id === state.sel}">`
+    + `<span class="stand">${draw(id)}</span><span class="n">${P[id].v || '\u2013'}</span><span class="nm">${P[id].s}</span></button>`).join('') + '<span class="rest"></span>';
+  all('#pshelf .it').forEach(b => b.onclick = () => { state.sel = b.dataset.id; save(); renderProdotti(true); });
+  const p = P[state.sel];
+  $('pd-name').textContent = p.n; $('pd-box').textContent = p.box;
+  $('pd-state').textContent = stateLabel(p); $('pd-when').textContent = p.when; $('pd-why').textContent = p.why;
+  $('pd-vote').textContent = p.v ? `${p.v} su 10` : 'Fuori classifica, non è cura della pelle';
+  press('[data-arr]', b => (b.dataset.arr === 'si') === arrived());
+  if (scroll){ const el = document.querySelector('#pshelf [aria-pressed="true"]'); if (el) el.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); }
+}
+function stepSel(n){ const i = SHELF.indexOf(state.sel); state.sel = SHELF[(i + n + SHELF.length) % SHELF.length]; save(); renderProdotti(true); }
+
+function renderAll(){ renderOggi(); renderPiano(); renderProdotti(false); press('#sw-auto', () => state.autoNext); press('#sw-sound', () => state.sound); }
+
+/* ---------- timer guidato ---------- */
+let R = null, AC = null, WL = null;
+function ensureAudio(){ try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); }catch(e){} }
+function beep(n){
+  if (!state.sound || !AC) return;
+  try{ for (let k = 0; k < n; k++){ const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + k * .24;
+    o.type = 'sine'; o.frequency.value = n === 1 ? 660 : 880;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .22); } }catch(e){}
+}
+function buzz(){ try{ navigator.vibrate && navigator.vibrate([120, 80, 120]); }catch(e){} }
+async function wake(){ try{ WL = await navigator.wakeLock.request('screen'); }catch(e){} }
+function unwake(){ try{ WL && WL.release(); }catch(e){} WL = null; }
+
+function openPlayer(at){
+  ensureAudio();
+  R = {list: plan(), i: 0, phase: 'free', timer: 0, nextT: 0};
+  $('player').hidden = false; document.body.classList.add('playing');
+  $('p-step').hidden = false; $('p-fin').hidden = true; $('p-ctl').hidden = false; $('p-opts').hidden = false; $('p-fin-ctl').hidden = true;
+  wake(); enter(at || 0); $('p-next').focus();
+}
+function closePlayer(){
+  if (R){ clearTimeout(R.timer); clearTimeout(R.nextT); }
+  R = null; unwake();
+  $('player').hidden = true; document.body.classList.remove('playing');
+  renderAll(); $('go').focus();
+}
+function enter(i){
+  clearTimeout(R.timer); clearTimeout(R.nextT);
+  if (i >= R.list.length) return finish();
+  R.i = Math.max(0, i);
+  const s = R.list[R.i], p = P[s.p];
+  $('p-count').textContent = `${R.i + 1} di ${R.list.length}`;
+  $('p-segs').innerHTML = R.list.map((x, k) => `<i class="${k < R.i ? 'done' : k === R.i ? 'now' : ''}"></i>`).join('');
+  $('p-draw').innerHTML = draw(s.p);
+  $('p-act').textContent = p.bare ? '' : s.act;
+  $('p-prod').textContent = p.bare ? s.act : p.n;
+  $('p-box').textContent = p.bare ? '' : p.box; $('p-box').hidden = !!p.bare || !p.box;
+  $('p-todo').textContent = s.todo;
+  $('p-why').textContent = [s.cond, s.why].filter(Boolean).join(' '); $('p-why').hidden = !(s.cond || s.why);
+  $('p-back').disabled = R.i === 0;
+  $('p-step').scrollTop = 0;
+  if (s.secs) phase('prep', 5); else { R.phase = 'free'; paint(0); }
+}
+function phase(ph, secs){ R.phase = ph; R.total = secs * 1000; R.end = Date.now() + R.total; R.paused = false; tick(); }
+function tick(){
+  if (!R) return;
+  clearTimeout(R.timer);
+  if (R.paused || (R.phase !== 'prep' && R.phase !== 'go')) return;
+  const left = R.end - Date.now();
+  if (left <= 0){
+    if (R.phase === 'prep'){ beep(1); return phase('go', R.list[R.i].secs); }
+    R.phase = 'done'; beep(2); buzz(); paint(0);
+    if (state.autoNext) R.nextT = setTimeout(() => R && enter(R.i + 1), 1700);
+    return;
+  }
+  paint(left); R.timer = setTimeout(tick, 100);
+}
+function paint(left){
+  const ph = R.phase, last = R.i === R.list.length - 1, s = R.list[R.i];
+  const frac = ph === 'go' ? 1 - left / R.total : ph === 'done' ? 1 : 0;
+  $('p-fill').style.width = (frac * 100).toFixed(2) + '%';
+  const num = $('p-num');
+  num.textContent = ph === 'free' ? mins(s.est) : ph === 'prep' ? s.secs : ph === 'done' ? '0' : Math.ceil(left / 1000);
+  num.classList.toggle('idle', ph === 'prep' || ph === 'free');
+  $('p-lab').textContent = ph === 'prep' ? `parte tra ${Math.ceil(left / 1000)}` : ph === 'go' ? 'secondi' : ph === 'done' ? 'fatto' : 'minuti circa, senza timer';
+  const running = ph === 'prep' || ph === 'go';
+  $('p-pause').disabled = !running;
+  $('p-pause').textContent = R.paused ? 'Riprendi' : 'Pausa';
+  const nx = $('p-next');
+  nx.textContent = running ? 'Salta' : last ? 'Fine' : 'Avanti';
+  nx.classList.toggle('hot', !running);
+}
+function finish(){
+  const sera = state.mode === 'sera';
+  state.done[doneKey()] = true;
+  const keys = Object.keys(state.done); if (keys.length > 40) keys.slice(0, keys.length - 40).forEach(k => delete state.done[k]);
+  save(); beep(2);
+  $('p-step').hidden = true; $('p-fin').hidden = false; $('p-ctl').hidden = true; $('p-opts').hidden = true; $('p-fin-ctl').hidden = false;
+  $('p-count').textContent = 'Finito';
+  $('p-segs').innerHTML = R.list.map(() => '<i class="done"></i>').join('');
+  $('p-fin-say').textContent = sera ? 'Routine della sera completata. Buonanotte.' : 'Routine del mattino completata. Buona giornata.';
+  $('p-fin-close').focus();
+}
+
+/* ---------- comandi ---------- */
+function start(saved){
+  load(saved);
+  if (!(saved && saved.mode)){ const h = new Date().getHours(); state.mode = (h >= 4 && h < 14) ? 'mattina' : 'sera'; }
+  renderAll();
+  const set = fn => () => { fn(); save(); renderAll(); };
+  $('mode-sera').onclick = set(() => state.mode = 'sera');
+  $('mode-mattina').onclick = set(() => state.mode = 'mattina');
+  all('[data-shower]').forEach(b => b.onclick = set(() => ans().shower = b.dataset.shower === 'si'));
+  all('[data-shave]').forEach(b => b.onclick = set(() => ans().shave = b.dataset.shave));
+  all('[data-scrub]').forEach(b => b.onclick = set(() => ans().scrub = b.dataset.scrub === 'si'));
+  all('[data-makeup]').forEach(b => b.onclick = set(() => state.makeup = b.dataset.makeup === 'si'));
+  all('[data-arr]').forEach(b => b.onclick = set(() => { const v = b.dataset.arr === 'si'; state.arrived = null; if (arrived() !== v) state.arrived = v; }));
+  $('go').onclick = () => openPlayer(0);
+  $('sw-auto').onclick = () => { state.autoNext = !state.autoNext; save(); press('#sw-auto', () => state.autoNext); };
+  $('sw-sound').onclick = () => { state.sound = !state.sound; save(); press('#sw-sound', () => state.sound); if (state.sound){ ensureAudio(); beep(1); } };
+  $('day-minus').onclick = set(() => { if (dayNum() > 1) state.shift--; });
+  $('day-plus').onclick = set(() => state.shift++);
+  $('day-reset').onclick = set(() => state.shift = 1 - rawDay());
+  $('p-prev').onclick = () => stepSel(-1); $('p-nextp').onclick = () => stepSel(1);
+  $('p-close').onclick = closePlayer; $('p-fin-close').onclick = closePlayer;
+  $('p-back').onclick = () => R && enter(R.i - 1);
+  $('p-next').onclick = () => R && enter(R.i + 1);
+  $('p-pause').onclick = () => {
+    if (!R) return;
+    if (R.paused){ R.end = Date.now() + R.remain; R.paused = false; tick(); }
+    else { R.paused = true; R.remain = R.end - Date.now(); clearTimeout(R.timer); }
+    paint(R.paused ? R.remain : R.end - Date.now());
+  };
+  $('p-stand').onclick = () => { if (R && R.phase === 'prep' && !R.paused){ beep(1); phase('go', R.list[R.i].secs); } };
+
+  all('.tabs button').forEach(b => b.onclick = () => goDoor(+b.dataset.tab, true));
+  let raf = 0;
+  $('doors').addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+    const el = $('doors'), i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+    if (i !== door){ door = i; markTab(); }
+  }); }, {passive:true});
+  addEventListener('resize', () => goDoor(door, false));
+  document.addEventListener('keydown', e => {
+    if (R){ if (e.key === 'Escape') closePlayer(); return; }
+    if (e.key === 'ArrowRight') goDoor(door + 1, true);
+    if (e.key === 'ArrowLeft') goDoor(door - 1, true);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && R){ wake(); tick(); } });
+  try{ window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => state); }catch(e){}
+}
+/* Niente zoom con due dita, e copia per l'uso senza rete quando la pagina sta su un suo indirizzo. */
+document.addEventListener('gesturestart', e => e.preventDefault());
+try{ if ('serviceWorker' in navigator && !window.claude && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+</script>
+</body>
+</html>

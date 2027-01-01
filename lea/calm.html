@@ -87,7 +87,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D; float lam=11.;
 <script>
 "use strict";
 const $=i=>document.getElementById(i), store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const LEA=Date.UTC(2027,0,8,11,50), FROM=Date.UTC(2027,0,1,23), TO=Date.UTC(2027,0,2,23), came=Date.now()>=FROM&&Date.now()<TO, calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LEA=Date.UTC(2027,0,8,11,50), FROM=Date.UTC(2027,0,1,22,59), TO=Date.UTC(2027,0,2,23), came=Date.now()>=FROM&&Date.now()<TO, calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Two phones, one breath: everything that moves or sounds is worked out from the clock, so both gardens breathe, ring and think the same thing at the same moment
 let sitAt=0,deep=0; const CY=10000, IN=4000, now=()=>Date.now(), cyc=()=>Math.floor(now()/CY), seed=(n,k)=>{const x=Math.sin(n*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};
 const breath=()=>{const p=now()%CY;return p<IN?.5-.5*Math.cos(Math.PI*p/IN):.5+.5*Math.cos(Math.PI*(p-IN)/(CY-IN))};
